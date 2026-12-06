@@ -26,7 +26,7 @@ dependencies {
     compileOnly("com.github.MilkBowl:VaultAPI:1.7")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.9")
 
-    // ItemsAdder and NightBosses are optional runtime integrations
+    // ItemsAdder is an optional runtime integration
     // accessed via the Bukkit plugin manager / reflection, so no compile-time jars are needed.
     compileOnly(project(":pvp-mode-api"))
 

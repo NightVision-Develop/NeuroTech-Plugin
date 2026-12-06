@@ -19,4 +19,5 @@ Arrows are data (`arrows.yml`) plus effect classes in `arrows/effects/`, run by 
 | `arrow_protocolka` | Mining Fatigue V, Wither II, Slowness X, Blindness |
 
 ## Boss guard
-`BossGuardService` prevents arrow effects on bosses. It asks **NightBosses** (when installed) whether the entity is an active boss, and optionally falls back to entity types (`ENDER_DRAGON`, `WITHER`, `ELDER_GUARDIAN`) or scoreboard tags (`boss`, `boss:*`, `boss_*`) - see `boss-guard` in `arrows.yml`.
+
+`BossGuardService` prevents arrow effects on bosses. A target counts as a boss when its entity type is in `boss-guard.types` (default `ENDER_DRAGON`, `WITHER`, `ELDER_GUARDIAN`) or it carries a scoreboard tag from `boss-guard.tags` / `boss-guard.tag-prefixes` (default `boss`, `boss:*`, `boss_*`). Use `boss-guard.enabled: false` to turn the guard off, or `fallback-enabled: false` to skip the type/tag checks.

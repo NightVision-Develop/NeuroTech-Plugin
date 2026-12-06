@@ -7,7 +7,7 @@ Cyberpunk gear for Paper survival / PvP servers: **neuro-armor, ability weapons,
 ![overview](assets/gallery/01-overview.png)
 
 > Server: **Paper 1.16.5** (api-version 1.16) | Java **17** | Language: Kotlin
-> Optional integrations: **ItemsAdder**, **WorldGuard**, **Vault**, **NightBosses**, **PvpMode** (via the `pvp-mode-api` service interface)
+> Optional integrations: **ItemsAdder**, **WorldGuard**, **Vault**, **PvpMode** (via the `pvp-mode-api` service interface)
 > The bundled item names, lore and messages are **Russian**; everything is editable in the configs.
 
 ## Highlights

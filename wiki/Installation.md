@@ -3,7 +3,7 @@
 ## Requirements
 - **Paper 1.16.5** (the plugin declares `api-version: 1.16`)
 - **Java 17** on the server (the plugin is compiled with a JDK 17 toolchain)
-- Optional (all `softdepend`): **ItemsAdder** (models + armor HUD), **WorldGuard** (region protection), **Vault** (economy), **NightBosses** (boss detection for arrows)
+- Optional (all `softdepend`): **ItemsAdder** (models + armor HUD), **WorldGuard** (region protection), **Vault** (economy)
 
 The Kotlin runtime and Nashorn are downloaded by Paper from the `libraries:` list in `plugin.yml` on first start, so the server needs internet access once.
 

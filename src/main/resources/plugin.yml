@@ -10,7 +10,6 @@ api-version: '1.16'
 softdepend:
   - ItemsAdder
   - Vault
-  - NightBosses
   - WorldGuard
 commands:
   neuro:

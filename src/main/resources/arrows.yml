@@ -1,6 +1,6 @@
 boss-guard:
   enabled: true
-  fallback-enabled: false # заглушка
+  fallback-enabled: true
   types:
     - ENDER_DRAGON
     - WITHER

@@ -14,7 +14,7 @@ NeuroTech adds neuro-armor, ability weapons, special arrows, combat potions and 
 
 ## Requirements
 - Paper **1.16.5**, Java **17**
-- Optional: ItemsAdder (models + HUD), WorldGuard, Vault, NightBosses
+- Optional: ItemsAdder (models + HUD), WorldGuard, Vault
 
 ## Notes
 Default item names and lore are in Russian (fully editable). Install guide, commands and per-item documentation are in the repository wiki.
