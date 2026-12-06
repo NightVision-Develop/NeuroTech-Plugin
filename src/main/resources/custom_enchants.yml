@@ -837,7 +837,7 @@ enchantments:
       cooldown-seconds: 25
 
   pickpocket:
-    name: "Еврей"
+    name: "Карманник"
     description:
       - "<white> "
       - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>При убийстве игрока крадёт  <reset>"
