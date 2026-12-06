@@ -42,6 +42,11 @@ The jar appears in `build/libs/`. Requires **JDK 17** (Gradle 8.8 cannot run on 
 
 [Home](wiki/Home.md) | [Installation](wiki/Installation.md) | [Commands & permissions](wiki/Commands-and-Permissions.md) | [Weapons](wiki/Weapons.md) | [Neuro-armor](wiki/Neuro-Armor.md) | [Arrows](wiki/Arrows.md) | [Potions](wiki/Potions.md) | [Enchantments](wiki/Enchantments.md) | [Off-hand & utility](wiki/Off-hand-and-Utility.md) | [Configuration](wiki/Configuration.md) | [ItemsAdder](wiki/ItemsAdder-Integration.md) | [Architecture](wiki/Architecture.md) | [Developer API](wiki/Developer-API.md) | [FAQ](wiki/FAQ.md)
 
+## License
+
+[MIT](LICENSE)
+
 ## Author
 
 Made by **NightWise**. Issues and pull requests are welcome.
+
