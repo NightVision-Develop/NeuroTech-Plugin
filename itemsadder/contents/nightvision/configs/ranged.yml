@@ -1,0 +1,121 @@
+info:
+  namespace: nightvision
+items:
+  em_bow:
+    enabled: true
+    display_name: '&x&3&6&e&b&f&3&l‹🏹› Электромагнитный лук'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Со скоростью света. ።'
+      - ''
+      - '&x&9&b&d&d&b&a(Способность)'
+      - '&x&6&6&6&6&6&6(ø) При полной натяжке:'
+      - ''
+      - '&x&8&3&b&8&9&c&oI. С зажатым Shift в пол (20с.):'
+      - '&x&d&b&d&b&d&bЗеамораживает врагов на 3 сек. в радиусе 2.5 бл.'
+      - ''
+      - '&x&8&3&b&8&9&c&oII. Пассивно:'
+      - '&x&d&b&d&b&d&bСтрелы летят в 2 раза быстрее'
+      - ''
+      - '&x&8&3&b&8&9&c&oIII. Пассивно:'
+      - '&x&d&b&d&b&d&bШанс 20% нанести доп. урон за кол-во брони врага'
+      - ''
+    durability:
+      max_custom_durability: 1000
+    resource:
+      material: BOW
+      generate: true
+      textures:
+      - ranged/em_bow
+  gravity_gun:
+    enabled: true
+    display_name: '&x&8&0&c&c&d&b&l‹🏹› Гравитационное ружьё'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Устройство для манипуляции гравитацией. ።'
+      - ''
+      - '&x&9&b&d&d&b&a(Способность)'
+      - '&x&6&6&6&6&6&6(ø) При полной натяжке:'
+      - ''
+      - '&x&8&3&b&8&9&c&oI. Без Shift:'
+      - '&x&d&b&d&b&d&bОтталкивает при попадании, не нанося урона'
+      - ''
+      - '&x&8&3&b&8&9&c&oII. С зажатым Shift:'
+      - '&x&d&b&d&b&d&bПритягивает при попадании, не нанося урона'
+      - ''
+    durability:
+      max_custom_durability: 1000
+    resource:
+      material: BOW
+      generate: true
+      textures:
+      - ranged/gravity_gun
+  pulse_rifle:
+    enabled: true
+    display_name: '&x&7&3&8&f&b&3&l‹🏹› Импульсная винтовка'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Лазерное оружие с особыми ядрами. ።'
+      - ''
+      - '&x&9&b&d&d&b&a(Способность)'
+      - '&x&6&6&6&6&6&6(ø) При полной натяжке:'
+      - ''
+      - '&x&8&3&b&8&9&c&oI. Каждый 5-ый выстрел :'
+      - '&x&d&b&d&b&d&bОслепляет и блокирует урон от врага на 5 сек.'
+      - ''
+      - '&x&8&3&b&8&9&c&oII. Пассивно:'
+      - '&x&d&b&d&b&d&bШанс 30% поджечь и нанести доп. урон'
+      - ''
+    durability:
+      max_custom_durability: 1000
+    resource:
+      material: CROSSBOW
+      generate: true
+      textures:
+      - ranged/pulse_rifle
+  tesla_crossbow:
+    enabled: true
+    display_name: '&x&b&e&7&b&e&7&l‹🏹› Тесла-арбалет Разряд'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Электрическое оружие массового поражения. ።'
+      - ''
+      - '&x&9&b&d&d&b&a(Способность)'
+      - '&x&6&6&6&6&6&6(ø) При полной натяжке:'
+      - ''
+      - '&x&8&3&b&8&9&c&oI. С зажатым Shift (10с.):'
+      - '&x&d&b&d&b&d&bОглушает врага на 1 сек.'
+      - ''
+      - '&x&8&3&b&8&9&c&oII. Пассивно:'
+      - '&x&d&b&d&b&d&bВыпускает 3 настоящие стрелы за раз'
+      - ''
+      - '&x&8&3&b&8&9&c&oIII. Цепная молния:'
+      - '&x&d&b&d&b&d&bБьёт током соседних врагов в радиусе 5 блоков,'
+      - '&x&d&b&d&b&d&bнанося 50% от урона первому врагу'
+      - ''
+    durability:
+      max_custom_durability: 1000
+    resource:
+      material: CROSSBOW
+      generate: true
+      textures:
+      - ranged/tesla_crossbow
+  glitch_gun:
+    enabled: true
+    display_name: '&x&9&4&6&0&d&a&l‹🏹› Глитч-Ган'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Отключение от сети неизбежно. ።'
+      - ''
+      - '&x&9&b&d&d&b&a(Способность)'
+      - '&x&6&6&6&6&6&6(ø) При полной натяжке:'
+      - ''
+      - '&x&8&3&b&8&9&c&oI. С зажатым Shift (20с.):'
+      - '&x&d&b&d&b&d&bШанс 30% отключить все способности'
+      - '&x&d&b&d&b&d&bброни врага на 10 сек.'
+      - ''
+      - '&x&8&3&b&8&9&c&oII. Пассивно:'
+      - '&x&d&b&d&b&d&bШанс 50% повернуть камеру врага'
+      - ''
+    durability:
+      max_custom_durability: 1000
+    resource:
+      material: CROSSBOW
+      generate: true
+      textures:
+      - ranged/glitch_gun

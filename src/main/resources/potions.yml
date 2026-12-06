@@ -1,0 +1,551 @@
+runtime:
+  splash-fallback-radius: 5.0
+  splash-fallback-radius-y: 2.0
+  # Шаблон ActionBar при броске сплэш-зелья (только кастомные зелья).
+  # Поддерживает MiniMessage: <red>, <#rrggbb>, <bold>, <gradient:...> и т.д.
+  # {name}     — название зелья (с его собственными MiniMessage-тегами)
+  # {duration} — длительность (пример: "1 минута", "30 секунд")
+  splash-hud-message: "{name} <#979797>| <#DBDBDB>Длительность<gray>: <#E3388B>{duration}"
+  splash-distance-falloff-enabled: true
+  splash-duration-min-multiplier: 0.35
+  splash-duration-max-distance: 30.0
+  splash-duration-max-flight-ticks: 40
+
+potions:
+
+  # ═══════════════════════════════════════════════════════
+  # 1) Реверс-Матрица — splash-зелье
+  #    Увеличивает входящий урон цели (обратное Сопротивление II)
+  # ═══════════════════════════════════════════════════════
+  potion_revres:
+    material: SPLASH_POTION
+    name: "<#E05959><b>‹</b><#74ADE3>⚗<#E05959><b>›</b> <b><gradient:#74ADE3:#E05959>Реверс-Матрица</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#74ADE3>•<dark_gray>) <#DBDBDB>Обратное сопротивление II на 0:45  "
+      - "  <#979797>Увеличивает входящий урон  "
+      - ""
+    color: "#74ADE3"
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    settings:
+      duration-seconds: 45
+      # Множитель увеличения урона: 0.4 = +40% (аналог Resistance II наоборот)
+      damage-amplifier: 0.4
+      splash-sound: ENTITY_SPLASH_POTION_BREAK
+      splash-sound-volume: 1.0
+      splash-sound-pitch: 0.9
+      splash-particle: SPELL_WITCH
+      splash-particle-count: 18
+      splash-particle-offset: 0.4
+      hit-particle: REDSTONE
+      hit-particle-color: "#74ADE3"
+      hit-particle-size: 1.2
+      hit-particle-count: 10
+      hit-particle-offset: 0.3
+
+  # ═══════════════════════════════════════════════════════
+  # 2) Сбой калибровки — splash-зелье
+  #    Через delay-seconds — урон атакующего снижается на damage-reduction
+  # ═══════════════════════════════════════════════════════
+  potion_calibration:
+    material: SPLASH_POTION
+    name: "<#7884E3><b>‹</b><#D4DC82>⚗<#7884E3><b>›</b> <b><gradient:#D4DC82:#7884E3>Сбой калибровки</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#D4DC82>•<dark_gray>) <#DBDBDB>Спустя 1 мин. урон игрока уменьшится  "
+      - "      <#DBDBDB>на 30% на 1:30 мин  "
+      - ""
+    color: "#c8d41d"
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    settings:
+      delay-seconds: 60
+      duration-seconds: 90
+      # Коэффициент снижения урона: 0.2 = -20%
+      damage-reduction: 0.3
+
+  # ═══════════════════════════════════════════════════════
+  # 3) Био-бустер — обычное зелье (выпивается)
+  #    Сила III, Скорость III, Регенерация II, Огнестойкость + побочные
+  # ═══════════════════════════════════════════════════════
+  potion_booster:
+    material: POTION
+    name: "<#789EE3><b>‹</b><#EA7FC1>🧪<#789EE3><b>›</b> <b><gradient:#EA7FC1:#789EE3>Био-бустер</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#EA7FC1>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Сила III <gray>(02:00)"
+      - "   <#ABE1FF>Скорость III <gray>(02:00)"
+      - "   <#ABE1FF>Регенерация II <gray>(00:30)"
+      - "   <#ABE1FF>Огнестойкость <gray>(03:00)"
+      - "   <#FF5A83>Голод X <gray>(00:10)"
+      - "   <#FF5A83>Замедление X <gray>(00:05)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#EA7FC1"
+    settings:
+      # Формат: "EFFECT_TYPE:amplifier:seconds"
+      # amplifier 0-indexed: Strength III = amplifier 2, Speed III = amplifier 2
+      effects:
+        - "INCREASE_DAMAGE:2:120"     # Сила III — 2 мин
+        - "SPEED:2:120"              # Скорость III — 2 мин
+        - "REGENERATION:1:30"        # Регенерация II — 30 сек
+        - "FIRE_RESISTANCE:0:180"    # Огнестойкость — 3 мин
+        - "HUNGER:9:10"              # Голод X — 10 сек
+        - "SLOW:9:5"                 # Замедление X — 5 сек
+
+  # ═══════════════════════════════════════════════════════
+  # 4) Нео-Флеш — splash-зелье
+  #    Свечение, Слепота, Тошнота на попавших под splash
+  # ═══════════════════════════════════════════════════════
+  potion_neo-flash:
+    material: SPLASH_POTION
+    name: "<#B5CF79><b>‹</b><#A3B8B4>⚗<#B5CF79><b>›</b> <b><gradient:#A3B8B4:#B5CF79>Нео-Флеш</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#A3B8B4>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#FF5A83>Свечение <gray>(03:00)"
+      - "   <#FF5A83>Слепота <gray>(00:30)"
+      - "   <#FF5A83>Тошнота <gray>(00:20)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#B5CF79"
+    settings:
+      splash-sound: ENTITY_SPLASH_POTION_BREAK
+      splash-sound-volume: 1.0
+      splash-sound-pitch: 1.4
+      splash-particle: FIREWORKS_SPARK
+      splash-particle-count: 22
+      splash-particle-offset: 0.5
+      hit-particle: FIREWORKS_SPARK
+      hit-particle-count: 12
+      hit-particle-offset: 0.35
+      effects:
+        - "GLOWING:0:180"            # Свечение — 3 мин
+        - "BLINDNESS:0:30"           # Слепота — 30 сек
+        - "CONFUSION:0:20"           # Тошнота — 20 сек
+
+  # ═══════════════════════════════════════════════════════
+  # 5) Раствор биохимика — обычное зелье (выпивается)
+  #    Комплекс бафов + серьёзные дебаффы
+  # ═══════════════════════════════════════════════════════
+  potion_biohimik:
+    material: POTION
+    name: "<#E73459><b>‹</b><#BD89DC>🧪<#E73459><b>›</b> <b><gradient:#BD89DC:#E73459>Раствор биохимика</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#BD89DC>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Сила III <gray>(02:00)"
+      - "   <#ABE1FF>Сопротивление II <gray>(03:00)"
+      - "   <#ABE1FF>Скорость II <gray>(03:00)"
+      - "   <#ABE1FF>Невидимость <gray>(02:00)"
+      - "   <#ABE1FF>Огнестойкость <gray>(02:00)"
+      - "   <#FF5A83>Замедление IV <gray>(00:20)"
+      - "   <#FF5A83>Слепота <gray>(00:10)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#E73459"
+    settings:
+      effects:
+        - "INCREASE_DAMAGE:1:120"    # Сила II — 2 мин
+        - "DAMAGE_RESISTANCE:1:180"  # Сопротивление II — 3 мин
+        - "SPEED:1:180"              # Скорость II — 3 мин
+        - "INVISIBILITY:0:120"       # Невидимость — 2 мин
+        - "FIRE_RESISTANCE:0:120"    # Огнестойкость — 2 мин
+        - "SLOW:3:20"                # Замедление IV — 20 сек
+        - "BLINDNESS:0:10"           # Слепота — 10 сек
+
+  # ═══════════════════════════════════════════════════════
+  # 6) Аптайм — splash-зелье
+  #    Долгосрочные бафы — применяется ко всем попавшим под splash
+  # ═══════════════════════════════════════════════════════
+  potion_uptime:
+    material: SPLASH_POTION
+    name: "<#34E773><b>‹</b><#DC89B8>⚗<#34E773><b>›</b> <b><gradient:#DC89B8:#34E773>Аптайм</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#DC89B8>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Сила <gray>(05:00)"
+      - "   <#ABE1FF>Сопротивление <gray>(05:00)"
+      - "   <#ABE1FF>Скорость <gray>(05:00)"
+      - "   <#ABE1FF>Невидимость <gray>(10:00)"
+      - "   <#ABE1FF>Регенерация <gray>(03:00)"
+      - "   <#ABE1FF>Огнестойкость <gray>(10:00)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#DC89B8"
+    settings:
+      splash-sound: ENTITY_SPLASH_POTION_BREAK
+      splash-sound-volume: 1.0
+      splash-sound-pitch: 1.1
+      splash-particle: SPELL_INSTANT
+      splash-particle-count: 20
+      splash-particle-offset: 0.45
+      hit-particle: VILLAGER_HAPPY
+      hit-particle-count: 10
+      hit-particle-offset: 0.35
+      effects:
+        - "INCREASE_DAMAGE:0:300"    # Сила I — 5 мин
+        - "DAMAGE_RESISTANCE:0:300"  # Сопротивление I — 5 мин
+        - "SPEED:0:300"              # Скорость I — 5 мин
+        - "INVISIBILITY:0:600"       # Невидимость — 10 мин
+        - "REGENERATION:0:180"       # Регенерация I — 3 мин
+        - "FIRE_RESISTANCE:0:600"    # Огнестойкость — 10 мин
+
+  # ═══════════════════════════════════════════════════════
+  # 7) Грави-Буст — обычное зелье (выпивается)
+  #    Прыгучесть VIII + Замедление III
+  # ═══════════════════════════════════════════════════════
+  potion_jump:
+    material: POTION
+    name: "<#8CE0A5><b>‹</b><#45FF68>🧪<#8CE0A5><b>›</b> <b><gradient:#45FF68:#8CE0A5>Грави-Буст</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#45FF68>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Прыгучесть VIII <gray>(01:00)"
+      - "   <#FF5A83>Замедление III <gray>(01:00)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#45FF68"
+    settings:
+      effects:
+        - "JUMP:7:60"                # Прыгучесть VIII — 1 мин
+        - "SLOW:2:60"                # Замедление III — 1 мин
+
+  # ═══════════════════════════════════════════════════════
+  # 8) Стальной таран — обычное зелье (выпивается)
+  #    Сила V, Замедление V, Слепота
+  # ═══════════════════════════════════════════════════════
+  potion_taran:
+    material: POTION
+    name: "<#FF2929><b>‹</b><#A05EFF>🧪<#FF2929><b>›</b> <b><gradient:#FF2929:#A05EFF>Стальной таран</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#A05EFF>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Сила V <gray>(00:30)"
+      - "   <#FF5A83>Замедление V <gray>(00:30)"
+      - "   <#FF5A83>Слепота <gray>(00:10)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#FF2929"
+    settings:
+      effects:
+        - "INCREASE_DAMAGE:4:30"     # Сила V — 30 сек
+        - "SLOW:4:30"                # Замедление V — 30 сек
+        - "BLINDNESS:0:10"           # Слепота — 10 сек
+
+  # ═══════════════════════════════════════════════════════
+  # 9) Ускорительная волна — обычное зелье (выпивается)
+  #    Скорость IV + Слабость II
+  # ═══════════════════════════════════════════════════════
+  potion_speed:
+    material: POTION
+    name: "<#33D6FF><b>‹</b><#29FFD3>🧪<#33D6FF><b>›</b> <b><gradient:#29FFD3:#33D6FF>Ускорительная волна</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#29FFD3>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Скорость IV <gray>(01:00)"
+      - "   <#FF5A83>Слабость II <gray>(01:00)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#33D6FF"
+    settings:
+      effects:
+        - "SPEED:3:60"               # Скорость IV — 1 мин
+        - "WEAKNESS:1:60"            # Слабость II — 1 мин
+
+  # ═══════════════════════════════════════════════════════
+  # 10) Высокий вольтаж — обычное зелье (выпивается)
+  # ═══════════════════════════════════════════════════════
+  potion_voltage:
+    material: POTION
+    name: "<#33FFBC><b>‹</b><#BFC98C>🧪<#33FFBC><b>›</b> <b><gradient:#BFC98C:#33FFBC>Высокий вольтаж</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#BFC98C>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Спешка III <gray>(01:30)"
+      - "   <#ABE1FF>Сила II <gray>(01:00)"
+      - "   <#FF5A83>Моментальный урон II"
+      - "   <#FF5A83>Отравление II <gray>(00:20)"
+      - "   <#FF5A83>Свечение <gray>(01:30)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#33FFBC"
+    settings:
+      effects:
+        - "FAST_DIGGING:2:90"        # Спешка III — 1:30
+        - "INCREASE_DAMAGE:1:60"     # Сила II — 1:00
+        - "HARM:1:1"                 # Моментальный урон II
+        - "POISON:1:20"              # Отравление II — 20 сек
+        - "GLOWING:0:90"             # Свечение — 1:30
+
+  # ═══════════════════════════════════════════════════════
+  # 11) Светлый перегрев — splash-зелье
+  # ═══════════════════════════════════════════════════════
+  potion_peregrev:
+    material: SPLASH_POTION
+    name: "<#7033FF><b>‹</b><#D0E955>⚗<#7033FF><b>›</b> <b><gradient:#D0E955:#7033FF>Светлый перегрев</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#D0E955>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Сила IV <gray>(01:00)"
+      - "   <#ABE1FF>Сопротивление III <gray>(01:00)"
+      - "   <#FF5A83>Замедление III <gray>(01:30)"
+      - "   <#FF5A83>Иссушение IV <gray>(00:10)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#7033FF"
+    settings:
+      effects:
+        - "INCREASE_DAMAGE:3:60"     # Сила IV — 1:00
+        - "DAMAGE_RESISTANCE:2:60"   # Сопротивление III — 1:00
+        - "SLOW:2:90"                # Замедление III — 1:30
+        - "WITHER:3:10"              # Иссушение IV — 10 сек
+
+  # ═══════════════════════════════════════════════════════
+  # 12) Тяжёлый закал — обычное зелье (выпивается)
+  # ═══════════════════════════════════════════════════════
+  potion_zakal:
+    material: POTION
+    name: "<#EA2987><b>‹</b><#514FFF>🧪<#EA2987><b>›</b> <b><gradient:#514FFF:#EA2987>Тяжёлый закал</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#514FFF>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Сопротивление IV <gray>(02:00)"
+      - "   <#FF5A83>Замедление III <gray>(01:00)"
+      - "   <#FF5A83>Слабость IV <gray>(00:40)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#514FFF"
+    settings:
+      effects:
+        - "DAMAGE_RESISTANCE:3:120"  # Сопротивление IV — 2:00
+        - "SLOW:2:120"               # Замедление III — 2:00
+        - "WEAKNESS:3:40"            # Слабость IV — 40 сек
+
+  # ═══════════════════════════════════════════════════════
+  # 13) Фантомка — обычное зелье (выпивается)
+  # ═══════════════════════════════════════════════════════
+  potion_phantomka:
+    material: POTION
+    name: "<#66EDFF><b>‹</b><#D23EEA>🧪<#66EDFF><b>›</b> <b><gradient:#D23EEA:#66EDFF>Фантомка</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#D23EEA>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Невидимость <gray>(14:00)"
+      - "   <#ABE1FF>Ночное зрение <gray>(15:00)"
+      - "   <#FF5A83>Слабость X <gray>(02:00)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#D23EEA"
+    settings:
+      effects:
+        - "INVISIBILITY:0:840"       # Невидимость — 14 мин
+        - "NIGHT_VISION:0:900"       # Ночное зрение — 15 мин
+        - "WEAKNESS:9:120"           # Слабость X — 2 мин
+
+  # ═══════════════════════════════════════════════════════
+  # 14) Откачка — обычное зелье (выпивается)
+  # ═══════════════════════════════════════════════════════
+  potion_life:
+    material: POTION
+    name: "<#C5FF80><b>‹</b><#FF4FC2>🧪<#C5FF80><b>›</b> <b><gradient:#FF4FC2:#C5FF80>Откачка</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#FF4FC2>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Прилив здоровья V <gray>(01:30)"
+      - "   <#ABE1FF>Регенерация <gray>(01:00)"
+      - "   <#FF5A83>Слабость II <gray>(01:00)"
+      - "   <#FF5A83>Иссушение V <gray>(00:10)"
+      - "   <#FF5A83>Замедление X <gray>(00:10)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#FF4FC2"
+    settings:
+      effects:
+        - "HEALTH_BOOST:4:90"        # Прилив здоровья V — 1:30
+        - "REGENERATION:0:60"        # Регенерация I — 1:00
+        - "WEAKNESS:1:60"            # Слабость II — 1:00
+        - "WITHER:4:10"              # Иссушение V — 10 сек
+        - "SLOW:9:10"                # Замедление X — 10 сек
+
+  # ═══════════════════════════════════════════════════════
+  # 15) Сетевая глушилка — splash-зелье
+  # ═══════════════════════════════════════════════════════
+  potion_jammer:
+    material: SPLASH_POTION
+    name: "<#FF3B3B><b>‹</b><#EA993E>⚗<#FF3B3B><b>›</b> <b><gradient:#EA993E:#FF3B3B>Сетевая заглушка</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#EA993E>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#FF5A83>Замедление X <gray>(00:30)"
+      - "   <#FF5A83>Слепота X <gray>(00:30)"
+      - "   <#FF5A83>Слабость X <gray>(00:30)"
+      - "   <#FF5A83>Иссушение III <gray>(00:20)"
+      - "   <#FF5A83>Тошнота X <gray>(00:40)"
+      - "   <#FF5A83>Свечение <gray>(00:30)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#EA993E"
+    settings:
+      effects:
+        - "SLOW:9:30"                # Замедление X — 30 сек
+        - "BLINDNESS:9:30"           # Слепота X — 30 сек
+        - "WEAKNESS:9:30"            # Слабость X — 30 сек
+        - "WITHER:2:20"              # Иссушение III — 20 сек
+        - "CONFUSION:9:40"           # Тошнота X — 40 сек
+        - "GLOWING:0:30"             # Свечение — 30 сек
+
+  # ═══════════════════════════════════════════════════════
+  # 16) Стаканное: Зелье силы
+  # ═══════════════════════════════════════════════════════
+  potion_stack_strength:
+    material: POTION
+    name: "<#B14545><b>‹</b><#FF5C5C>🧪<#B14545><b>›</b> <b><#FF5C5C>Зелье силы</b>"
+    lore:
+      - "<gray> ። А меня можно только купить в /shop :) ። "
+      - ""
+      - " <dark_gray>(<#FF5C5C>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Сила II <gray>(02:00)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#932423"
+    default-amount: 16
+    settings:
+      effects:
+        - "INCREASE_DAMAGE:1:120"    # Сила II — 2:00
+
+  # ═══════════════════════════════════════════════════════
+  # 17) Стаканное: Зелье регенерации
+  # ═══════════════════════════════════════════════════════
+  potion_stack_regeneration:
+    material: POTION
+    name: "<#BA4A98><b>‹</b><#F35FC6>🧪<#BA4A98><b>›</b> <#F35FC6><b>Зелье регенерации</b>"
+    lore:
+      - "<gray> ። А меня можно только купить в /shop :) ። "
+      - ""
+      - " <dark_gray>(<#F35FC6>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Регенерация II <gray>(00:30)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#CD5CAB"
+    default-amount: 16
+    settings:
+      effects:
+        - "REGENERATION:1:30"        # Регенерация II — 30 сек
+
+  # ═══════════════════════════════════════════════════════
+  # 18) Стаканное: Зелье исцеления
+  # ═══════════════════════════════════════════════════════
+  potion_stack_heal:
+    material: POTION
+    name: "<#BA3B6A><b>‹</b><#F54C8A>🧪<#BA3B6A><b>›</b> <#F54C8A><b>Зелье исцеления</b>"
+    lore:
+      - "<gray> ። А меня можно только купить в /shop :) ። "
+      - ""
+      - " <dark_gray>(<#F54C8A>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Исцеление II"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#F54C8A"
+    default-amount: 16
+    settings:
+      effects:
+        - "HEAL:1:1"                 # Исцеление II
+
+  # ═══════════════════════════════════════════════════════
+  # 19) Стаканное: Зелье скорости
+  # ═══════════════════════════════════════════════════════
+  potion_stack_speed:
+    material: POTION
+    name: "<#49839D><b>‹</b><#6BC9F3>🧪<#49839D><b>›</b> <#6BC9F3><b>Зелье скорости</b>"
+    lore:
+      - "<gray> ። А меня можно только купить в /shop :) ። "
+      - ""
+      - " <dark_gray>(<#6BC9F3>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Скорость II <gray>(02:00)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#6BC9F3"
+    default-amount: 16
+    settings:
+      effects:
+        - "SPEED:1:120"              # Скорость II — 2:00
+
+  # ═══════════════════════════════════════════════════════
+  # 20) Стаканное: Зелье огнестойкости
+  # ═══════════════════════════════════════════════════════
+  potion_stack_fire_resistance:
+    material: POTION
+    name: "<#9F6D2C><b>‹</b><#DBA644>🧪<#9F6D2C><b>›</b> <#E49A3A><b>Зелье огнестойкости</b>"
+    lore:
+      - "<gray> ። А меня можно только купить в /shop :) ። "
+      - ""
+      - " <dark_gray>(<#E49A3A>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Огнестойкость <gray>(12:00)"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    color: "#E49A3A"
+    default-amount: 16
+    settings:
+      effects:
+        - "FIRE_RESISTANCE:0:720"    # Огнестойкость — 12:00

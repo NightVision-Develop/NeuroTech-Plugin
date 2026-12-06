@@ -1,0 +1,42 @@
+info:
+  namespace: nightvision
+
+huds:
+  neirovisors:
+    enabled: true
+    show:
+      # ItemsAdder 3.6.x must create the HUD in the player's holder first.
+      # NeuroTech hides it through the API while no compatible armor is worn.
+      auto: true
+      creative: true
+      underwater: true
+      riding: true
+    type: STATUS
+    x_position_pixels: 10
+    direction: LEFT
+    value:
+      player_stat_name: neuro_armor_durability
+      start: 10
+      min: 0
+      max: 10
+    images:
+      positive: "nightvision:armor_bar_positive"
+      half: "nightvision:armor_bar_half"
+      negative: "nightvision:armor_bar_negative"
+
+font_images:
+  armor_bar_positive:
+    suggest_in_command: false
+    path: "font/hud/neirovisors/neurovisor_positive.png"
+    y_position: 0
+    scale_ratio: 32
+  armor_bar_half:
+    suggest_in_command: false
+    path: "font/hud/neirovisors/neurovisor_half.png"
+    y_position: 0
+    scale_ratio: 32
+  armor_bar_negative:
+    suggest_in_command: false
+    path: "font/hud/neirovisors/neurovisor_negative.png"
+    y_position: 0
+    scale_ratio: 32

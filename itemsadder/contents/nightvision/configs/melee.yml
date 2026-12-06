@@ -1,0 +1,125 @@
+info:
+  namespace: nightvision
+items:
+  astral_edge:
+    enabled: true
+    display_name: '&x&4&c&a&2&f&3&l‹🗡› Астральное лезвие'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Оружие призрачных убийц. ።'
+      - ''
+      - '&x&e&5&9&6&a&4(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в основной руке:'
+      - ''
+      - '&x&c&8&8&3&8&f&oI. При ПКМ (30с.):'
+      - '&x&d&b&d&b&d&bНевидимость + Телепортация за спину врага'
+      - ''
+      - '&x&c&8&8&3&8&f&oII. Скрытый убийца:'
+      - '&x&d&b&d&b&d&bУрон умножается на x1.5 раза при ударе в спину'
+      - ''
+    durability:
+      max_custom_durability: 1000
+    resource:
+      material: NETHERITE_SWORD
+      generate: false
+      model_path: melee/astral_edge
+  glitch_blade:
+    enabled: true
+    display_name: glitch_blade
+    durability:
+      max_custom_durability: 1000
+    resource:
+      material: NETHERITE_SWORD
+      generate: false
+      model_path: melee/glitch_blade
+  glitch_blade_2:
+    enabled: true
+    display_name: '&x&9&6&2&0&c&a&l‹🗡› Глитч-Клинок'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Разрывает материю на молекулярном уровне. ።'
+      - ''
+      - '&x&e&5&9&6&a&4(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в основной руке:'
+      - ''
+      - '&x&c&8&8&3&8&f&oI. При ПКМ (40с.):'
+      - '&x&d&b&d&b&d&bПрыжок и удар по земле, замораживающий врагов на 3 сек.'
+      - ''
+      - '&x&c&8&8&3&8&f&oII. Антидэф:'
+      - '&x&d&b&d&b&d&bТратит больше прочности брони врага в x2.5 раза'
+      - ''
+    durability:
+      max_custom_durability: 1000
+    resource:
+      material: NETHERITE_SWORD
+      generate: false
+      model_path: melee/glitch_blade_2
+  resonator:
+    enabled: true
+    display_name: '&x&5&8&d&d&d&0&l‹🗡› Резонатор'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Тяжко на душе, легко в бою. ።'
+      - ''
+      - '&x&e&5&9&6&a&4(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в основной руке:'
+      - ''
+      - '&x&c&8&8&3&8&f&oI. При ПКМ (40с.):'
+      - '&x&d&b&d&b&d&bДальность атаки 6 блоков на 10 сек.'
+      - '&x&d&b&d&b&d&bПолное сопротивление откидыванию на 10 сек.'
+      - ''
+      - '&x&c&8&8&3&8&f&oII. Берсерк:'
+      - '&x&d&b&d&b&d&bСила 4 на 6 сек. после убийства врага'
+      - ''
+      - '&x&c&8&8&3&8&f&oIII. Пассивно:'
+      - '&x&d&b&d&b&d&b+0.5 Урон'
+      - '&x&d&b&d&b&d&bПостоянное Замедление 2 и Утомление 2'
+      - ''
+    durability:
+      max_custom_durability: 1000
+    resource:
+      material: NETHERITE_SWORD
+      generate: false
+      model_path: melee/resonator
+  sinhro_katana:
+    enabled: true
+    display_name: '&x&7&4&e&3&9&2&l‹🗡› Синхро-Катана'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Валькирия рядом не стоит. ።'
+      - ''
+      - '&x&e&5&9&6&a&4(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в основной руке:'
+      - ''
+      - '&x&c&8&8&3&8&f&oI. При ПКМ (30с.):'
+      - '&x&d&b&d&b&d&bОрбитальный удар всем вокруг на 7 сек.'
+      - ''
+      - '&x&c&8&8&3&8&f&oII. Кровотечение:'
+      - '&x&d&b&d&b&d&b10% шанс наложить кровотечение врагу'
+      - ''
+      - '&x&c&8&8&3&8&f&oIII. Пассивно:'
+      - '&x&d&b&d&b&d&bБыстрая атака, но меньший урон'
+      - ''
+    durability:
+      max_custom_durability: 1000
+    resource:
+      material: NETHERITE_SWORD
+      generate: false
+      model_path: melee/sinhro_katana
+  electroclaws_predator:
+    enabled: true
+    display_name: '&x&e&e&5&0&7&d&l‹🗡› Электрокогти Хищник'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Разрывают плоть на куски. ።'
+      - ''
+      - '&x&e&5&9&6&a&4(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда пара в обеих руках:'
+      - ''
+      - '&x&c&8&8&3&8&f&oI. При ПКМ (25с.):'
+      - '&x&d&b&d&b&d&bОтскок назад, оставляя за собой откидывающий взрыв'
+      - ''
+      - '&x&c&8&8&3&8&f&oII. Пассивно:'
+      - '&x&d&b&d&b&d&bПостоянная Спешка при ношении пары'
+      - ''
+    durability:
+      max_custom_durability: 1000
+    resource:
+      material: NETHERITE_SWORD
+      generate: false
+      model_path: melee/electroclaws_predator

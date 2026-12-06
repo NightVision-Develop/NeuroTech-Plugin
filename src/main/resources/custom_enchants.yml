@@ -1,0 +1,896 @@
+# ====================================================================================
+# Документация custom_enchants.yml
+# ====================================================================================
+# max-custom-enchants-per-item: лимит кастомных зачарований на предмет.
+# allow-unknown: разрешать неизвестные/неописанные зачарования.
+#
+# enchantments.<id>:
+#   name: отображаемое имя.
+#   description: описание зачарования (строка или список строк для lore книги).
+#   max-level: максимальный уровень.
+#   allowed-categories: допустимые категории (melee, ranged, boots, any).
+#   settings: параметры, читаемые конкретной логикой зачарования.
+# lore:
+#   enabled: показывать блок кастомных чар в lore предмета.
+#   separator-before: добавлять разделитель между базовым lore и блоком чар.
+#   separator-line: строка-разделитель ("" = пустая строка).
+#   header: заголовок блока кастомных чар.
+#   enchant-line-format: формат строки зачарования.
+#   description-line-format: формат строки описания.
+#   include-description: показывать description из enchantments.<id>.description.
+# ====================================================================================
+# Ограничения кастомных зачарований (через PDC)
+max-custom-enchants-per-item: 3
+allow-unknown: false
+lore:
+  enabled: true
+  separator-before: true
+  separator-line: "<white> "
+  header: "<dark_gray>Уник. зачарования:"
+  enchant-line-format: "<#E83481><b> ◆ </b><gradient:#D999ED:#9957ED>{name}</gradient> <#B450E2>{level_roman}"
+  description-line-format: "<dark_gray>  {text}"
+  include-description: false
+
+enchantments:
+  no_roof:
+    name: "Дом без крыши"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Если у врага нет шлема, урон  <reset>"
+      - "<#DBDBDB>   по нему увеличивается в <#C282CF>2 <#A469D0>раза  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Топоры/Трезубец  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [axe, trident]
+    settings:
+      damage-multiplier: 2.0
+
+  lava_walker:
+    name: "Огнеход"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Позволяет ходить по лаве.  <reset>"
+      - "<#DBDBDB>   Источник становится <#C282CF>постоянным обсидианом<#DBDBDB>,  <reset>"
+      - "<#979797>   течение — временным камнем на 5/8/12 сек.  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Ботинки  <reset>"
+      - "<white> "
+    max-level: 3
+    allowed-categories: [boots]
+    settings:
+      # Время возврата камня из текущей лавы. Обсидиан из источника остаётся навсегда.
+      revert-window-seconds: 5
+      # Износ за каждый новый блок лавы, превращённый в обсидиан/камень.
+      # Для нейро-сета расходуется общая прочность нейровизора; для обычных ботинок — их прочность.
+      # «Прочность» на нейровизоре/обычных ботинках уменьшает фактический износ.
+      # 0 отключает расход.
+      # Можно переопределить для конкретного уровня в levels.N.
+      durability-cost-per-block: 2
+    levels:
+      1:
+        revert-window-seconds: 5
+      2:
+        revert-window-seconds: 8
+      3:
+        revert-window-seconds: 12
+
+  soul_hunter:
+    name: "Ловец душ"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>После убийства игрока накапливаются  <reset>"
+      - "<#DBDBDB>   доп. <#C282CF>+5% <#A469D0>урона<#DBDBDB> за каждого игрока  <reset>"
+      - "<#979797>   на 20/25 сек.  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Мечи/Топоры/Трезубец  <reset>"
+      - "<white> "
+    max-level: 2
+    allowed-categories: [sword, axe, trident]
+    settings:
+      bonus-step: 0.05
+      max-bonus: 0.20
+      duration-seconds: 20
+    levels:
+      1:
+        max-bonus: 0.20
+        duration-seconds: 20
+      2:
+        max-bonus: 0.30
+        duration-seconds: 25
+
+  auto_repair:
+    name: "Саморемонт"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>В наковальне всегда будет одна  <reset>"
+      - "<#DBDBDB>   и та же цена за ремонт - <#C282CF>5 <#A469D0>уровней опыта  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Все предметы  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [any]
+    settings:
+      repair-cost: 5
+
+  antidef:
+    name: "Антидеф"
+    max-level: 1
+    allowed-categories: [melee]
+    settings:
+      damage-per-hit: 3
+
+  berserk:
+    name: "Берсерк"
+    max-level: 1
+    allowed-categories: [melee]
+    settings:
+      duration: 3
+      amplifier: 3
+
+  bleeding:
+    name: "Кровотечение"
+    max-level: 1
+    allowed-categories: [melee]
+    settings:
+      chance: 0.07
+      ticks: 5
+      interval: 20
+      damage: 1.0
+
+  silent_killer:
+    name: "Скрытый убийца"
+    max-level: 1
+    allowed-categories: [melee]
+    settings:
+      dot-threshold: 0.5
+      damage-multiplier: 1.5
+      particle-count: 10
+
+  bombovoz:
+    name: "Бомбовоз"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Создает взрыв после смерти, нанося  <reset>"
+      - "<#DBDBDB>   всем урон в радиусе <#C282CF>7 <#A469D0>бл.  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Нагрудник  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [chestplate]
+    settings:
+      power: 4.0
+      break-blocks: true
+
+  communism:
+    name: "Коммунизм"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Обычные враждебные мобы <#C282CF>не атакуют  <reset>"
+      - "<#DBDBDB>   Вас, если их не ударить  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Шлем  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [helmet]
+    settings: {}
+
+  maneuver:
+    name: "Манёвр"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Шанс <#C282CF>5%<dark_gray>/<#C282CF>8%<#DBDBDB> полностью уклониться от атаки  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Нагрудник  <reset>"
+      - "<white> "
+    max-level: 2
+    allowed-categories: [chestplate]
+    settings:
+      chance: 0.05
+    levels:
+      1:
+        chance: 0.05
+      2:
+        chance: 0.08
+
+  long_scope:
+    name: "Дальний прицел"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>С расстояния 10+ метров  <reset>"
+      - "<#DBDBDB>   урон от стрелы повышается в <#C282CF>2 <#A469D0>раза  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Арбалет  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [crossbow]
+    settings:
+      min-distance: 10.0
+      damage-multiplier: 2.0
+      crossbow-cooldown-ticks: 100
+
+  torn_wings:
+    name: "Рванные крылья"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>При атаке запрещает противнику  <reset>"
+      - "<#DBDBDB>   использовать элитры на <#C282CF>10 <#A469D0>сек.  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Мечи/Топоры/Трезубец/Луки/Арбалеты  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [sword, axe, trident, bow, crossbow]
+    settings:
+      duration-seconds: 10
+      bow-full-force: 1.0
+
+  broken_course:
+    name: "Сбитый курс"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Добавляет <#C282CF>20%<dark_gray>/<#C282CF>30%<dark_gray>/<#C282CF>40%<#DBDBDB> к урону от стрелы  <reset>"
+      - "<#DBDBDB>   при попадении в игрока, на котором надеты элитры  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Луки/Арбалеты  <reset>"
+      - "<white> "
+    max-level: 3
+    allowed-categories: [bow, crossbow]
+    settings:
+      bow-full-force: 1.0
+      bonus: 0.20
+    levels:
+      1:
+        bonus: 0.20
+      2:
+        bonus: 0.30
+      3:
+        bonus: 0.40
+
+  expensive_tariff:
+    name: "Дорогой тариф"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>При убийстве моба вы получаете  <reset>"
+      - "<#DBDBDB>   в <#C282CF>1.5<dark_gray>/<#C282CF>2<dark_gray>/<#C282CF>3 <#A469D0>раза<#DBDBDB> больше неонитов  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Мечи/Топоры/Трезубец/Луки/Арбалеты  <reset>"
+      - "<white> "
+    max-level: 3
+    allowed-categories: [sword, axe, trident, bow, crossbow]
+    settings:
+      base-reward: 5.0
+      multiplier: 1.5
+    levels:
+      1:
+        multiplier: 1.5
+      2:
+        multiplier: 2.0
+      3:
+        multiplier: 3.0
+
+  explosive:
+    name: "Разрывной"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Шанс <#C282CF>20%<#DBDBDB> создать взрыв  <reset>"
+      - "<#DBDBDB>   через <#C282CF>3 <#A469D0>сек.<#DBDBDB> после приземления трезубца  <reset>"
+      - "<#DBDBDB>   Взрыв не чаще одного раза в минуту  <reset>"
+      - "<#979797>   Нельзя с: Отскок  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Трезубец  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [trident]
+    conflicts: [rebound]
+    settings:
+      chance: 0.20
+      delay-ticks: 60
+      cooldown-seconds: 60
+      power: 4.0
+      break-blocks: true
+      # WorldGuard-регионы, где взрыв чара «Разрывной» полностью запрещён
+      # (в том числе на спавне). ID без учёта регистра.
+      protected-regions:
+        - "spawn"
+
+  hook:
+    name: "Зацеп"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Притягивает игрока на <#C282CF>3<dark_gray>/<#C282CF>5<dark_gray>/<#C282CF>7 <#A469D0>бл.<#DBDBDB> в  <reset>"
+      - "<#DBDBDB>   сторону приземления трезубца после броска  <reset>"
+      - "<#979797>   Нельзя с: Отскок  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Трезубец  <reset>"
+      - "<white> "
+    max-level: 3
+    allowed-categories: [trident]
+    conflicts: [rebound]
+    settings:
+      pull-distance: 3.0
+    levels:
+      1:
+        pull-distance: 3.0
+      2:
+        pull-distance: 5.0
+      3:
+        pull-distance: 7.0
+
+  black_wounds:
+    name: "Чёрные раны"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Шанс <#C282CF>15%<#DBDBDB> при крите наложить  <reset>"
+      - "<#DBDBDB>   Иссушение II на <#C282CF>5 <#A469D0>сек.<dark_gray>/<#DBDBDB>III на <#C282CF>7 <#A469D0>сек.  <reset>"
+      - "<#979797>   Нельзя с: Токсин, Ледяные оковы, Белый шум  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Мечи/Топоры/Трезубец  <reset>"
+      - "<white> "
+    max-level: 2
+    allowed-categories: [sword, axe, trident]
+    conflicts: [toxin, ice_shackles, white_noise]
+    settings:
+      chance: 0.15
+      amplifier: 1
+    levels:
+      1:
+        amplifier: 1
+      2:
+        amplifier: 2
+
+  pereves:
+    name: "Перевес"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Постоянный эффект Замедления <#C282CF>I<dark_gray>/<#C282CF>II<dark_gray>/<#C282CF>III  <reset>"
+      - "<#DBDBDB>   при нахождении предмета в одной из рук  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Все предметы  <reset>"
+      - "<white> "
+    max-level: 3
+    allowed-categories: [any]
+    settings:
+      effect-duration-ticks: 40
+
+  crusher:
+    name: "Дробитель"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Копает все блоки в радиусе <#C282CF>2x2<dark_gray>/<#C282CF>3x3  <reset>"
+      - "<#DBDBDB>   Прочность утекает со всех блоков  <reset>"
+      - "<#979797>   <b>Shift + ПКМ</b> - включить/выключить Бульдозер"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Кирки/Топоры  <reset>"
+      - "<white> "
+    max-level: 2
+    allowed-categories: [pickaxe, axe]
+    settings:
+      size: 2
+      # Список ID регионов WorldGuard, где Дробитель разрешён даже для чужого региона.
+      allowed-regions: []
+      # Материалы, которые Дробитель никогда не ломает (добавочно к BEDROCK/BARRIER/END_PORTAL_FRAME).
+      non-breakable-blocks: []
+    levels:
+      1:
+        size: 2
+      2:
+        size: 3
+
+  magnet:
+    name: "Магнит"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Сразу перемещает добытые ресурсы в инвентарь  <reset>"
+      - "<#DBDBDB>   Если инвентарь полон - не перемещает  <reset>"
+      - "<#979797>   Нельзя с: Чистая добыча"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Кирки/Топоры/Лопаты  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [pickaxe, axe, shovel]
+    conflicts: [clean_mining]
+    settings: {}
+
+  fragile:
+    name: "Хрупкий"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Предмет с этим зачарованием теряет  <reset>"
+      - "<#DBDBDB>   прочность быстрее в <#C282CF>2 <#A469D0>раза  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Все предметы  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [any]
+    settings:
+      durability-multiplier: 2
+
+  avariyka:
+    name: "Аварийка"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Когда у предмета остается мало  <reset>"
+      - "<#DBDBDB>   прочности - Вас уведомит об этом  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Все предметы  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [any]
+    settings:
+      sound: "ENTITY_ENDER_DRAGON_GROWL"
+      sound-volume: 1.5
+      sound-pitch: 0.8
+
+  toxin:
+    name: "Токсин"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Шанс <#C282CF>20%<#DBDBDB> при крите наложить  <reset>"
+      - "<#DBDBDB>   Отравление I на <#C282CF>3 <#A469D0>сек.<dark_gray>/<#C282CF>5 <#A469D0>сек.<dark_gray>/<#DBDBDB>II на <#C282CF>5 <#A469D0>сек.  <reset>"
+      - "<#979797>   Нельзя с: Чёрные раны, Ледяные оковы, Белый шум  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Мечи/Топоры/Трезубец  <reset>"
+      - "<white> "
+    max-level: 3
+    allowed-categories: [sword, axe, trident]
+    conflicts: [black_wounds, ice_shackles, white_noise]
+    settings:
+      chance: 0.20
+      duration-seconds: 3
+      amplifier: 0
+    levels:
+      1:
+        duration-seconds: 3
+        amplifier: 0
+      2:
+        duration-seconds: 5
+        amplifier: 0
+      3:
+        duration-seconds: 5
+        amplifier: 1
+
+  ice_shackles:
+    name: "Ледяные оковы"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Шанс <#C282CF>20%<#DBDBDB> при крите наложить  <reset>"
+      - "<#DBDBDB>   Замедление I на <#C282CF>3 <#A469D0>сек.<dark_gray>/<#DBDBDB>II на <#C282CF>5 <#A469D0>сек.<dark_gray>/<#DBDBDB>III на <#C282CF>4 <#A469D0>сек.  <reset>"
+      - "<#979797>   Нельзя с: Токсин, Чёрные раны, Белый шум  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Мечи/Топоры/Трезубец  <reset>"
+      - "<white> "
+    max-level: 3
+    allowed-categories: [sword, axe, trident]
+    conflicts: [toxin, black_wounds, white_noise]
+    settings:
+      chance: 0.20
+      duration-seconds: 5
+      amplifier: 0
+    levels:
+      1:
+        duration-seconds: 5
+        amplifier: 0
+      2:
+        duration-seconds: 5
+        amplifier: 1
+      3:
+        duration-seconds: 4
+        amplifier: 2
+
+  white_noise:
+    name: "Белый шум"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Шанс <#C282CF>20%<#DBDBDB> при крите наложить  <reset>"
+      - "<#DBDBDB>   Слепоту I на <#C282CF>3 <#A469D0>сек.<dark_gray>/<#C282CF>5 <#A469D0>сек.  <reset>"
+      - "<#979797>   Нельзя с: Токсин, Чёрные раны, Ледяные оковы  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Мечи/Топоры/Трезубец  <reset>"
+      - "<white> "
+    max-level: 2
+    allowed-categories: [sword, axe, trident]
+    conflicts: [toxin, black_wounds, ice_shackles]
+    settings:
+      chance: 0.20
+      duration-seconds: 3
+    levels:
+      1:
+        duration-seconds: 3
+      2:
+        duration-seconds: 5
+
+  bloodsucker:
+    name: "Кровопийца"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Шанс <#C282CF>5%<#DBDBDB> при крите восстановить  <reset>"
+      - "<#DBDBDB>   себе <#C282CF>0.5<dark_gray>/<#C282CF>1<dark_gray>/<#C282CF>1.5 <#A469D0>сердца  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Мечи/Топоры/Трезубец  <reset>"
+      - "<white> "
+    max-level: 3
+    allowed-categories: [sword, axe, trident]
+    settings:
+      chance: 0.05
+      heal: 1.0
+    levels:
+      1:
+        heal: 1.0
+      2:
+        heal: 2.0
+      3:
+        heal: 3.0
+
+  corrosion:
+    name: "Коррозия"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Шанс <#C282CF>30%<dark_gray>/<#C282CF>30%<#DBDBDB> при крите сломать  <reset>"
+      - "<#DBDBDB>   в <#C282CF>1.5<dark_gray>/<#C282CF>2 <#A469D0>раза <#DBDBDB>больше прочности брони  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Мечи/Трезубец  <reset>"
+      - "<white> "
+    max-level: 2
+    allowed-categories: [sword, trident]
+    settings:
+      chance: 0.30
+      extra-damage: 1
+    levels:
+      1:
+        chance: 0.30
+        extra-damage: 1
+      2:
+        chance: 0.35
+        extra-damage: 2
+
+  marked:
+    name: "Помеченный"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Шанс <#C282CF>40%<#DBDBDB> при крите наложить  <reset>"
+      - "<#DBDBDB>   эффект Свечения на <#C282CF>5<dark_gray>/<#C282CF>10<dark_gray>/<#C282CF>15 <#A469D0>сек.  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Мечи/Трезубец  <reset>"
+      - "<white> "
+    max-level: 3
+    allowed-categories: [sword, trident]
+    settings:
+      chance: 0.40
+      duration-seconds: 5
+    levels:
+      1:
+        duration-seconds: 5
+      2:
+        duration-seconds: 10
+      3:
+        duration-seconds: 15
+
+  broken_focus:
+    name: "Сбитый фокус"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>При попадании трезубцем накладывается  <reset>"
+      - "<#DBDBDB>   Замедление I на <#C282CF>5 <#A469D0>сек.<dark_gray>/<#DBDBDB>II на <#C282CF>5 <#A469D0>сек.<dark_gray>/<#DBDBDB>III на <#C282CF>5 <#A469D0>сек.  <reset>"
+      - "<#DBDBDB>   <#DBDBDB>и Слепота на <#C282CF>2<dark_gray>/<#C282CF>3<dark_gray>/<#C282CF>5 <#A469D0>сек."
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Трезубец  <reset>"
+      - "<white> "
+    max-level: 3
+    allowed-categories: [trident]
+    settings:
+      slow-duration-seconds: 5
+      slow-amplifier: 0
+      blind-duration-seconds: 2
+    levels:
+      1:
+        slow-amplifier: 0
+        blind-duration-seconds: 2
+      2:
+        slow-amplifier: 1
+        blind-duration-seconds: 3
+      3:
+        slow-amplifier: 2
+        blind-duration-seconds: 5
+
+  rebound:
+    name: "Отскок"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Шанс <#C282CF>30%<#DBDBDB> моментально  <reset>"
+      - "<#DBDBDB>   вернуть трезубец при броске  <reset>"
+      - "<#979797>   Нельзя с: Зацеп, Разрывной  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Трезубец  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [trident]
+    conflicts: [hook, explosive]
+    settings:
+      chance: 0.30
+
+  sharpened_blade:
+    name: "Точёное лезвие"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Шанс <#C282CF>50%<dark_gray>/<#C282CF>100%<#DBDBDB> переплавить руду  <reset>"
+      - "<#DBDBDB>   или песок сразу при добыче  <reset>"
+      - "<#979797>   Нельзя с: Цепное лезвие  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Кирки/Лопаты  <reset>"
+      - "<white> "
+    max-level: 2
+    allowed-categories: [pickaxe, shovel]
+    conflicts: [chain_blade]
+    settings:
+      chance: 0.50
+    levels:
+      1:
+        chance: 0.50
+      2:
+        chance: 1.0
+
+  chain_blade:
+    name: "Цепное лезвие"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Все руды, прилегающие к вскопанной,  <reset>"
+      - "<#DBDBDB>   будут вскопаны в объёме <#C282CF>3<dark_gray>/<#C282CF>5<dark_gray>/<#C282CF>8<dark_gray>/<#C282CF>12 <#A469D0>бл.  <reset>"
+      - "<#979797>   Нельзя с: Точёное лезвие  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Кирки  <reset>"
+      - "<white> "
+    max-level: 4
+    allowed-categories: [pickaxe]
+    conflicts: [sharpened_blade]
+    settings:
+      max-blocks: 3
+    levels:
+      1:
+        max-blocks: 3
+      2:
+        max-blocks: 5
+      3:
+        max-blocks: 8
+      4:
+        max-blocks: 12
+
+  grader:
+    name: "Грейдер"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Выкапывает сыпучие блоки  <reset>"
+      - "<#DBDBDB>   в радиусе <#C282CF>2х2<dark_gray>/<#C282CF>3х3<dark_gray>/<#C282CF>4х4<dark_gray>/<#C282CF>5х5 <#A469D0>бл.  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Лопаты  <reset>"
+      - "<white> "
+    max-level: 4
+    allowed-categories: [shovel]
+    settings:
+      size: 2
+    levels:
+      1:
+        size: 2
+      2:
+        size: 3
+      3:
+        size: 4
+      4:
+        size: 5
+
+  experienced_miner:
+    name: "Опытный шахтёр"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>При добыче руды можно  <reset>"
+      - "<#DBDBDB>   получить больше опыта в <#C282CF>1.5<dark_gray>/<#C282CF>2<dark_gray>/<#C282CF>3 <#A469D0>раза  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Кирки  <reset>"
+      - "<white> "
+    max-level: 3
+    allowed-categories: [pickaxe]
+    settings:
+      exp-multiplier: 1.5
+    levels:
+      1:
+        exp-multiplier: 1.5
+      2:
+        exp-multiplier: 2.0
+      3:
+        exp-multiplier: 3.0
+
+  clean_mining:
+    name: "Чистая добыча"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Избавляет от мусорного дропа,  <reset>"
+      - "<#DBDBDB>   не забивая, инвентарь, такого как:"
+      - "<#C282CF>   камень<dark_gray>, <#C282CF>земля<dark_gray>, <#C282CF>гравий<dark_gray>, <#C282CF>саженцы<dark_gray>, <#C282CF>незерак <#DBDBDB>и т.п.  <reset>"
+      - "<#979797>   Нельзя с: Магнит  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Кирки/Топоры  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [pickaxe, axe]
+    conflicts: [magnet]
+    settings:
+      trash-materials:
+        - STONE
+        - COBBLESTONE
+        - DIRT
+        - GRAVEL
+        - GRASS_BLOCK
+        - SAND
+        - RED_SAND
+        - OAK_SAPLING
+        - SPRUCE_SAPLING
+        - BIRCH_SAPLING
+        - JUNGLE_SAPLING
+        - ACACIA_SAPLING
+        - DARK_OAK_SAPLING
+        - COARSE_DIRT
+        - NETHERRACK
+        - GRANITE
+        - DIORITE
+        - ANDESITE
+        - TWISTING_VINES
+        - WEEPING_VINES
+
+  zakrep:
+    name: "Закреп"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>С этим зачарованием вы сохраните  <reset>"
+      - "<#DBDBDB>   предмет после смерти с шансом в <#C282CF>50%   <reset>"
+      - "<#979797>   Нельзя с: Проклятье утраты  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Все предметы  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [any]
+    settings:
+      save-chance: 0.50
+
+  tank_ram:
+    name: "Танковый таран"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Позволяет при ударе по врагу,  <reset>"
+      - "<#DBDBDB>   защищающимся щитом, отключить ему   <reset>"
+      - "<#DBDBDB>   возможность его использовать на <#C282CF>5<dark_gray>/<#C282CF>7<dark_gray>/<#C282CF>10<#A469D0> сек.   <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Топоры  <reset>"
+      - "<white> "
+    max-level: 3
+    allowed-categories: [axe]
+    settings:
+      cooldown-seconds: 30
+      disable-seconds: 5
+    levels:
+      1:
+        disable-seconds: 5
+      2:
+        disable-seconds: 7
+      3:
+        disable-seconds: 10
+
+  bio_protection:
+    name: "Биозащита"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Шанс <#C282CF>10%<dark_gray>/<#C282CF>20%<dark_gray>/<#C282CF>30%<#DBDBDB> заблокировать  <reset>"
+      - "<#DBDBDB>   получение эффектов от взрывных зелий  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Нагрудник  <reset>"
+      - "<white> "
+    max-level: 3
+    allowed-categories: [chestplate]
+    settings:
+      chance: 0.10
+    levels:
+      1:
+        chance: 0.10
+      2:
+        chance: 0.20
+      3:
+        chance: 0.30
+
+  spinal_frame:
+    name: "Спинной каркас"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>При получении урона со  <reset>"
+      - "<#DBDBDB>   спины - урон снижается на <#C282CF>15%  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Нагрудник  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [chestplate]
+    settings:
+      damage-reduction: 0.15
+
+  selection:
+    name: "Отбор"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Более не падает броня и оружие с  <reset>"
+      - "<#C282CF>   Зомби<dark_gray>, <#C282CF>Свинозомби<dark_gray>, <#C282CF>Скелетов<dark_gray>,  <reset>"
+      - "<#C282CF>   Скелетов-Иссушителей<dark_gray>, <#C282CF>Поборников  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Мечи  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [sword]
+    settings: {}
+
+  inner_reserve:
+    name: "Внутренний резерв"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>Восстанавливает <#C282CF>x1.5 ❤ <#DBDBDB>раз в <#C282CF>25 <#A469D0>сек.  <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Нагрудник  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [chestplate]
+    settings:
+      heal-amount: 3.0
+      cooldown-seconds: 25
+
+  pickpocket:
+    name: "Еврей"
+    description:
+      - "<white> "
+      - "<dark_gray> (<#b740cf>•<dark_gray>) <#DBDBDB>При убийстве игрока крадёт  <reset>"
+      - "<#DBDBDB>   доп. <#C282CF>5%<#A469D0> неонитов<#DBDBDB> с его баланса   <reset>"
+      - "<white> "
+      - "<dark_gray> (<#b740cf>☆<dark_gray>) <#DBDBDB>Наложение: <#7F6AFB>Мечи/Топоры/Трезубец  <reset>"
+      - "<white> "
+    max-level: 1
+    allowed-categories: [melee, ranged]
+    settings:
+      # ── Экономика ─────────────────────────────────────────────────────────
+      # Минимальная сумма кражи (не крадёт, если у жертвы меньше)
+      min-steal: 5000.0
+      # Максимальная сумма за одно убийство
+      max-steal: 200000.0
+      # ── Анимация: задержки между фазами (тики) ────────────────────────────
+      anim-phase1-delay: 2
+      anim-phase2-delay: 4
+      anim-phase3-delay: 6
+      anim-phase4-delay: 9
+      # ── Анимация: кольца (радиус и количество точек, 0 — большое → 3 — малое)
+      anim-ring0-radius: 1.8
+      anim-ring0-points: 40
+      anim-ring1-radius: 1.1
+      anim-ring1-points: 28
+      anim-ring2-radius: 0.6
+      anim-ring2-points: 16
+      anim-ring3-radius: 0.2
+      anim-ring3-points: 8
+      # ── Анимация: цвет и размер частиц кольца ────────────────────────────
+      anim-ring-color-r: 255
+      anim-ring-color-g: 200
+      anim-ring-color-b: 0
+      anim-ring-dust-size: 1.6
+      # ── Анимация: фаза 0 — начальный взрыв ───────────────────────────────
+      anim-p0-crit-count: 80
+      anim-p0-sound-volume: 1.5
+      anim-p0-sound-pitch: 0.4
+      # ── Анимация: фаза 2 — фейерверк ─────────────────────────────────────
+      anim-p2-fireworks-count: 35
+      # ── Анимация: фаза 3 — малый взрыв ───────────────────────────────────
+      anim-p3-crit-count: 20
+      # ── Анимация: фаза 4 — финал ─────────────────────────────────────────
+      anim-p4-crit-count: 30
+      anim-p4-orb-volume: 1.0
+      anim-p4-orb-pitch: 1.8
+      # ── Анимация: колокол (громкость одна для фаз 1–3, у фазы 4 своя) ────
+      anim-bell-volume: 1.2
+      anim-p1-bell-pitch: 0.6
+      anim-p2-bell-pitch: 1.0
+      anim-p3-bell-pitch: 1.6
+      anim-p4-bell-volume: 1.5
+      anim-p4-bell-pitch: 2.0
+    levels:
+      1:
+        steal-percent: 0.05

@@ -1,0 +1,18 @@
+# Build output
+build/
+bin/
+out/
+.gradle/
+.kotlin/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Proprietary / local jars (never commit)
+libs/*.jar
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,41 @@
+# ====================================================================================
+# Документация plugin.yml
+# ====================================================================================
+# Метаданные плагина, команды и permissions.
+# ====================================================================================
+name: NeuroTech
+version: '1.0'
+main: com.nexwave.neuro.NeuroTech
+api-version: '1.16'
+softdepend:
+  - ItemsAdder
+  - Vault
+  - NightBosses
+  - WorldGuard
+commands:
+  neuro:
+    description: Main NeuroTech admin command.
+    usage: /neuro <reload|item|enchant|arrow|projectile|potion|pvpitem|item_all|modeldata|pvpdebug>
+    aliases: [nt]
+  giveneuroitem:
+    description: Gives a custom item from NeuroTech.
+    usage: /giveneuroitem <player> <item_id> [amount]
+  giveneuroarrow:
+    description: Gives a custom arrow from NeuroTech.
+    usage: /giveneuroarrow <player> <arrow_id> [amount]
+  giveneuroprojectile:
+    description: Gives a custom projectile from NeuroTech.
+    usage: /giveneuroprojectile <player> <projectile_id> [amount]
+  giveneuropotion:
+    description: Gives a custom potion from NeuroTech.
+    usage: /giveneuropotion <player> <potion_id> [amount]
+permissions:
+  neuro.admin:
+    description: Allows to use all NeuroTech admin and give commands.
+    default: op
+  neuro.shulker.open:
+    description: Allows opening portable shulker items from hand.
+    default: false
+libraries:
+  - org.openjdk.nashorn:nashorn-core:15.4
+  - org.jetbrains.kotlin:kotlin-stdlib:1.9.21

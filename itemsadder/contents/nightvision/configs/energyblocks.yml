@@ -1,0 +1,103 @@
+info:
+  namespace: nightvision
+items:
+  void_energyblock:
+    enabled: true
+    display_name: '&x&7&e&8&c&b&3&l‹※› Энерго-Блок Бездны'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Взгляд в пустоту. ።'
+      - ''
+      - '&x&e&3&9&6&c&f(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в левой руке:'
+      - ''
+      - '&x&b&3&7&a&a&4&oI. Двойной Shift (50с.):'
+      - '&x&d&b&d&b&d&bВозврат на точку через 15 сек.'
+      - ''
+      - '&x&b&3&7&a&a&4&oII. Пассивно (8с.):'
+      - '&x&d&b&d&b&d&bКрит чинит броню на 12 единиц прочности'
+      - ''
+    resource:
+      material: PLAYER_HEAD
+      generate: false
+      model_path: energyblock/void_energyblock
+  retribution_energyblock:
+    enabled: true
+    display_name: '&x&2&2&0&0&c&3&l‹※› Энерго-Блок Возмездия'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Месть очень сладкая. ።'
+      - ''
+      - '&x&e&3&9&6&c&f(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в левой руке:'
+      - ''
+      - '&x&b&3&7&a&a&4&oI. Двойной Shift (70с.):'
+      - '&x&d&b&d&b&d&bПри получении урона в течении 10 сек. выдаёт:'
+      - '&x&d&b&d&b&d&bСила 5 (3 сек.) + Сопротивление 5 (3 сек.)'
+      - ''
+      - '&x&b&3&7&a&a&4&oII. Пассивно (40с.):'
+      - '&x&d&b&d&b&d&bПри получении любого урона выдаёт:'
+      - '&x&d&b&d&b&d&bСила 3 (6 сек.) + Сопротивление 4 (6 сек.)'
+      - ''
+    resource:
+      material: PLAYER_HEAD
+      generate: false
+      model_path: energyblock/retribution_energyblock
+  soul_energyblock:
+    enabled: true
+    display_name: '&x&7&2&0&0&b&d&l‹※› Энерго-Блок Духов'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Всё возвращается бумерангом. ።'
+      - ''
+      - '&x&e&3&9&6&c&f(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в левой руке:'
+      - ''
+      - '&x&b&3&7&a&a&4&oI. Двойной Shift (30с.):'
+      - '&x&d&b&d&b&d&bКрадёт 10% от здоровья у врагов в радиусе 10 бл.'
+      - ''
+      - '&x&b&3&7&a&a&4&oII. Пассивно (20с.):'
+      - '&x&d&b&d&b&d&bПри малом здоровье крадёт 2 ❤ у врага при ударе'
+      - ''
+    resource:
+      material: PLAYER_HEAD
+      generate: false
+      model_path: energyblock/soul_energyblock
+  frost_energyblock:
+    enabled: true
+    display_name: '&x&0&0&a&c&e&b&l‹※› Энерго-Блок Мороза'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Мороз, мороз, не морозь меня! ።'
+      - ''
+      - '&x&e&3&9&6&c&f(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в левой руке:'
+      - ''
+      - '&x&b&3&7&a&a&4&oI. Двойной Shift (50с.):'
+      - '&x&d&b&d&b&d&bПолностью замораживает игрока (взгляд) на 7 сек.'
+      - ''
+      - '&x&b&3&7&a&a&4&oII. Пассивно (30с.):'
+      - '&x&d&b&d&b&d&bПри получении урона выпускает ледяной всплеск,'
+      - '&x&d&b&d&b&d&bзамедляющий врагов на 5 сек. в радиусе 5 бл.'
+      - ''
+    resource:
+      material: PLAYER_HEAD
+      generate: false
+      model_path: energyblock/frost_energyblock
+  chaos_energyblock:
+    enabled: true
+    display_name: '&x&c&6&3&b&d&5&l‹※› Энерго-Блок Хаоса'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Что дальше? Только гадать. ።'
+      - ''
+      - '&x&e&3&9&6&c&f(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в левой руке:'
+      - ''
+      - '&x&b&3&7&a&a&4&oI. Двойной Shift (30с.):'
+      - '&x&d&b&d&b&d&bСлучайный мощный эффект на 8 сек.'
+      - '&x&d&b&d&b&d&b&o(Сила 4/Прыгучесть 5/Сопротивление 3/Скорость 3)'
+      - ''
+      - '&x&b&3&7&a&a&4&oII. Пассивно (20с.):'
+      - '&x&d&b&d&b&d&bПри ударе накладывает дэбафф врагу на 5 сек.'
+      - '&x&d&b&d&b&d&b&o(Левитация 2/Замедление 2/Слепота 2/Утомление 2)'
+      - ''
+    resource:
+      material: PLAYER_HEAD
+      generate: false
+      model_path: energyblock/chaos_energyblock

@@ -1,0 +1,271 @@
+# ====================================================================================
+# Документация recipes.yml
+# ====================================================================================
+# recipes.<id>:
+#   type: SHAPED | SHAPELESS
+#   result-amount: количество результата.
+#   shape: шаблон 3x3 (для SHAPED).
+#   ingredients: словарь символов/материалов для SHAPED или список материалов для SHAPELESS.
+# Материалы: ванильные (IRON_INGOT) или кастомные (neuroplasm и т.д.).
+# ====================================================================================
+# Конфигурация рецептов
+# Типы: SHAPED (верстак), SHAPELESS (верстак без формы)
+# Материалы: Ванильные (IRON_INGOT) или Кастомные (neuroplasm)
+
+recipes:
+  # === Ресурсы ===
+  neuroplasm:
+    type: SHAPELESS
+    result-amount: 1
+    ingredients:
+      - SLIME_BALL
+      - EMERALD
+      - REDSTONE
+  
+  xeonite:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "OCO"
+      - "CNC"
+      - "OCO"
+    ingredients:
+      O: OBSIDIAN
+      C: COAL
+      N: NETHERITE_INGOT
+  
+  nanosteel:
+    type: SHAPELESS
+    result-amount: 2
+    ingredients:
+      - IRON_INGOT
+      - IRON_INGOT
+      - QUARTZ
+  
+  quartzitron:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - " Q "
+      - "QEQ"
+      - " Q "
+    ingredients:
+      Q: QUARTZ
+      E: EMERALD
+  
+  chronorod:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - " B "
+      - " B "
+      - " P "
+    ingredients:
+      B: BLAZE_ROD
+      P: ENDER_PEARL
+
+  # === Броня (Adaptive) ===
+  adaptive_neirovisor:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "NNN"
+      - "N N"
+      - "   "
+    ingredients:
+      N: neuroplasm
+
+  # === Оружие Дальнего Боя ===
+  pulse_rifle:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "XX "
+      - "XC "
+      - "  S"
+    ingredients:
+      X: xeonite
+      C: chronorod
+      S: STICK
+  
+  em_bow:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - " NS"
+      - "N S"
+      - " NS"
+    ingredients:
+      N: nanosteel
+      S: STRING
+  
+  gravity_gun:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - " Q "
+      - "XCX"
+      - " Q "
+    ingredients:
+      Q: quartzitron
+      X: xeonite
+      C: chronorod
+  
+  tesla_crossbow:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "NQN"
+      - " C "
+      - " C "
+    ingredients:
+      N: nanosteel
+      Q: quartzitron
+      C: chronorod
+  
+  glitch_gun:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "XXX"
+      - " C "
+      - " C "
+    ingredients:
+      X: xeonite
+      C: chronorod
+
+  # === Оружие Ближнего Боя ===
+  glitch_blade:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - " N "
+      - " N "
+      - " C "
+    ingredients:
+      N: neuroplasm
+      C: chronorod
+  
+  resonator:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "XXX"
+      - "XXX"
+      - " C "
+    ingredients:
+      X: xeonite
+      C: chronorod
+  
+  sinhro_katana:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "  N"
+      - " N "
+      - "C  "
+    ingredients:
+      N: nanosteel
+      C: chronorod
+  
+  astral_edge:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - " Q "
+      - " Q "
+      - " C "
+    ingredients:
+      Q: quartzitron
+      C: chronorod
+  
+  electroclaws_predator:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "N N"
+      - " Q "
+      - "   "
+    ingredients:
+      N: nanosteel
+      Q: quartzitron
+
+  # === Энергоблоки ===
+  chaos_energyblock:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "EEE"
+      - "ENE"
+      - "EEE"
+    ingredients:
+      E: EMERALD
+      N: neuroplasm
+  
+  soul_energyblock:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "GGG"
+      - "GXG"
+      - "GGG"
+    ingredients:
+      G: GHAST_TEAR
+      X: xeonite
+  
+  frost_energyblock:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "III"
+      - "INI"
+      - "III"
+    ingredients:
+      I: ICE
+      N: nanosteel
+  
+  void_energyblock:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "OOO"
+      - "OXO"
+      - "OOO"
+    ingredients:
+      O: OBSIDIAN
+      X: xeonite
+  
+  retribution_energyblock:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "RRR"
+      - "RQR"
+      - "RRR"
+    ingredients:
+      R: REDSTONE_BLOCK
+      Q: quartzitron
+
+  # === Спец-предметы ===
+  datacube:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "RIR"
+      - "IDI"
+      - "RIR"
+    ingredients:
+      R: REDSTONE
+      I: IRON_INGOT
+      D: DIAMOND
+  
+  infrared_vision:
+    type: SHAPED
+    result-amount: 1
+    shape:
+      - "GGG"
+      - "GEG"
+      - "GGG"
+    ingredients:
+      G: GLASS
+      E: ENDER_EYE

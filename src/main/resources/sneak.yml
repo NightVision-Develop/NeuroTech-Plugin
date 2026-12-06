@@ -1,0 +1,77 @@
+# ====================================================================================
+# sneak.yml — настройки активации способностей предметов
+# ====================================================================================
+#
+# Каждый раздел соответствует типу предмета.  Флаг enabled: false полностью
+# отключает данный способ активации глобально.  Отдельные предметы могут
+# переопределять taps/window-ms через ключи settings: в items.yml.
+#
+# interact — активация по ПКМ / ЛКМ:
+#   enabled:           включить / выключить весь тип (true/false)
+#   right-click-air:   ПКМ в воздух         (true/false)
+#   right-click-block: ПКМ по блоку         (true/false)
+#   left-click-air:    ЛКМ в воздух         (true/false)
+#   left-click-block:  ЛКМ по блоку         (true/false)
+#   taps:      кол-во нажатий для срабатывания  (глобальный дефолт)
+#   window-ms: окно серии нажатий в мс          (глобальный дефолт)
+#
+# sneak — активация по Shift:
+#   enabled:   включить / выключить (true/false)
+#   taps:      кол-во нажатий Shift для триггера
+#   window-ms: окно времени в мс для серии нажатий
+#
+# ====================================================================================
+
+activation:
+
+  # ── Оружие / Мечи (основная рука) ──────────────────────────────────────────
+  weapon:
+    interact:
+      enabled:           true   # false — полностью отключить активацию оружия по ПКМ/ЛКМ
+      right-click-air:   true
+      right-click-block: false
+      left-click-air:    false
+      left-click-block:  false
+      taps:      1              # per-item: interact-taps в items.yml
+      window-ms: 300            # per-item: interact-window-ms в items.yml
+    sneak:
+      enabled:   true           # false — отключить активацию оружия по Shift
+      taps:      2
+      window-ms: 500
+
+  # ── Луки (основная рука) ───────────────────────────────────────────────────
+  bow:
+    shift-shot:
+      enabled: true             # false — отключить особый режим стрельбы при зажатом Shift
+
+  # ── Энергоблоки (вторая рука) ──────────────────────────────────────────────
+  energy-block:
+    sneak:
+      enabled:   true           # false — отключить активацию энергоблоков по 2× Shift
+      taps:      2
+      window-ms: 500
+
+  # ── Арбалеты (уникальные) ──────────────────────────────────────────────────
+  crossbow:
+    charge-lockout: 3           # задержка перезарядки после выстрела (сек, 0 = выкл.)
+                                # per-item: charge-lockout в settings: предмета в items.yml
+
+  # ── Броня (пассивно всегда надета) ─────────────────────────────────────────
+  armor:
+    sneak:
+      enabled:   true           # false — отключить активацию брони по Shift
+      taps:      3
+      window-ms: 600
+
+  # ── Ресурсы-крафты (любая рука) ────────────────────────────────────────────
+  resource:
+    interact:
+      enabled:           true   # false — отключить активацию ресурсов по ПКМ
+      right-click-air:   true
+      right-click-block: false
+      taps:      1              # per-item: interact-taps в items.yml
+      window-ms: 300            # per-item: interact-window-ms в items.yml
+    sneak:
+      enabled:   false          # false — отключить активацию ресурсов по Shift
+      taps:      2
+      window-ms: 500

@@ -1,0 +1,42 @@
+# ====================================================================================
+# Документация combat.yml
+# ====================================================================================
+# weapon-swap:
+#   enabled: включает логику смены оружия.
+#   melee-to-melee / ranged-to-ranged / melee-to-ranged / ranged-to-melee:
+#   коэффициенты времени смены в секундах (можно дробные).
+#
+# armor-swap:
+#   enabled: включает логику смены брони.
+#   cooldown: КД в секундах.
+#   block-in-pvp: запрещать смену брони, когда игрок в PvP.
+#
+# pvp:
+#   provider:
+#     "pvpmode"       -> интеграция с плагином PvpMode (если установлен).
+#     "metadata"      -> проверка metadata (ключ ниже).
+#     "scoreboard-tag"-> проверка scoreboard tag.
+#     "stub"          -> всегда false (заглушка).
+#   metadata-key: ключ metadata для режима PvP.
+#   scoreboard-tag: тег scoreboard для режима PvP.
+# ====================================================================================
+# Настройки боевой логики
+
+weapon-swap:
+  enabled: true
+  melee-to-melee: 1.0
+  ranged-to-ranged: 1.2
+  melee-to-ranged: 0.6
+  ranged-to-melee: 0.9
+
+armor-swap:
+  enabled: true
+  # Cooldown in seconds. If > 0, this delay mode is used in PvP.
+  cooldown: 3.0
+  # Hard-block mode works only when cooldown <= 0.
+  block-in-pvp: true
+
+pvp:
+  provider: "pvpmode" # pvpmode
+  metadata-key: "in_pvp"
+  scoreboard-tag: "pvp"

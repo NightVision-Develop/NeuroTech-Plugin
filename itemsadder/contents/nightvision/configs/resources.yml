@@ -1,0 +1,125 @@
+info:
+  namespace: nightvision
+items:
+  datacube:
+    enabled: true
+    display_name: '&x&5&5&e&c&c&7&l‹⌛› Датакуб'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Хранит зашифрованную информацию. ።'
+      - ''
+      - '&x&e&3&9&6&c&f(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в основной руке:'
+      - ''
+      - '&x&b&3&7&a&a&4&oI. ЛКМ по игроку:'
+      - '&x&d&b&d&b&d&bОтслеживание координат игрока в течение 30 сек.'
+      - ''
+      - '&x&b&3&7&a&a&4&oII. При ПКМ (180с.):'
+      - '&x&d&b&d&b&d&bТелепортация на это же место через 2 мин.'
+      - ''
+    resource:
+      material: COMPASS
+      generate: true
+      textures:
+      - item/datacube.png
+  infrared_vision:
+    enabled: true
+    display_name: '&x&e&c&5&5&6&9&l‹∅› Инфракрасное Видение'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Все тайное становится явным. ።'
+      - ''
+      - '&x&e&3&9&6&c&f(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в любой руке:'
+      - ''
+      - '&x&b&3&7&a&a&4&oI. При ПКМ (30с.):'
+      - '&x&d&b&d&b&d&bПодсветка и поджёг игроков на 20 сек. в радиусе 20 бл.'
+      - ''
+    resource:
+      material: ENDER_EYE
+      generate: true
+      textures:
+      - item/infrared_vision.png
+  chronorod:
+    enabled: true
+    display_name: '&x&6&7&5&5&d&6&l‹♦› Хроностержень'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Прочнейший стержень из сплава материй. ።'
+      - ''
+      - '&x&e&3&9&6&c&f(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в основной руке:'
+      - ''
+      - '&x&b&3&7&a&a&4&oI. При ПКМ (40с.):'
+      - '&x&d&b&d&b&d&bДает Спешка I на 30 сек.'
+      - ''
+    resource:
+      material: BLAZE_ROD
+      generate: true
+      textures:
+      - item/chronorod.png
+  nanosteel:
+    enabled: true
+    display_name: '&x&9&b&e&b&f&f&l‹♦› Наносталь'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Лёгкий, но невероятно гибкий сплав. ።'
+      - ''
+      - '&x&e&3&9&6&c&f(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в основной руке:'
+      - ''
+      - '&x&b&3&7&a&a&4&oI. При ПКМ (40с.):'
+      - '&x&d&b&d&b&d&bДает Сопротивление II на 30 сек.'
+      - ''
+    resource:
+      material: IRON_INGOT
+      generate: true
+      textures:
+      - item/nanosteel.png
+  neuroplasm:
+    enabled: true
+    display_name: '&x&5&c&e&1&9&d&l‹♦› Нейроплазма'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Материал непонятного происхождения... ።'
+      - ''
+      - '&x&e&3&9&6&c&f(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в основной руке:'
+      - ''
+      - '&x&b&3&7&a&a&4&oI. При ПКМ (40с.):'
+      - '&x&d&b&d&b&d&bДает Скорость II на 30 сек.'
+      - ''
+    resource:
+      material: SLIME_BALL
+      generate: true
+      textures:
+      - item/neuroplasm.png
+  quartzitron:
+    enabled: true
+    display_name: '&x&7&7&e&2&d&9&l‹♦› Кварцитрон'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Энерго-минерал для соединения материи. ።'
+      - ''
+      - '&x&e&3&9&6&c&f(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в основной руке:'
+      - ''
+      - '&x&b&3&7&a&a&4&oI. При ПКМ (40с.):'
+      - '&x&d&b&d&b&d&bДает Регенерация I на 30 сек.'
+      - ''
+    resource:
+      material: QUARTZ
+      generate: true
+      textures:
+      - item/quartzitron.png
+  xeonite:
+    enabled: true
+    display_name: '&x&6&b&6&3&8&f&l‹♦› Ксеонит'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Ультрапрочный материал для кибер-отрядов. ።'
+      - ''
+      - '&x&e&3&9&6&c&f(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда в основной руке:'
+      - ''
+      - '&x&b&3&7&a&a&4&oI. При ПКМ (40с.):'
+      - '&x&d&b&d&b&d&bДает Сила II на 30 сек.'
+      - ''
+    resource:
+      material: NETHERITE_INGOT
+      generate: true
+      textures:
+      - item/xeonite.png

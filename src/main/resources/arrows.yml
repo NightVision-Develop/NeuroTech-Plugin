@@ -1,0 +1,256 @@
+boss-guard:
+  enabled: true
+  fallback-enabled: false # заглушка
+  types:
+    - ENDER_DRAGON
+    - WITHER
+    - ELDER_GUARDIAN
+  tags:
+    - boss
+  tag-prefixes:
+    - "boss:"
+    - "boss_"
+
+arrows:
+  arrow_freeze:
+    material: TIPPED_ARROW
+    name: "<#7BACAA><b>‹</b><#A2E2DF><b>➼</b><#7BACAA><b>›</b> <b><gradient:#51DDF8:#347ECD>Стрела фриза</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#A2E2DF>•<dark_gray>) <#DBDBDB>Полностью замораживает на <#E3388B>5 <#887891>сек.  "
+      - ""
+    color: "#16d2af"
+    settings:
+      freeze-seconds: 5.0
+      freeze-block-damage: true
+      block-on-boss: true
+
+  arrow_discharge:
+    material: TIPPED_ARROW
+    name: "<#AB7E65><b>‹</b><#E1EF56><b>➼</b><#AB7E65><b>›</b> <b><gradient:#E1EF56:#AB7E65>Стрела разряда</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#E1EF56>•<dark_gray>) <#DBDBDB>С опр. шансом призывает молнию  "
+      - "  <#979797>При приземлении - 60% + Замедление I (00:05)  "
+      - "  <#979797>При попадании - 50% + Замедление IV (00:02)  "
+      - ""
+    color: "#c8d41d"
+    settings:
+      on-land:
+        chance-percent: 60
+        lightning: true
+        radius: 4.0
+        slow-seconds: 5
+        slow-amplifier: 0
+      on-hit:
+        chance-percent: 50
+        lightning: true
+        slow-seconds: 2
+        slow-amplifier: 3
+
+  arrow_teleport:
+    material: TIPPED_ARROW
+    name: "<#B60EFF><b>‹</b><#CD9AD5><b>➼</b><#B60EFF><b>›</b> <b><gradient:#CD9AD5:#B60EFF>Стрела телепортации</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#CD9AD5>•<dark_gray>) <#DBDBDB>Телепортирует на место приземления  "
+      - "  <#979797>При попадании по игроку - меняет вас местами  "
+      - ""
+    color: "#ba32b8"
+    settings:
+      block-on-boss: true
+      swap-on-hit-player: true
+      land-y-offset: 0.25
+      safe-teleport: true
+
+  arrow_clear:
+    material: TIPPED_ARROW
+    name: "<#F2B9FB><b>‹</b><#92DBE2><b>➼</b><#F2B9FB><b>›</b> <b><gradient:#92DBE2:#F2B9FB>Стрела CLEAR</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#F2B9FB>•<dark_gray>) <#DBDBDB>Очищает все негативные эффекты  "
+      - ""
+    color: "#F2B9FB"
+    settings:
+      clear-shock-state: true
+      remove-effects:
+        - BLINDNESS
+        - CONFUSION
+        - HARM
+        - HUNGER
+        - LEVITATION
+        - POISON
+        - SLOW
+        - SLOW_DIGGING
+        - UNLUCK
+        - WEAKNESS
+        - WITHER
+        - BAD_OMEN
+
+  arrow_tnt:
+    material: TIPPED_ARROW
+    name: "<#FBB9EF><b>‹</b><#ff2958><b>➼</b><#FBB9EF><b>›</b> <b><gradient:#ff2958:#FBB9EF>Стрела детонации</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#ff2958>•<dark_gray>) <#DBDBDB>Взрывается при приземлении через 3 сек.  "
+      - ""
+    color: "#ff2958"
+    settings:
+      on-land:
+        chance-percent: 100
+      on-hit-player:
+        chance-percent: 15
+      delay:
+        seconds: 3.0
+        tick-interval-ticks: 5
+      explosion:
+        power: 4.0
+        set-fire: false
+        break-blocks: false
+        force-entity-damage: true
+        damage-radius: 8.0
+        damage-max: 24.0
+        damage-min: 1.0
+        damage-shooter: true
+      visual:
+        y-offset: 0.15
+        smoke-count: 16
+        smoke-offset-x: 0.45
+        smoke-offset-y: 0.25
+        smoke-offset-z: 0.45
+        smoke-extra: 0.01
+      sound:
+        volume: 1.0
+        start-pitch: 0.6
+        end-pitch: 1.8
+
+  arrow_dmg:
+    material: TIPPED_ARROW
+    name: "<#8322D5><b>‹</b><#735745><b>➼</b><#8322D5><b>›</b> <b><gradient:#735745:#8322D5>Стрела тёмного калибра</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#735745>•<dark_gray>) <#DBDBDB>Шанс 50% нанести двойной урон  "
+      - ""
+    color: "#5a4436"
+    settings:
+      chance-percent: 40
+      damage-multiplier: 2.0
+      sound:
+        enabled: true
+        name: "ENTITY_ARROW_HIT_PLAYER"
+        volume: 1.0
+        pitch: 0.5
+
+  arrow_fly:
+    material: TIPPED_ARROW
+    name: "<#FEC2FF><b>‹</b><#F1F1F1><b>➼</b><#FEC2FF><b>›</b> <b><gradient:#F1F1F1:#FEC2FF>Стрела антигравитации</gradient></b>  "
+    lore:
+      - ""
+      - " <dark_gray>(<#F1F1F1>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Левитация V <gray>(00:07)"
+      - "   <#ABE1FF>Плавное падение <gray>(00:15)"
+      - "   <#FF5A83>Слепота <gray>(00:07)"
+      - ""
+    color: "#ffffff"
+    settings:
+      block-on-boss: true
+      force-apply-effects: true
+      levitation:
+        seconds: 7
+        amplifier: 4
+      slow-falling:
+        seconds: 15
+        amplifier: 0
+      blindness:
+        seconds: 7
+        amplifier: 0
+
+  arrow_heal:
+    material: TIPPED_ARROW
+    name: "<#EE59DE><b>‹</b><#DFB3E0><b>➼</b><#EE59DE><b>›</b> <b><gradient:#DFB3E0:#EE59DE>Стрела инъекции</gradient></b>  "
+    lore:
+      - ""
+      - " <dark_gray>(<#DFB3E0>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#ABE1FF>Исцеление III"
+      - "   <#ABE1FF>Регенерация II <gray>(00:04)"
+      - "   <#FF5A83>Стан <gray>(00:06)"
+      - "   <#FF5A83>Слепота <gray>(00:06)"
+      - "   <#FF5A83>Слабость X <gray>(00:06)"
+      - ""
+    color: "#ffc0cb"
+    settings:
+      heal:
+        amplifier: 2
+      regeneration:
+        seconds: 4
+        amplifier: 1
+      stun:
+        seconds: 6.0
+        block-damage: false
+      weakness:
+        seconds: 6
+        amplifier: 9
+      blindness:
+        seconds: 6
+        amplifier: 0
+
+  arrow_momentalka:
+    material: TIPPED_ARROW
+    name: "<#D7276F><b>‹</b><#C41111><b>➼</b><#D7276F><b>›</b> <b><gradient:#C41111:#D7276F>Моменталка EXTRA</gradient></b>  "
+    lore:
+      - ""
+      - " <dark_gray>(<#C41111>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#FF5A83>Моментальный урон III  "
+      - ""
+    color: "#800020"
+    settings:
+      harm:
+        amplifier: 2
+
+  arrow_nausea:
+    material: TIPPED_ARROW
+    name: "<#318333><b>‹</b><#83C65A><b>➼</b><#318333><b>›</b> <b><gradient:#83C65A:#318333>Стрела с токсинами</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#83C65A>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#FF5A83>Голод X <gray>(00:10)"
+      - "   <#FF5A83>Отравление <gray>(00:10)"
+      - "   <#FF5A83>Тошнота <gray>(00:10)"
+      - ""
+    color: "#0f3d2e"
+    settings:
+      hunger:
+        seconds: 10
+        amplifier: 9
+      poison:
+        seconds: 10
+        amplifier: 0
+      nausea:
+        seconds: 10
+        amplifier: 0
+
+  arrow_protocolka:
+    material: TIPPED_ARROW
+    name: "<#E31B1B><b>‹</b><#CE28D9><b>➼</b><#E31B1B><b>›</b> <b><gradient:#CE28D9:#E31B1B:#9041C1>Стрела протокола DIE</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#9041C1>•<dark_gray>) <#DBDBDB>Эффекты:  "
+      - "   <#FF5A83>Утомление V <gray>(00:10)"
+      - "   <#FF5A83>Иссушение II <gray>(00:07)"
+      - "   <#FF5A83>Замедление X <gray>(00:10)"
+      - "   <#FF5A83>Слепота <gray>(00:10)"
+      - ""
+    color: "#c77dff"
+    settings:
+      mining-fatigue:
+        seconds: 10
+        amplifier: 4
+      wither:
+        seconds: 7
+        amplifier: 1
+      slow:
+        seconds: 10
+        amplifier: 9
+      blindness:
+        seconds: 10
+        amplifier: 0

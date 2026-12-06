@@ -1,0 +1,77 @@
+# ====================================================================================
+# Документация code.yml
+# ====================================================================================
+# Файл для скриптов и блокировок ванильных действий ПКМ для кастомных предметов.
+# ВНИМАНИЕ: скрипты работают только при enable-scripts: true и наличии JS-движка.
+# ====================================================================================
+#
+# Включить выполнение пользовательских скриптов?
+# Если у вас Java 15+ и нет установленного движка JS (Nashorn), скрипты работать не будут.
+# В таком случае установите false, чтобы избежать ошибок в консоли.
+enable-scripts: false
+
+# Список материалов, для которых будет заблокировано ванильное действие (ПКМ)
+# если предмет является кастомным.
+denied-interact-materials:
+  - ENDER_EYE
+  - ENDER_PEARL
+  - FIREWORK_ROCKET
+  - EGG
+  - SNOWBALL
+  - SPLASH_POTION
+  - LINGERING_POTION
+  - EXPERIENCE_BOTTLE
+  - PLAYER_HEAD
+  - CREEPER_HEAD
+  - DRAGON_HEAD
+  - ZOMBIE_HEAD
+  - SKELETON_SKULL
+  - WITHER_SKELETON_SKULL
+
+# ====================================================================================
+# Секция скриптов (JavaScript / Nashorn Engine)
+# ====================================================================================
+# Работает только если enable-scripts: true
+#
+# Доступные переменные:
+# - event   : org.bukkit.event.player.PlayerInteractEvent
+# - player  : org.bukkit.entity.Player
+# - item    : org.bukkit.inventory.ItemStack
+# - action  : String ("RIGHT_CLICK_BLOCK", "RIGHT_CLICK_AIR")
+# - plugin  : com.nexwave.neuro.NeuroTech (экземпляр плагина)
+#
+# ПРИМЕРЫ ИСПОЛЬЗОВАНИЯ:
+#
+# 1. Блокировка по названию материала (если нет в списке выше):
+#    if (item.getType().toString() == "DIAMOND_HOE") {
+#        event.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
+#    }
+#
+# 2. Проверка прав (Permission):
+#    if (!player.hasPermission("neuro.vip_item")) {
+#        event.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
+#        player.sendMessage("<red>Этот предмет доступен только VIP игрокам!</red>");
+#        player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1, 1);
+#    }
+#
+# 3. Запрет использования в определенном мире (например, на спавне):
+#    if (player.getWorld().getName() == "spawn") {
+#        event.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
+#        player.sendMessage("<red>Здесь нельзя использовать магию.</red>");
+#    }
+#
+# 4. Логирование в консоль (для отладки):
+#    plugin.getLogger().info("Игрок " + player.getName() + " использовал " + item.getType());
+#
+# 5. Проверка блока, по которому кликнули:
+#    if (event.getClickedBlock() != null && event.getClickedBlock().getType().toString() == "CHEST") {
+#        // Разрешаем открывать сундуки даже кастомным предметом
+#        event.setUseItemInHand(org.bukkit.event.Event.Result.DEFAULT);
+#    }
+
+code_onInteract: |
+  // Напишите свой код здесь.
+  // Пример: Запретить использование алмазной мотыги, если она кастомная
+  // if (item.getType().toString() == "DIAMOND_HOE") {
+  //     event.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
+  // }

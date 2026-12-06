@@ -1,0 +1,163 @@
+# ====================================================================================
+# PVP Items Configuration
+# ====================================================================================
+# Специальные PVP-предметы плагина NeuroTech.
+#
+# Каждый предмет задаётся своим ID (ключ секции).
+# Формат зачарований: "ENCHANT_NAME:level"
+# Настройки обработчика — в секции settings.
+# ====================================================================================
+
+pvp_items:
+
+  # ── Фейерверк∞ ──────────────────────────────────────────────────────────────
+  firework_infinity:
+    material: FIREWORK_ROCKET
+    name: "<#198D7F><b>‹</b><#1EE0C8>∞<#198D7F><b>›</b> <b><gradient:#FB7AE9:#1EE0C8>Бесконечный реактив</gradient></b>  "
+    lore:
+      - "<dark_gray><italic> ። Бесконечный буст для элитр. ። "
+      - ""
+      - "  <#666666>(<#1EE0C8>ø<#666666>)<#DBDBDB> Не тратится после использования  "
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DURABILITY:1"
+    settings:
+      unbreakable: true
+      cooldown-seconds: 12.0
+
+  # ── Шторм-Элитры ─────────────────────────────────────────────────────────────
+  elytra_shtoorm:
+    material: ELYTRA
+    name: "<#98334F><b>‹</b><#EC517D>☄<#98334F><b>›</b> <b><gradient:#FFE23F:#EC517D>Штурмовые крылья</gradient></b>"
+    lore:
+      - ""
+      - "<dark_gray><italic> ። Крылья бури — стремительные и мощные. ። "
+      - ""
+      - "  <#666666>(<#EC517D>При <b>ПКМ</b><#666666>)<#DBDBDB> Надеть с нагрудником  "
+      - ""
+    enchantments:
+      - "DURABILITY:4"
+      - "PROTECTION_ENVIRONMENTAL:6"
+      - "THORNS:5"
+    settings:
+      unbreakable: false
+
+  # ── Бесконечные Элитры ───────────────────────────────────────────────────────
+  elytra_infinity:
+    material: ELYTRA
+    name: "<#2B8B9B><b>‹</b><#3FE4FF>∞<#2B8B9B><b>›</b> <b><gradient:#3FE4FF:#38E28C>Бесконечные крылья</gradient></b>"
+    lore:
+      - "<b><gradient:#3FE4FF:#38E28C>Неразрушаемые</gradient></b>"
+      - ""
+      - "<dark_gray><italic> ። Нерушимые крылья вечности. ። "
+      - ""
+      - "  <#666666>(<#3FE4FF>При <b>ПКМ</b><#666666>)<#DBDBDB> Надеть с нагрудником  "
+      - ""
+    enchantments:
+      - "VANISHING_CURSE:1"
+    item-flags:
+      - HIDE_UNBREAKABLE
+    settings:
+      unbreakable: true
+
+  # ── Грави-воронка ────────────────────────────────────────────────────────────
+  gravi_funnel:
+    material: CONDUIT
+    name: "<#703AA5><b>‹</b><#71BC70>☠<#703AA5><b>›</b> <b><gradient:#71BC70:#9F51EC>Грави-воронка</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Круговорот всего и вся в природе. ። "
+      - ""
+      - " <dark_gray>(<#71BC70>•<dark_gray>) <#DBDBDB>Создается воронка, притягивающая игроков  "
+      - "      <#DBDBDB>к центру в течение <#E3388B>20<#887891> сек.<#DBDBDB> в радиусе <#FF608A>10<#CE4C6E> бл."
+      - "      <#979797>Кулдаун: <#E3388B>3<#887891> мин.  "
+      - ""
+      - "  <#666666>(<gradient:#71BC70:#9F51EC>Активация<#666666>)<#DBDBDB> Поставить воронку на пол  "
+      - ""
+    enchantments: []
+    settings:
+      cooldown-seconds: 180.0
+      duration-seconds: 20.0
+      radius: 10.0
+      pull-strength: 0.25
+      spin-strength: 0.18
+      up-strength: 0.04
+      visual-ring-particles: 14
+      visual-core-particles: 8
+      visual-player-particles: 4
+      visual-player-layers: 4
+      visual-player-radius: 0.26
+      visual-player-particle: PORTAL
+      visual-player-accent-particle: ENCHANTMENT_TABLE
+      visual-tick-step: 1
+      explosion-radius: 3.0
+      explosion-damage: 10.0
+      explosion-knockback: 1.5
+
+  # ── Фейк-перл ────────────────────────────────────────────────────────────────
+  enderpearl_fake:
+    material: ENDER_PEARL
+    name: "<#325F49><b>‹</b><#4F9673>✘<#325F49><b>›</b> <b><gradient:#CA94DD:#4F9673>Фейк-пёрл</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Можно легко ввести в заблуждение врага ;) ። "
+      - ""
+      - " <dark_gray>(<#4F9673>•<dark_gray>) <#DBDBDB>Не телепортирует при приземлении.  "
+      - ""
+    enchantments: []
+    settings:
+      unbreakable: false
+      stackable: true
+
+  # ── Железный ключ ────────────────────────────────────────────────────────────
+  iron_key:
+    material: IRON_NUGGET
+    name: "<#629BB1><b>‹</b><#86DDFF>☔<#629BB1><b>›</b> <b><gradient:#CAE3DC:#86DDFF>Отмычка</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Секреты буквально за спиной! ። "
+      - ""
+      - " <dark_gray>(<#86DDFF>•<dark_gray>) <#DBDBDB>Открывает любую дверь, люк или ворота.  "
+      - "      <#979797>Кулдаун: <#E3388B>30<#887891> сек.  "
+      - ""
+    enchantments: []
+    item-flags:
+      - HIDE_UNBREAKABLE
+    settings:
+      unbreakable: true
+      cooldown-seconds: 30.0
+
+  # ── Яблоко Регенерации ────────────────────────────────────────────────────────
+  apple_regen:
+    material: ENCHANTED_GOLDEN_APPLE
+    name: "<#AE367A><b>‹</b><#FF2F6B>❣<#AE367A><b>›</b> <b><gradient:#F17BE5:#FF2F6B>Чарка `Регенка`</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#EA7FC1>•<dark_gray>) <#DBDBDB>Доп. эффекты:  "
+      - "   <#ABE1FF>Исцеление"
+      - "   <#ABE1FF>Регенерация III <gray>(00:15)"
+      - "   <#ABE1FF>Невидимость <gray>(01:00)"
+      - ""
+    enchantments:
+      - "VANISHING_CURSE:1"
+    settings:
+      regen-seconds: 15
+      invis-seconds: 60
+
+  # ── Яблоко Защиты ─────────────────────────────────────────────────────────────
+  apple_def:
+    material: ENCHANTED_GOLDEN_APPLE
+    name: "<#AE367A><b>‹</b><#3B83E2>❣<#AE367A><b>›</b> <b><gradient:#F17BE5:#3B83E2>Чарка `Дэфка`</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#3B83E2>•<dark_gray>) <#DBDBDB>Доп. эффекты:  "
+      - "   <#ABE1FF>Сопротивление III <gray>(00:15)"
+      - "   <#ABE1FF>Поглощение V <gray>(02:00)"
+      - "   <#ABE1FF>Невидимость <gray>(01:00)"
+      - ""
+    enchantments:
+      - "VANISHING_CURSE:1"
+    settings:
+      resistance-seconds: 15
+      invis-seconds: 60
+      absorption-seconds: 120

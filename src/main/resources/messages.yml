@@ -1,0 +1,228 @@
+# ====================================================================================
+# Документация messages.yml
+# ====================================================================================
+# Сообщения плагина. Можно использовать плейсхолдеры:
+# {player}, {amount}, {item_id}, {item_name}, {time}, {effect}, {armor_id}, {duration}, {multiplier}
+# ====================================================================================
+#
+# Сообщения для команды /giveneuroitem
+give_command:
+  success_sender: "<green>Вы успешно выдали {amount}x {item_name} <green>игроку <white>{player}<green>."
+  success_receiver: "<green>Вы получили {amount}x {item_name}<green>."
+  reload_success: "<green>Конфигурация плагина NeuroTech успешно перезагружена."
+  errors:
+    no_permission: "<red>У вас нет прав для использования этой команды.</red>"
+    player_not_found: "<red>Игрок <white>{player}</white> не найден.</red>"
+    item_not_found: "<red>Предмет с ID <white>{item_id}</white> не найден.</red>"
+    invalid_amount: "<red>Неверное количество: <white>{amount}</white>.</red>"
+    invalid_spawner_mob: "<red>Неизвестный моб для спавнера: <white>{mob}</white>.</red>"
+    spawner_usage: "<gray>Использование: /neuro item <игрок> spawner_uniq [кол-во] [mob]</gray>"
+    usage: "<gray>Использование: /giveneuroitem <игрок> <предмет> [количество] или /giveneuroitem reload</gray>"
+
+# Сообщения для брони
+armor:
+  equip: "<green>Нейроимпланты активированы: <white>{armor_id}"
+  unequip: "<red>Нейроимпланты деактивированы."
+  cant_remove: "<red>Вы не можете снять эту часть брони отдельно! Снимите шлем."
+  slot_occupied: "<red>Снимите броню перед надеванием нейровизора!"
+  cant_drop: "<red>Вы не можете выбросить часть нейро-брони!"
+  helmet_equip_cooldown: "<red>Нейро-шлем перезаряжается. Осталось: <white>{time}с"
+  scarlet:
+    no_netherite_upgrade: "<red>[Алый контур] <gray>Эту броню нельзя улучшить до незерита."
+  carbon:
+    manual_equip: "<gray>[Карбон] <gray>Каска надета. Остальные части надеваются вручную."
+  
+  speed:
+    dash_used: "<aqua>Рывок! Осталось зарядов: <white>{charges}"
+    dash_cooldown: "<red>Рывок перезаряжается. Осталось: <white>{time}с"
+  
+  powerful:
+    rage_activated: "<red><bold>РЕЖИМ ЯРОСТИ АКТИВИРОВАН! <gray>(x{multiplier} урона на {duration}с)"
+  
+  defend:
+    shield_activated: "<light_purple><bold>СИЛОВОЕ ПОЛЕ АКТИВИРОВАНО! <gray>({duration}с)"
+    damage_blocked: "<light_purple>Урон поглощен силовым полем!"
+  
+  health:
+    emergency_heal: "<red><bold>АВАРИЙНОЕ ВОССТАНОВЛЕНИЕ!"
+
+# Сообщения для оружия
+weapon:
+  tesla:
+    stunned: "<aqua><bold>Тесла разряд!"
+  
+  pulse:
+    no_ammo: "<red>[Pulse] <white>No ammo."
+    emp_hit: "<aqua>[Pulse] <white>Цель обезврежена!"
+  
+  glitch:
+    implants_disabled_target: "<red><bold>ВАШИ ИМПЛАНТЫ ОТКЛЮЧЕНЫ ГЛИТЧЕМ!"
+    implants_disabled_shooter: "<green>Импланты цели отключены!"
+    glitch_effect: "<obfuscated>ГЛИТЧ! СБОЙ СИСТЕМЫ!"
+  
+  glitch_blade:
+    frozen: "<aqua>Вы заморожены ударом Глитч-клинка!"
+  
+  resonator:
+    long_attack: "<blue>[Resonator] <white>Режим длинной атаки активирован!"
+    main_hand_only: "<blue>[Resonator] <white>Резонатор можно держать только в основной руке."
+    offhand_locked: "<blue>[Resonator] <white>Пока Резонатор в основной руке, левая рука должна быть пустой."
+  
+  astral:
+    shadow_step: "<dark_purple>[Astral] <white>Теневой шаг!"
+    no_target: "<red>[Astral] <white>Нет цели для прыжка."
+    no_space: "<red>[Astral] <white>Мало места за спиной цели."
+
+# Сообщения для Энергоблоков
+energy:
+  cooldown: "<red>Перезарядка: <white>{time}с"
+  
+  chaos:
+    shift_activated: "<green>[Chaos] <white>Вы получили случайный эффект!"
+    passive_attacker: "<green>[Chaos] <white>Враг получил негативный эффект!"
+    passive_victim: "<red>[Chaos] <white>Вы получили негативный эффект!"
+  
+  soul:
+    shift_activated: "<dark_purple>[Soul] <white>Поглощено здоровья: <white>{amount}"
+    shift_no_targets: "<red>[Soul] <white>Никого нет рядом."
+    passive_activated: "<dark_purple>[Soul] <white>Жизненная сила поглощена!"
+  
+  frost:
+    shift_activated: "<aqua>[Frost] <white>Цель заморожена!"
+    shift_target_frozen: "<aqua>Вы заморожены в ледяную глыбу!"
+    shift_no_target: "<red>[Frost] <white>Цель не найдена."
+    passive_activated: "<aqua>[Frost] <white>Ледяной всплеск замедлил врагов!"
+  
+  void:
+    shift_set: "<dark_gray>[Void] <white>Точка возврата установлена. Телепортация через 10 секунд..."
+    shift_teleport: "<dark_gray>[Void] <white>Возвращение в бездну."
+    passive_repaired: "<dark_gray>[Void] <white>Броня восстановлена!"
+  
+  retribution:
+    shift_activated: "<dark_red>[Retribution] <white>Щит возмездия активен (15с)!"
+    passive_triggered: "<dark_red>[Retribution] <white>ВОЗМЕЗДИЕ!"
+    passive_rage: "<red>[Retribution] <white>Ярость битвы!"
+
+# Сообщения для Спец-предметов
+special:
+  datacube:
+    set: "<blue>[Datacube] <white>Точка возврата записана. Телепортация через {time} секунд."
+    teleport: "<blue>[Datacube] <white>Возврат выполнен."
+    tracking: "<blue>[Datacube] <white>Отслеживание координат игрока {target}..."
+    actionbar: "<blue>Target: <white>{x}, {y}, {z}"
+  infrared:
+    found: "<dark_purple>[Infrared] <white>Detected: <aqua>{player}"
+    scan: "<dark_purple>[Infrared] <white>Сканирование местности..."
+
+# Сообщения для Зачарований
+enchantments:
+  bulldozer:
+    enabled: "<green>Режим «Бульдозер» включён"
+    disabled: "<red>Режим «Бульдозер» выключен"
+  soul_hunter: "<dark_purple>[Soul Hunter] <white>Урон увеличен! (+{percent}%)"
+  pickpocket_killer: "<gold>[Карманник] <white>Украдено <yellow>{amount} <white>монет у <gray>{victim}<white>."
+  pickpocket_victim: "<red>[Карманник] <gray>С вас украли <red>{amount} <gray>монет при гибели."
+  bleeding: "<red>Вы истекаете кровью!"
+  backstab: "<dark_purple>[Astral] <white>Удар в спину!"
+  berserk: "<dark_red>[Berserk] <white>Ярость!"
+  expensive_tariff: "<gold>[Дорогой тариф] <white>Получено монет: <green>{amount}"
+  torn_wings:
+    blocked: "<red>Элитры временно отключены: <white>{time}</white>с"
+  avariyka:
+    actionbar: "<red>⚠ <white>{item}</white> осталось <red>{percent}%</red> прочности"
+    chat: "<red>[Аварийка] <white>{item}</white> почти сломан ({percent}%)."
+  command:
+    usage: "<gray>Использование: /neuro enchant <игрок> <enchant_id> <level> [amount]</gray>"
+    unknown_enchant: "<red>Неизвестное зачарование: <white>{enchant_id}</white>.</red>"
+    invalid_level: "<red>Неверный уровень. Максимум: <white>{max}</white>.</red>"
+    cannot_create_book: "<red>Не удалось создать книгу зачарования.</red>"
+    success_sender: "<green>Вы выдали <white>{amount}x {enchant} {level}</white> игроку <white>{player}</white>."
+    success_receiver: "<green>Вы получили <white>{amount}x {enchant} {level}</white>."
+
+# Сообщения для блоков и ресурсов
+block:
+  place_denied: "<red>Вы не можете поставить этот предмет на землю!"
+
+resource:
+  activated: "<green>Эффект {effect} активирован!"
+  cooldown: "<red>Перезарядка: <white>{time}с"
+
+# Звуки
+sounds:
+  success: "ENTITY_PLAYER_LEVELUP"
+  receive: "ENTITY_ITEM_PICKUP"
+  error: "BLOCK_ANVIL_LAND"
+
+# Сообщения боевой логики
+combat:
+  weapon_swap_cooldown: "<red>Смена оружия: подождите <white>{time}с"
+  armor_swap_cooldown: "<red>Нейроимпланты можно менять через <white>{time}с"
+  armor_swap_pvp: "<red>Нельзя менять нейроимпланты в PVP"
+
+# Сообщения PVP-предметов
+pvp:
+  firework_infinity:
+    cooldown: "<red>[Фейерверк∞] <gray>Перезарядка: <white>{time}</white> сек."
+  elytra_shtoorm:
+    equipped: "<light_purple>[Шторм-Элитры] <gray>Надеты элитры."
+    swapped: "<light_purple>[Шторм-Элитры] <gray>Нагрудник возвращён."
+  elytra_infinity:
+    equipped: "<gold>[Бесконечные Элитры] <gray>Надеты элитры."
+    swapped: "<gold>[Бесконечные Элитры] <gray>Нагрудник возвращён."
+  gravi_funnel:
+    cooldown: "<dark_aqua>[Грави-воронка] <gray>Перезарядка: <white>{time}</white> сек."
+    activated: "<aqua>[Грави-воронка] <gray>Воронка активирована на <white>{time}</white> сек."
+    no_teleport: "<red>Вы не можете телепортироваться в воронке!"
+    no_elytra: "<red>Элитры не работают в воронке!"
+  fake_pearl:
+    no_teleport: "<red>[Фейк-перл] <gray>Это был фейк — телепортации нет!"
+  iron_key:
+    cooldown: "<gray>[Ключ] <gray>Перезарядка: <white>{time}</white> сек."
+    opened: "<gray>[Ключ] <white>Открыто."
+    closed: "<gray>[Ключ] <white>Закрыто."
+
+# Сообщения тех-предметов
+tech:
+  limits:
+    reached: "<red>Лимит в этой зоне уже достигнут: максимум <white>{limit}</white>."
+  selector:
+    collected: "<aqua>[Селектор] <gray>Собрано предметов: <white>{amount}</white>."
+  pickaxe_spawner:
+    success: "<green>[Демонтажник] <gray>Спавнер успешно демонтирован."
+    success_with_egg: "<green>[Демонтажник CORE] <gray>Спавнер демонтирован. Тип: <white>{mob}</white>."
+    fail: "<red>[Демонтажник] <gray>Не удалось демонтировать спавнер."
+  spawner_uniq:
+    random_filled: "<gold>[Спавнер] <gray>Редкий ролл! Тип: <white>{mob}</white>."
+
+# Сообщения для тотемов
+totem:
+  swap_cooldown: "<red>Смена тотема: подождите <white>{time}с"
+
+  plus:
+    activated: "<gold>[PLUS] <white>Усиленное восстановление активировано!"
+
+  crys:
+    resistance: "<aqua>[CRYS] <white>Сопротивление кристаллам активировано!"
+
+  auto:
+    activated: "<white>[AUTO] <green>Тотем предотвратил смерть!"
+    max_reached: "<red>[AUTO] <white>Нельзя иметь более 5 тотемов AUTO."
+
+# Команда выдачи кастомных стрел/зелий
+projectile_command:
+  success_sender: "<green>Вы выдали {amount}x {item_name} игроку <white>{player}<green>."
+  success_receiver: "<green>Вы получили {amount}x {item_name}<green>."
+  errors:
+    no_permission: "<red>У вас нет прав для использования этой команды.</red>"
+    player_not_found: "<red>Игрок <white>{player}</white> не найден.</red>"
+    projectile_not_found: "<red>Проектиль с ID <white>{projectile_id}</white> не найден.</red>"
+    invalid_amount: "<red>Неверное количество: <white>{amount}</white>.</red>"
+    usage: "<gray>Использование: /giveneuroprojectile <игрок> <id> [количество]</gray>"
+
+potions:
+  active_hud: "<gray>{potions}"
+  active_entry: "{name} <gray>{duration}"
+  active_separator: "<dark_gray> • </dark_gray>"
+# Сообщение при попытке использовать уникальный предмет в запрещённом WorldGuard-регионе.
+unique-items:
+  region-blocked: "<#FF5555>Уникальные предметы нельзя использовать в этом регионе."

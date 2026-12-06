@@ -1,0 +1,45 @@
+runtime:
+  armor-task-period-ticks: 20
+  weapon-task-period-ticks: 5
+  hud-task-period-ticks: 10
+
+hud:
+  time-decimals: 1
+  separator: "<#979797>|"
+  armor:
+    enabled: true
+    itemsadder-id: "nightvision:neirovisors"
+    # Должно совпадать с value.max в STATUS-HUD ItemsAdder.
+    segments: 10
+
+bulldozer:
+  # Разрешает переключать массовое копание сочетанием Shift + ПКМ.
+  toggle-enabled: true
+  # Состояние старых и новых инструментов, пока игрок не переключил их вручную.
+  default-enabled: true
+  actionbar-duration-ms: 1500
+
+armor:
+  virtual-durability-default: 2000
+
+inventory:
+  helmet-slots:
+    - 5
+    - 39
+
+special:
+  datacube:
+    recall-sound: "BLOCK_BEACON_ACTIVATE"
+    recall-sound-volume: 1.0
+    recall-sound-pitch: 2.0
+    teleport-sound: "ENTITY_ENDERMAN_TELEPORT"
+    teleport-sound-volume: 1.0
+    teleport-sound-pitch: 1.0
+    recall-color: "0,85,255"
+    recall-head-offset-y: 2.2
+
+weapon:
+  resonator:
+    vanilla-reach: 3.5
+    max-look-angle: 45.0
+    attack-speed-bonus: -0.6

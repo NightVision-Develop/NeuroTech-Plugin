@@ -1,0 +1,573 @@
+info:
+  namespace: nightvision
+items:
+  adaptive_helmet:
+    display_name: '&x&f&f&a&5&0&0&l‹⭐› ADAPTIVE НейроВизор'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Я всегда легко адаптируюсь. ።'
+      - ''
+      - '&x&a&0&c&d&e&7(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда надето на голову:'
+      - ''
+      - '&x&8&b&b&2&c&8&oI. Механика:'
+      - '&x&8&2&d&2&f&f&oВода: Подводное дыхание'
+      - '&x&f&f&7&f&4&3&oЛава: Огнестойкость'
+      - '&x&a&9&7&1&7&1&oГлубина ‹ 60 бл.: Ночное зрение'
+      - '&x&e&3&6&4&9&8&oБой: +15% сопротивление урону'
+      - '&x&4&b&f&f&c&b&oПассивно: +4 Твёрдость брони'
+      - ''
+    resource:
+      generate: false
+      model_path: "armor/adaptive_helmet"
+      material: "PAPER"
+    durability:
+      max_durability: 400
+    behaviours:
+      hat: true
+    attribute_modifiers:
+      head:
+        armor: 3
+        armorToughness: 3
+        knockbackResistance: 0.1
+
+  adaptive_chestplate:
+    display_name: '&x&f&f&a&5&0&0&l‹⭐› ADAPTIVE Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/adaptive_chestplate
+    durability:
+      max_custom_durability: 400
+    specific_properties:
+      armor:
+        slot: chest
+        custom_armor: adaptive
+    attribute_modifiers:
+      chest:
+        armor: 8
+        armorToughness: 3
+        knockbackResistance: 0.1
+  adaptive_leggings:
+    display_name: '&x&f&f&a&5&0&0&l‹⭐› ADAPTIVE Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/adaptive_leggings
+    durability:
+      max_custom_durability: 375
+    specific_properties:
+      armor:
+        slot: legs
+        custom_armor: adaptive
+    attribute_modifiers:
+      legs:
+        armor: 6
+        armorToughness: 3
+        knockbackResistance: 0.1
+  adaptive_boots:
+    display_name: '&x&f&f&a&5&0&0&l‹⭐› ADAPTIVE Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/adaptive_boots
+    durability:
+      max_custom_durability: 325
+    specific_properties:
+      armor:
+        slot: feet
+        custom_armor: adaptive
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 3
+        knockbackResistance: 0.1
+
+  black_chestplate:
+    display_name: black_chestplate
+    resource:
+      generate: true
+      textures:
+      - armor/icon/black_chestplate
+    durability:
+      max_custom_durability: 400
+    specific_properties:
+      armor:
+        slot: chest
+        custom_armor: black
+    attribute_modifiers:
+      chest:
+        armor: 8
+        armorToughness: 3
+        knockbackResistance: 0.1
+  black_leggings:
+    display_name: black_leggings
+    resource:
+      generate: true
+      textures:
+      - armor/icon/black_leggings
+    durability:
+      max_custom_durability: 375
+    specific_properties:
+      armor:
+        slot: legs
+        custom_armor: black
+    attribute_modifiers:
+      legs:
+        armor: 6
+        armorToughness: 3
+        knockbackResistance: 0.1
+  black_boots:
+    display_name: black_boots
+    resource:
+      generate: true
+      textures:
+      - armor/icon/black_boots
+    durability:
+      max_custom_durability: 325
+    specific_properties:
+      armor:
+        slot: feet
+        custom_armor: black
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 3
+        knockbackResistance: 0.1
+
+  defend_helmet:
+    display_name: '&x&8&a&5&7&e&d&l‹⭐› DEFEND НейроВизор'
+    lore:
+      - '&x&d&b&d&b&d&b&o። На страже твоей 5-ой точки. ።'
+      - ''
+      - '&x&a&0&c&d&e&7(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда надето на голову:'
+      - ''
+      - '&x&8&b&b&2&c&8&oI. Тройной Shift (40с.):'
+      - '&x&d&b&d&b&d&bДаёт неуязвимость от дальних атак на 10 сек.'
+      - ''
+      - '&x&8&b&b&2&c&8&oII. Пассивно:'
+      - '&x&d&b&d&b&d&b+15% Защита от урона'
+      - '&x&d&b&d&b&d&b-10% Скорость атаки'
+      - ''
+    resource:
+      generate: false
+      model_path: "armor/defend_helmet"
+      material: "PAPER"
+    durability:
+      max_durability: 400
+    behaviours:
+      hat: true
+    attribute_modifiers:
+      head:
+        armor: 3
+        armorToughness: 3
+        knockbackResistance: 0.1
+  defend_chestplate:
+    display_name: '&x&8&a&5&7&e&d&l‹⭐› DEFEND Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/defend_chestplate
+    durability:
+      max_custom_durability: 400
+    specific_properties:
+      armor:
+        slot: chest
+        custom_armor: defend
+    attribute_modifiers:
+      chest:
+        armor: 8
+        armorToughness: 3
+        knockbackResistance: 0.1
+  defend_leggings:
+    display_name: '&x&8&a&5&7&e&d&l‹⭐› DEFEND Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/defend_leggings
+    durability:
+      max_custom_durability: 375
+    specific_properties:
+      armor:
+        slot: legs
+        custom_armor: defend
+    attribute_modifiers:
+      legs:
+        armor: 6
+        armorToughness: 3
+        knockbackResistance: 0.1
+  defend_boots:
+    display_name: '&x&8&a&5&7&e&d&l‹⭐› DEFEND Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/defend_boots
+    durability:
+      max_custom_durability: 325
+    specific_properties:
+      armor:
+        slot: feet
+        custom_armor: defend
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 3
+        knockbackResistance: 0.1
+
+  health_helmet:
+    display_name: '&x&f&f&1&e&6&7&l‹⭐› HEALTH НейроВизор'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Здоровье, только здоровье. ።'
+      - ''
+      - '&x&a&0&c&d&e&7(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда надето на голову:'
+      - ''
+      - '&x&8&b&b&2&c&8&oI. При ‹ 50% здоровья (80с.):'
+      - '&x&d&b&d&b&d&bРегенерация 2 на 10 сек. + Исцеление 2 раза'
+      - ''
+      - '&x&8&b&b&2&c&8&oII. Пассивно:'
+      - '&x&d&b&d&b&d&b+3 Сердца'
+      - '&x&d&b&d&b&d&b-15% Скорость бега'
+      - ''
+    resource:
+      generate: false
+      model_path: "armor/health_helmet"
+      material: "PAPER"
+    durability:
+      max_durability: 400
+    behaviours:
+      hat: true
+    attribute_modifiers:
+      head:
+        armor: 3
+        armorToughness: 3
+        knockbackResistance: 0.1
+  health_chestplate:
+    display_name: '&x&f&f&1&e&6&7&l‹⭐› HEALTH Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/health_chestplate
+    durability:
+      max_custom_durability: 400
+    specific_properties:
+      armor:
+        slot: chest
+        custom_armor: health
+    attribute_modifiers:
+      chest:
+        armor: 8
+        armorToughness: 3
+        knockbackResistance: 0.1
+  health_leggings:
+    display_name: '&x&f&f&1&e&6&7&l‹⭐› HEALTH Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/health_leggings
+    durability:
+      max_custom_durability: 375
+    specific_properties:
+      armor:
+        slot: legs
+        custom_armor: health
+    attribute_modifiers:
+      legs:
+        armor: 6
+        armorToughness: 3
+        knockbackResistance: 0.1
+  health_boots:
+    display_name: '&x&f&f&1&e&6&7&l‹⭐› HEALTH Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/health_boots
+    durability:
+      max_custom_durability: 325
+    specific_properties:
+      armor:
+        slot: feet
+        custom_armor: health
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 3
+        knockbackResistance: 0.1
+
+  police_chestplate:
+    display_name: police_chestplate
+    resource:
+      generate: true
+      textures:
+      - armor/icon/police_chestplate
+    durability:
+      max_custom_durability: 400
+    specific_properties:
+      armor:
+        slot: chest
+        custom_armor: police
+    attribute_modifiers:
+      chest:
+        armor: 8
+        armorToughness: 3
+        knockbackResistance: 0.1
+  police_leggings:
+    display_name: police_leggings
+    resource:
+      generate: true
+      textures:
+      - armor/icon/police_leggings
+    durability:
+      max_custom_durability: 375
+    specific_properties:
+      armor:
+        slot: legs
+        custom_armor: police
+    attribute_modifiers:
+      legs:
+        armor: 6
+        armorToughness: 3
+        knockbackResistance: 0.1
+  police_boots:
+    display_name: police_boots
+    resource:
+      generate: true
+      textures:
+      - armor/icon/police_boots
+    durability:
+      max_custom_durability: 325
+    specific_properties:
+      armor:
+        slot: feet
+        custom_armor: police
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 3
+        knockbackResistance: 0.1
+
+  power_helmet:
+    display_name: '&x&d&9&0&0&2&d&l‹⭐› POWERFUL НейроВизор'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Бессильная мощь. ።'
+      - ''
+      - '&x&a&0&c&d&e&7(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда надето на голову:'
+      - ''
+      - '&x&8&b&b&2&c&8&oI. Тройной Shift (45с.):'
+      - '&x&d&b&d&b&d&bУмножает на x1.4 весь урон на 8 сек.'
+      - ''
+      - '&x&8&b&b&2&c&8&oII. Пассивно:'
+      - '&x&d&b&d&b&d&b+15% Сила атаки'
+      - '&x&d&b&d&b&d&b+10% Получаемого урона'
+      - ''
+    resource:
+      generate: false
+      model_path: "armor/power_helmet"
+      material: "PAPER"
+    durability:
+      max_durability: 400
+    behaviours:
+      hat: true
+    attribute_modifiers:
+      head:
+        armor: 3
+        armorToughness: 3
+        knockbackResistance: 0.1
+  power_chestplate:
+    display_name: '&x&d&9&0&0&2&d&l‹⭐› POWERFUL Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/power_chestplate
+    durability:
+      max_custom_durability: 400
+    specific_properties:
+      armor:
+        slot: chest
+        custom_armor: power
+    attribute_modifiers:
+      chest:
+        armor: 8
+        armorToughness: 3
+        knockbackResistance: 0.1
+  power_leggings:
+    display_name: '&x&d&9&0&0&2&d&l‹⭐› POWERFUL Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/power_leggings
+    durability:
+      max_custom_durability: 375
+    specific_properties:
+      armor:
+        slot: legs
+        custom_armor: power
+    attribute_modifiers:
+      legs:
+        armor: 6
+        armorToughness: 3
+        knockbackResistance: 0.1
+  power_boots:
+    display_name: '&x&d&9&0&0&2&d&l‹⭐› POWERFUL Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/power_boots
+    durability:
+      max_custom_durability: 325
+    specific_properties:
+      armor:
+        slot: feet
+        custom_armor: power
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 3
+        knockbackResistance: 0.1
+
+  speed_helmet:
+    display_name: '&x&5&a&8&2&e&f&l‹⭐› SPEED НейроВизор'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Я - Скорость. ።'
+      - ''
+      - '&x&a&0&c&d&e&7(Способность)'
+      - '&x&6&6&6&6&6&6(ø) Когда надето на голову:'
+      - ''
+      - '&x&8&b&b&2&c&8&oI. Тройной Shift (25с.):'
+      - '&x&d&b&d&b&d&bБыстрый рывок вперёд (макс. - 2 рывка)'
+      - ''
+      - '&x&8&b&b&2&c&8&oII. Пассивно:'
+      - '&x&d&b&d&b&d&b+15% Скорость бега и атаки'
+      - '&x&d&b&d&b&d&b-10% Получаемого урона'
+      - ''
+    resource:
+      generate: false
+      model_path: "armor/speed_helmet"
+      material: "PAPER"
+    durability:
+      max_durability: 400
+    behaviours:
+      hat: true
+    attribute_modifiers:
+      head:
+        armor: 3
+        armorToughness: 3
+        knockbackResistance: 0.1
+  speed_chestplate:
+    display_name: '&x&5&a&8&2&e&f&l‹⭐› SPEED Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/speed_chestplate
+    durability:
+      max_custom_durability: 400
+    specific_properties:
+      armor:
+        slot: chest
+        custom_armor: speed
+    attribute_modifiers:
+      chest:
+        armor: 8
+        armorToughness: 3
+        knockbackResistance: 0.1
+  speed_leggings:
+    display_name: '&x&5&a&8&2&e&f&l‹⭐› SPEED Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/speed_leggings
+    durability:
+      max_custom_durability: 375
+    specific_properties:
+      armor:
+        slot: legs
+        custom_armor: speed
+    attribute_modifiers:
+      legs:
+        armor: 6
+        armorToughness: 3
+        knockbackResistance: 0.1
+  speed_boots:
+    display_name: '&x&5&a&8&2&e&f&l‹⭐› SPEED Сет'
+    lore:
+      - '&x&d&b&d&b&d&b&o። Виртуальная часть сета ።'
+    resource:
+      generate: true
+      textures:
+      - armor/icon/speed_boots
+    durability:
+      max_custom_durability: 325
+    specific_properties:
+      armor:
+        slot: feet
+        custom_armor: speed
+    attribute_modifiers:
+      feet:
+        armor: 3
+        armorToughness: 3
+        knockbackResistance: 0.1
+armors_rendering:
+  adaptive:
+    color: "#3a3e43"
+    layer_1: armor/adaptive_1
+    layer_2: armor/adaptive_2
+    use_color: false
+  black:
+    color: "#333742"
+    layer_1: armor/black_1
+    layer_2: armor/black_2
+    use_color: false
+  defend:
+    color: "#303337"
+    layer_1: armor/defend_1
+    layer_2: armor/defend_2
+    use_color: false
+  health:
+    color: "#787488"
+    layer_1: armor/health_1
+    layer_2: armor/health_2
+    use_color: false
+  police:
+    color: "#373647"
+    layer_1: armor/police_1
+    layer_2: armor/police_2
+    use_color: false
+  power:
+    color: "#4c4856"
+    layer_1: armor/power_1
+    layer_2: armor/power_2
+    use_color: false
+  speed:
+    color: "#475563"
+    layer_1: armor/speed_1
+    layer_2: armor/speed_2
+    use_color: false

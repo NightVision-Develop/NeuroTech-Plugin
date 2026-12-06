@@ -1,0 +1,2480 @@
+# ====================================================================================
+# Документация items.yml
+# ====================================================================================
+#
+# ── ПОЛЯ ПРЕДМЕТА ────────────────────────────────────────────────────────────────
+#
+#   material:           Ванильный материал (BOW, NETHERITE_SWORD и т.д.).
+#                       Используется как визуальная основа, если itemsadder-id не задан.
+#                       При наличии itemsadder-id служит запасным вариантом (fallback).
+#
+#   name:               Отображаемое имя. Поддерживает MiniMessage-теги:
+#                       градиенты, цвета, жирный, курсив и т.д.
+#
+#   model-data:         Custom Model Data — число для привязки текстуры/модели
+#                       из ресурспака. Игнорируется, если используется itemsadder-id.
+#
+#   texture:            Base64-строка текстуры головы (Mojang textures property).
+#                       Применяется только если material: PLAYER_HEAD и
+#                       itemsadder-id не задан (или IA-предмет не найден, fallback).
+#                       Пример: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5t
+#                       aW5lY3JhZnQubmV0L3RleHR1cmUvOWY3MjMxZjI0MzFiZTYwYjk4NDNmNTBkYWFhZWM3
+#                       Yjc0MTg3NGY0ODRkNDBhYzYwMWQ2YjEwMDVlNjYxZTcwYiJ9fX0="
+#
+#   lore:               Список строк описания. Поддерживает MiniMessage.
+#
+#   enchantments:       Ванильные зачарования в формате "ID:уровень".
+#                       Примеры: "SHARPNESS:5", "minecraft:looting:2".
+#
+#   item-flags:         Флаги скрытия информации на предмете.
+#                       Примеры: HIDE_ENCHANTS, HIDE_ATTRIBUTES, HIDE_UNBREAKABLE.
+#
+#   custom-enchantments: Кастомные зачарования из custom_enchants.yml.
+#                       Формат: "enchant_id" или "enchant_id:уровень".
+#
+#   settings:           Параметры поведения предмета (способности, эффекты, кулдауны).
+#                       Набор ключей зависит от конкретного предмета.
+#
+#   defaults:
+#     unbreakable:      Если true — все предметы без явного settings.unbreakable
+#                       будут выдаваться неразрушимыми.
+#
+# ── ИНТЕГРАЦИЯ С ITEMSADDER ──────────────────────────────────────────────────────
+#
+#   itemsadder-id:      (опционально) ID предмета из ItemsAdder в формате
+#                       "namespace:item_id" (например "neurotech:gravity_gun").
+#
+#   КАК ЭТО РАБОТАЕТ:
+#
+#   Без itemsadder-id (стандартный режим):
+#     1. Создаётся ItemStack из поля material.
+#     2. На него ставится custom model data из поля model-data.
+#     3. Применяются name, lore, зачарования.
+#     4. В PDC-тег (custom_item_id) записывается ID предмета — по нему плагин
+#        идентифицирует предмет и запускает нужные способности.
+#
+#   С itemsadder-id (режим ItemsAdder):
+#     1. Плагин запрашивает у ItemsAdder готовый ItemStack по указанному ID.
+#        ItemsAdder сохраняет 3D-модель, текстуру и собственные NBT-данные.
+#     2. NeuroTech задаёт отображаемые name и lore из этого файла.
+#        model-data из этого файла в режиме ItemsAdder не применяется.
+#     3. В PDC добавляется Neuro identity (custom_item_id, unique, чары…).
+#        Способности работают по PDC / по map itemsadder-id → neuro id.
+#     4. Для изменения имени и описания правьте name/lore здесь.
+#     5. Если ItemsAdder-предмет не найден (неверный ID или IA не загружен) —
+#        в консоль выводится WARNING и предмет создаётся из material как fallback.
+#
+#   Пример использования:
+#     gravity_gun:
+#       itemsadder-id: "neurotech:gravity_gun"  # IA берёт модель отсюда
+#       material: BOW                            # fallback если IA-предмет не найден
+#       name: "<gradient:#00AAFF:#FF0000><bold>Гравитационное ружьё</gradient>"
+#       lore:
+#         - "<gray>Устройство для манипуляции гравитацией."
+#       settings:
+#         ...
+#
+# ── ЧАСТИЦЫ (общие ключи для settings) ──────────────────────────────────────────
+#
+#   <key>-particle:          Имя частицы (CRIT_MAGIC, PORTAL и т.д.).
+#   <key>-particle-enabled:  Включить/выключить (true/false).
+#   <key>-particle-count:    Количество частиц.
+#   <key>-particle-offset:   Смещение по всем осям.
+#   <key>-particle-offset-x/y/z: Точное смещение по оси (переопределяет offset).
+#   <key>-particle-extra:    Скорость/интенсивность (зависит от типа частицы).
+#   <key>-particle-chance:   Шанс спауна (0.0..1.0).
+#   <key>-particle-color:    Цвет для REDSTONE (#RRGGBB или "r,g,b").
+#   <key>-particle-size:     Размер пыли REDSTONE.
+#
+#   Пример:
+#     settings:
+#       activation-particle: SPELL_WITCH
+#       activation-particle-count: 8
+#       activation-particle-offset: 0.4
+#
+# ====================================================================================
+defaults:
+  unbreakable: false
+
+items:
+  # ========================================================
+  # РЕСУРСЫ
+  # ========================================================
+  neuroplasm:
+    material: SLIME_BALL
+    name: "<#A351C6><b>‹</b><#DD5CB4>♦<#A351C6><b>›</b> <b><gradient:#5CE19D:#DDDDDD:#ED5D71>Нейроплазма</gradient></b>"
+    itemsadder-id: "nightvision:neuroplasm"
+    itemsadder-enabled: false
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    lore:
+      - "<dark_gray><italic> ። Материал непонятного происхождения... ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E396CF:#B57AFF>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC447A>ø<#666666>)<#DBDBDB> Когда в основной руке<gray>:"
+      - ""
+      - "   <#EC447A>I<dark_gray>. <gradient:#B37AA4:#9264CD>При <b>ПКМ</b></gradient> <#666666>(<#CD406D>40с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Дает <aqua>Скорость II<#DBDBDB> на <#E3388B>30<#887891> сек.  "
+      - ""
+    settings:
+      activation-particle: SPELL_WITCH
+      activation-particle-count: 8
+      activation-particle-offset: 0.4
+      effect-type: SPEED
+      duration: 30
+      amplifier: 1
+      cooldown-enabled: true
+      cooldown: 40
+      send-cooldown-message: true
+
+  xeonite:
+    material: NETHERITE_INGOT
+    name: "<#A351C6><b>‹</b><#DD5CB4>♦<#A351C6><b>›</b> <b><gradient:#6B638F:#9373E0:#374ED2>Ксеонит</gradient></b>"
+    itemsadder-id: "nightvision:xeonite"
+    lore:
+      - "<dark_gray><italic> ። Ультрапрочный материал для кибер-отрядов. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E396CF:#B57AFF>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC447A>ø<#666666>)<#DBDBDB> Когда в основной руке<gray>:"
+      - ""
+      - "   <#EC447A>I<dark_gray>. <gradient:#B37AA4:#9264CD>При <b>ПКМ</b></gradient> <#666666>(<#CD406D>40с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Дает <red>Сила II<#DBDBDB> на <#E3388B>30<#887891> сек.  "
+      - ""
+    settings:
+      activation-particle: PORTAL
+      activation-particle-count: 8
+      activation-particle-offset: 0.5
+      activation-particle-extra: 0.1
+      effect-type: INCREASE_DAMAGE
+      duration: 30
+      amplifier: 1
+      cooldown-enabled: true
+      cooldown: 40
+      send-cooldown-message: true
+
+  nanosteel:
+    material: IRON_INGOT
+    name: "<#A351C6><b>‹</b><#DD5CB4>♦<#A351C6><b>›</b> <b><gradient:#9BEBFF:#948CB7:#85DB83>Наносталь</gradient></b>"
+    itemsadder-id: "nightvision:nanosteel"
+    lore:
+      - "<dark_gray><italic> ። Лёгкий, но невероятно гибкий сплав. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E396CF:#B57AFF>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC447A>ø<#666666>)<#DBDBDB> Когда в основной руке<gray>:"
+      - ""
+      - "   <#EC447A>I<dark_gray>. <gradient:#B37AA4:#9264CD>При <b>ПКМ</b></gradient> <#666666>(<#CD406D>40с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Дает <blue>Сопротивление II<#DBDBDB> на <#E3388B>30<#887891> сек.  "
+      - ""
+    settings:
+      activation-particle: CRIT
+      activation-particle-count: 6
+      activation-particle-offset: 0.3
+      effect-type: DAMAGE_RESISTANCE
+      duration: 30
+      amplifier: 1
+      cooldown-enabled: true
+      cooldown: 40
+      send-cooldown-message: true
+
+  quartzitron:
+    material: QUARTZ
+    name: "<#A351C6><b>‹</b><#DD5CB4>♦<#A351C6><b>›</b> <b><gradient:#77E2D9:#D28DD0:#B64DEA>Кварцитрон</gradient></b>"
+    itemsadder-id: "nightvision:quartzitron"
+    lore:
+      - "<dark_gray><italic> ። Энерго-минерал для соединения материи. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E396CF:#B57AFF>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC447A>ø<#666666>)<#DBDBDB> Когда в основной руке<gray>:"
+      - ""
+      - "   <#EC447A>I<dark_gray>. <gradient:#B37AA4:#9264CD>При <b>ПКМ</b></gradient> <#666666>(<#CD406D>40с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Дает <light_purple>Регенерация I<#DBDBDB> на <#E3388B>30<#887891> сек.  "
+      - ""
+    settings:
+      activation-particle: VILLAGER_HAPPY
+      activation-particle-count: 8
+      activation-particle-offset: 0.4
+      effect-type: REGENERATION
+      duration: 30
+      amplifier: 0
+      cooldown-enabled: true
+      cooldown: 40
+      send-cooldown-message: true
+
+  chronorod:
+    material: BLAZE_ROD
+    name: "<#A351C6><b>‹</b><#DD5CB4>♦<#A351C6><b>›</b> <b><gradient:#6755D6:#CD3CDD:#45E59E>Хроностержень</gradient></b>"
+    itemsadder-id: "nightvision:chronorod"
+    lore:
+      - "<dark_gray><italic> ። Прочнейший стержень из сплава материй. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E396CF:#B57AFF>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC447A>ø<#666666>)<#DBDBDB> Когда в основной руке<gray>:"
+      - ""
+      - "   <#EC447A>I<dark_gray>. <gradient:#B37AA4:#9264CD>При <b>ПКМ</b></gradient> <#666666>(<#CD406D>40с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Дает <yellow>Спешка I<#DBDBDB> на <#E3388B>30<#887891> сек.  "
+      - ""
+    settings:
+      activation-particle: ENCHANTMENT_TABLE
+      activation-particle-count: 10
+      activation-particle-offset: 0.5
+      effect-type: FAST_DIGGING
+      duration: 30
+      amplifier: 0
+      cooldown-enabled: true
+      cooldown: 40
+      send-cooldown-message: true
+
+  # ========================================================
+  # ОРУЖИЕ ДАЛЬНЕГО БОЯ
+  # ========================================================
+  gravity_gun:
+    material: BOW
+    name: "<#37A575><b>‹</b><#49D999>🏹<#37A575><b>›</b> <b><gradient:#80CCDB:#CB375A:#4DA2DD>Гравитационное ружьё</gradient></b>"
+    itemsadder-id: "nightvision:gravity_gun"
+    lore:
+      - "<dark_gray><italic> ። Устройство для манипуляции гравитацией. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#9BDDBA:#14CD6B>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#44EC72>ø<#666666>)<#DBDBDB> При полной натяжке<gray>:"
+      - ""
+      - "   <#44EC72>I<dark_gray>. <gradient:#83B89C:#10A757>Без <b>Shift</b></gradient><dark_gray>:"
+      - "  <#DBDBDB>Отталкивает при попадании, не нанося урона  "
+      - ""
+      - "   <#44EC72>II<dark_gray>. <gradient:#83B89C:#10A757>С зажатым <b>Shift</b></gradient><dark_gray>:"
+      - "  <#DBDBDB>Притягивает при попадании, не нанося урона  "
+      - ""
+    settings:
+      weapon-type: ranged
+      push-force: 1.5
+      pull-force: 1.2
+      min-force: 0.9
+      range: 25
+      shoot-sound: "ENTITY_ENDER_DRAGON_FLAP"
+      shoot-sound-volume: 0.5
+      shoot-sound-pitch: 2.0
+      push-sound: "ENTITY_IRON_GOLEM_ATTACK"
+      push-sound-volume: 1.0
+      push-sound-pitch: 1.0
+      push-particle: "EXPLOSION_LARGE"
+      push-particle-count: 1
+      pull-sound: "ENTITY_ENDERMAN_TELEPORT"
+      pull-sound-volume: 1.0
+      pull-sound-pitch: 1.0
+      pull-particle: "PORTAL"
+      pull-particle-count: 10
+      cooldown-enabled: false
+      send-cooldown-message: true
+
+  pulse_rifle:
+    material: CROSSBOW
+    name: "<#37A575><b>‹</b><#49D999>🏹<#37A575><b>›</b> <b><gradient:#738FB3:#E76C30:#DBA644>Импульсная винтовка</gradient></b>"
+    itemsadder-id: "nightvision:pulse_rifle"
+    lore:
+      - "<dark_gray><italic> ። Лазерное оружие с особыми ядрами. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#9BDDBA:#14CD6B>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#44EC72>ø<#666666>)<#DBDBDB> При полной натяжке<gray>:"
+      - ""
+      - "   <#44EC72>I<dark_gray>. <gradient:#83B89C:#10A757>Каждый <b>5-ый</b> выстрел</gradient> <dark_gray>:"
+      - "  <#DBDBDB>Ослепляет и блокирует урон от врага на <#E3388B>5 <#887891>сек.  "
+      - ""
+      - "   <#44EC72>II<dark_gray>. <gradient:#83B89C:#10A757>Пассивно</gradient><dark_gray>:"
+      - "  <#DBDBDB>Шанс 30% поджечь и нанести доп. урон  "
+      - ""
+    settings:
+      # --- Базовые настройки оружия ---
+      weapon-swap-exempt: true
+      weapon-type: ranged
+      interact-taps: 1
+      cooldown-enabled: false
+      send-cooldown-message: true
+      max-charges: 10
+      start-charges: 10
+
+      # --- Патроны ---
+      ammo-item-id: "pulse_ammo"
+      ammo-per-shot: 1
+
+      # --- Урон и физика ---
+      base-damage: 4.0
+      projectile-speed: 2.4
+
+      # --- Способность II: Огонь ---
+      fire-chance: 30.0
+      fire-damage: 8.0
+      fire-hit-ticks: 60
+
+      # --- Способность I: EMP (ЭМИ) ---
+      shots-for-emp: 5
+      emp-duration: 5.0
+      emp-blindness-amplifier: 0
+      emp-weakness-amplifier: 255
+
+      # --- Звуки ---
+      load-sound: "ITEM_CROSSBOW_LOADING_END"
+      normal-shoot-sound: "ENTITY_ARROW_SHOOT"
+      normal-shoot-sound-volume: 1.0
+      normal-shoot-sound-pitch: 2.0
+
+      fire-shoot-sound: "ENTITY_BLAZE_SHOOT"
+      fire-shoot-sound-volume: 1.0
+      fire-shoot-sound-pitch: 1.0
+      fire-hit-sound: "ENTITY_GENERIC_EXPLODE"
+      fire-hit-sound-volume: 0.5
+      fire-hit-sound-pitch: 2.0
+
+      emp-shoot-sound: "ENTITY_FIREWORK_ROCKET_LAUNCH"
+      emp-shoot-sound-volume: 1.0
+      emp-shoot-sound-pitch: 0.5
+      emp-hit-sound: "BLOCK_BEACON_DEACTIVATE"
+      emp-hit-sound-volume: 1.0
+      emp-hit-sound-pitch: 1.5
+
+      # --- Эффекты попаданий ---
+      fire-hit-particle: "FLAME"
+      fire-hit-particle-count: 20
+      emp-hit-particle: "CRIT_MAGIC"
+      emp-hit-particle-count: 30
+
+      # --- Визуализация взрыва (сфера при попадании) ---
+      explosion-particle: "FLAME"
+      explosion-radius: 0.8
+      explosion-density: 50
+
+      # --- Трейл (след в полете) ---
+      trail-interval-ticks: 1
+      trail-particle: "FLAME"
+      trail-particle-count: 4
+      trail-particle-offset: 0.06
+      trail-particle-extra: 0.0
+      trail-accent-particle: "SMOKE_NORMAL"
+      trail-accent-particle-count: 2
+      trail-accent-particle-offset: 0.04
+      trail-accent-particle-extra: 0.0
+  pulse_ammo:
+    material: FIRE_CHARGE
+    name: "<#E76C30><b>‹</b><#DBA644><b>➼</b><#E76C30><b>›</b> <b><gradient:#738FB3:#E76C30:#DBA644>Импульсное ядро</gradient></b>"
+    lore:
+      - "<dark_gray>Ядро для Импульсной винтовки."
+    settings:
+      stackable: true
+
+  em_bow:
+    material: BOW
+    name: "<#37A575><b>‹</b><#49D999>🏹<#37A575><b>›</b> <b><gradient:#36EBF3:#E6EC84:#6482C4>Электромагнитный лук</gradient></b>"
+    itemsadder-id: "nightvision:em_bow"
+    lore:
+      - "<dark_gray><italic> ። Со скоростью света. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#9BDDBA:#14CD6B>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#44EC72>ø<#666666>)<#DBDBDB> При полной натяжке<gray>:"
+      - ""
+      - "   <#44EC72>I<dark_gray>. <gradient:#83B89C:#10A757>С зажатым <b>Shift</b> в пол</gradient> <#666666>(<#40CD72>20с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Зеамораживает врагов на <#E3388B>3 <#887891>сек.<#DBDBDB> в радиусе <#FF608A>2.5<#CE4C6E> бл.  "
+      - ""
+      - "   <#44EC72>II<dark_gray>. <gradient:#83B89C:#10A757>Пассивно</gradient><dark_gray>:"
+      - "  <#DBDBDB>Стрелы летят в 2 раза быстрее  "
+      - ""
+      - "   <#44EC72>III<dark_gray>. <gradient:#83B89C:#10A757>Пассивно</gradient><dark_gray>:"
+      - "  <#DBDBDB>Шанс 20% нанести доп. урон за кол-во брони врага  "
+      - ""
+    settings:
+      weapon-swap-exempt: true
+      weapon-type: ranged
+      arrow-speed-multiplier: 2.0
+      piercing-damage-per-piece: 1.2
+      piercing-flat-modifier: 0.0
+      damage-multiplier: 0.7
+      damage-flat-modifier: 0.0
+      piercing-sound: "ITEM_TRIDENT_THUNDER"
+      piercing-particle: "CRIT_MAGIC"
+      piercing-particle-count: 8
+      piercing-particle-offset: 0.3
+      piercing-particle-extra: 0.05
+      shock-radius: 2.5
+      shock-duration: 3.0
+      shock-cooldown: 20.0
+      shock-sound: "ENTITY_GENERIC_EXPLODE"
+      shock-particle: "FIREWORKS_SPARK"
+      shock-particle-count: 40
+      shock-particle-offset-x: 2.5
+      shock-particle-offset-y: 0.1
+      shock-particle-offset-z: 2.5
+      shock-particle-extra: 0.1
+      shoot-sound: "ENTITY_FIREWORK_ROCKET_LAUNCH"
+      shoot-sound-volume: 1.0
+      shoot-sound-pitch: 2.0
+      shock-cooldown-group: unique_bows_ability
+      shock-cooldown-group-multiplier: 0.5
+      cooldown-enabled: true
+      send-cooldown-message: true
+
+  tesla_crossbow:
+    material: CROSSBOW
+    name: "<#37A575><b>‹</b><#49D999>🏹<#37A575><b>›</b> <b><gradient:#BE7BE7:#75D7CA:#478ED9>Тесла-арбалет 'Разряд'</gradient></b>"
+    itemsadder-id: "nightvision:tesla_crossbow"
+    lore:
+      - "<dark_gray><italic> ። Электрическое оружие массового поражения. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#9BDDBA:#14CD6B>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#44EC72>ø<#666666>)<#DBDBDB> При полной натяжке<gray>:"
+      - ""
+      - "   <#44EC72>I<dark_gray>. <gradient:#83B89C:#10A757>С зажатым <b>Shift</b></gradient> <#666666>(<#40CD72>10с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Оглушает врага на <#E3388B>1 <#887891>сек.  "
+      - ""
+      - "   <#44EC72>II<dark_gray>. <gradient:#83B89C:#10A757>Пассивно</gradient><dark_gray>:"
+      - "  <#DBDBDB>Выпускает 3 настоящие стрелы за раз  "
+      - ""
+      - "   <#44EC72>III<dark_gray>. <gradient:#83B89C:#10A757>Цепная молния</gradient><dark_gray>:"
+      - "  <#DBDBDB>Бьёт током соседних врагов в радиусе <#FF608A>5<#CE4C6E> блоков<#DBDBDB>,  "
+      - "  <#DBDBDB>нанося 50% от урона первому врагу  "
+      - ""
+    settings:
+      weapon-type: ranged
+      triple-shot: true
+      triple-shot-spread: 6.5
+      lightning-radius: 7.0
+      lightning-damage-ratio: 0.7
+      lightning-base-damage: 7.0
+      lightning-max-targets: 4
+      stun-duration: 1.0
+      stun-slow-amplifier: 10
+      stun-weakness-amplifier: 255
+      stun-cooldown: 10.0
+      shift-chain-lightning: false
+      shoot-sound: "ITEM_CROSSBOW_SHOOT"
+      shoot-sound-volume: 1.0
+      shoot-sound-pitch: 1.0
+      lightning-hit-sound: "ENTITY_LIGHTNING_BOLT_IMPACT"
+      lightning-hit-sound-volume: 0.5
+      lightning-hit-sound-pitch: 2.0
+      stun-sound: "ENTITY_ELDER_GUARDIAN_CURSE"
+      stun-sound-volume: 1.0
+      stun-sound-pitch: 2.0
+      stun-particle: "CRIT_MAGIC"
+      stun-particle-count: 20
+      stun-cooldown-group: unique_crossbows_ability
+      stun-cooldown-group-multiplier: 0.5
+      cooldown-enabled: true
+      send-cooldown-message: true
+
+  glitch_gun:
+    material: CROSSBOW
+    name: "<#37A575><b>‹</b><#49D999>🏹<#37A575><b>›</b> <b><gradient:#9460DA:#EBD417>Глитч-Ган</gradient></b>"
+    itemsadder-id: "nightvision:glitch_gun"
+    lore:
+      - "<dark_gray><italic> ። Отключение от сети неизбежно. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#9BDDBA:#14CD6B>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#44EC72>ø<#666666>)<#DBDBDB> При полной натяжке<gray>:"
+      - ""
+      - "   <#44EC72>I<dark_gray>. <gradient:#83B89C:#10A757>С зажатым <b>Shift</b></gradient> <#666666>(<#40CD72>20с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Шанс 30% отключить все способности  "
+      - "  <#DBDBDB>брони врага на <#E3388B>10 <#887891>сек.  "
+      - ""
+      - "   <#44EC72>II<dark_gray>. <gradient:#83B89C:#10A757>Пассивно</gradient><dark_gray>:"
+      - "  <#DBDBDB>Шанс 50% повернуть камеру врага  "
+      - ""
+    settings:
+      disable-particle: SMOKE_LARGE
+      disable-particle-count: 12
+      disable-particle-offset: 0.5
+      disable-particle-extra: 0.1
+      glitch-particle: PORTAL
+      glitch-particle-count: 10
+      glitch-particle-offset: 0.5
+      glitch-particle-extra: 0.1
+      weapon-type: ranged
+      glitch-chance: 50.0
+      disable-chance: 30.0
+      disable-duration: 10
+      ability-cooldown: 20
+      ability-cooldown-group: unique_crossbows_ability
+      ability-cooldown-group-multiplier: 0.5
+      cooldown-enabled: true
+      cooldown: 20
+      send-cooldown-message: true
+
+  # ========================================================
+  # БРОНЯ (НЕЙРОИМПЛАНТЫ)
+  # ========================================================
+  adaptive_neirovisor:
+    material: PAPER
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <gradient:#FFA500:#00FFFF:#800080><bold>ADAPTIVE НейроВизор</gradient>"
+    itemsadder-id: "nightvision:adaptive_helmet"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "WATER_WORKER:1"
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "OXYGEN:3"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray><italic> ። Я всегда легко адаптируюсь. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#A0CDE7:#668BEC>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#5D7BC6>ø<#666666>)<#DBDBDB> Когда надето на голову<gray>:"
+      - ""
+      - "  <#5D7BC6>I<dark_gray>. <gradient:#8BB2C8:#5978CA>Механика</gradient><dark_gray>:"
+      - "  <#82D2FF>Вода<dark_gray>: <#DBDBDB>Подводное дыхание"
+      - "  <#FF7F43>Лава<dark_gray>: <#DBDBDB>Огнестойкость"
+      - "  <#A97171>Глубина ‹ 60 бл.<dark_gray>: <#DBDBDB>Ночное зрение"
+      - "  <#E36498>Бой<dark_gray>: <#DBDBDB>+15% сопротивление урону"
+      - "  <#4BFFCB>Пассивно<dark_gray>: <#DBDBDB>+4 Твёрдость брони"
+      - ""
+    settings:
+      armor: 3.0
+      armor-toughness: 4.0
+      water-particle: WATER_SPLASH
+      water-particle-count: 4
+      water-particle-offset: 0.3
+      lava-particle: FLAME
+      lava-particle-count: 3
+      lava-particle-offset: 0.2
+      night-particle: END_ROD
+      night-particle-count: 2
+      night-particle-offset: 0.2
+      env-particle-interval: 20
+      damage-reduction-percent: 10.0
+      water-breathing-duration: 200
+      water-breathing-amplifier: 0
+      fire-resistance-duration: 200
+      fire-resistance-amplifier: 0
+      night-vision-min-y: 60
+      night-vision-duration: 300
+      night-vision-amplifier: 0
+      mending-repair-per-xp: 2
+      cooldown-enabled: false
+      send-cooldown-message: true
+  
+  adaptive_chestplate:
+    material: LEATHER_CHESTPLATE
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <gradient:#FFA500:#00FFFF:#800080><bold>ADAPTIVE Сет</gradient>"
+    itemsadder-id: "nightvision:adaptive_chestplate"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 8.0
+      armor-toughness: 4.0
+  
+  adaptive_leggings:
+    material: LEATHER_LEGGINGS
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <gradient:#FFA500:#00FFFF:#800080><bold>ADAPTIVE Сет</gradient>"
+    itemsadder-id: "nightvision:adaptive_leggings"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 6.0
+      armor-toughness: 4.0
+  
+  adaptive_boots:
+    material: LEATHER_BOOTS
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <gradient:#FFA500:#00FFFF:#800080><bold>ADAPTIVE Сет</gradient>"
+    itemsadder-id: "nightvision:adaptive_boots"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DEPTH_STRIDER:3"
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "PROTECTION_FALL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 3.0
+      armor-toughness: 4.0
+
+  speed_neirovisor:
+    material: PAPER
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#5A82EF:#80EAFF:#4BFFCB>SPEED НейроВизор</gradient></b>"
+    itemsadder-id: "nightvision:speed_helmet"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "WATER_WORKER:1"
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "OXYGEN:3"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray><italic> ። Я - Скорость. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#A0CDE7:#668BEC>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#5D7BC6>ø<#666666>)<#DBDBDB> Когда надето на голову<gray>:"
+      - ""
+      - "   <#5D7BC6>I<dark_gray>. <gradient:#8BB2C8:#5978CA>Тройной <b>Shift</b></gradient> <#666666>(<#5570B5>25с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Быстрый рывок вперёд <gray>(макс. - 2 рывка)    "
+      - ""
+      - "   <#5D7BC6>II<dark_gray>. <gradient:#8BB2C8:#5978CA>Пассивно</gradient><dark_gray>:"
+      - "  <#DBDBDB>+15% Скорость бега и атаки    "
+      - "  <#DBDBDB>-10% Получаемого урона    "
+      - ""
+    settings:
+      armor: 3.0
+      armor-toughness: 3.0
+      dash-particle: CLOUD
+      dash-particle-count: 8
+      dash-particle-offset: 0.3
+      speed-bonus: 0.15
+      attack-speed-bonus: 0.15
+      damage-reduction-percent: 10.0
+      dash-cooldown: 25
+      dash-charges: 2
+      dash-force: 1.5
+      dash-up: 0.2
+      mending-repair-per-xp: 2
+      cooldown-enabled: true
+      cooldown: 20
+      send-cooldown-message: true
+
+  speed_chestplate:
+    material: LEATHER_CHESTPLATE
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#5A82EF:#80EAFF:#4BFFCB>SPEED Сет</gradient></b>"
+    itemsadder-id: "nightvision:speed_chestplate"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 8.0
+      armor-toughness: 3.0
+
+  speed_leggings:
+    material: LEATHER_LEGGINGS
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#5A82EF:#80EAFF:#4BFFCB>SPEED Сет</gradient></b>"
+    itemsadder-id: "nightvision:speed_leggings"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 6.0
+      armor-toughness: 3.0
+
+  speed_boots:
+    material: LEATHER_BOOTS
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#5A82EF:#80EAFF:#4BFFCB>SPEED Сет</gradient></b>"
+    itemsadder-id: "nightvision:speed_boots"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DEPTH_STRIDER:3"
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "PROTECTION_FALL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 3.0
+      armor-toughness: 3.0
+
+  power_neirovisor:
+    material: PAPER
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#D9002D:#ED5769:#B63976>POWERFUL НейроВизор</gradient></b>"
+    itemsadder-id: "nightvision:power_helmet"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "WATER_WORKER:1"
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "OXYGEN:3"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray><italic> ። Бессильная мощь. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#A0CDE7:#668BEC>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#5D7BC6>ø<#666666>)<#DBDBDB> Когда надето на голову<gray>:"
+      - ""
+      - "   <#5D7BC6>I<dark_gray>. <gradient:#8BB2C8:#5978CA>Тройной <b>Shift</b></gradient> <#666666>(<#5570B5>45с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Умножает на <#FF608A>x1.4<#DBDBDB> весь урон на <#E3388B>8 <#887891>сек.    "
+      - ""
+      - "   <#5D7BC6>II<dark_gray>. <gradient:#8BB2C8:#5978CA>Пассивно</gradient><dark_gray>:"
+      - "  <#DBDBDB>+15% Сила атаки    "
+      - "  <#DBDBDB>+10% Получаемого урона    "
+      - ""
+    settings:
+      armor: 3.0
+      armor-toughness: 3.0
+      # Частицы при АКТИВАЦИИ ярости (одиночный взрыв)
+      rage-activate-particle: FLAME
+      rage-activate-particle-count: 20
+      rage-activate-particle-offset: 0.4
+      rage-activate-particle-extra: 0.1
+      # Частицы во время действия ярости (повторяются каждые N тиков)
+      rage-particle: VILLAGER_ANGRY
+      rage-particle-count: 1
+      rage-particle-offset: 0.2
+      rage-particle-interval: 4
+      damage-bonus: 0.15
+      defense-penalty-percent: 10.0
+      rage-damage-multiplier: 1.4
+      rage-duration: 8
+      rage-cooldown: 45
+      mending-repair-per-xp: 2
+      cooldown-enabled: true
+      cooldown: 40
+      send-cooldown-message: true
+
+  power_chestplate:
+    material: LEATHER_CHESTPLATE
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#D9002D:#ED5769:#B63976>POWERFUL Сет</gradient></b>"
+    itemsadder-id: "nightvision:power_chestplate"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 8.0
+      armor-toughness: 3.0
+  
+  power_leggings:
+    material: LEATHER_LEGGINGS
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#D9002D:#ED5769:#B63976>POWERFUL Сет</gradient></b>"
+    itemsadder-id: "nightvision:power_leggings"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 6.0
+      armor-toughness: 3.0
+  
+  power_boots:
+    material: LEATHER_BOOTS
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#D9002D:#ED5769:#B63976>POWERFUL Сет</gradient></b>"
+    itemsadder-id: "nightvision:power_boots"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DEPTH_STRIDER:3"
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "PROTECTION_FALL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 3.0
+      armor-toughness: 3.0
+
+  defend_neirovisor:
+    material: PAPER
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#8A57ED:#CD7FD9:#6355A4>DEFEND НейроВизор</gradient></b>"
+    itemsadder-id: "nightvision:defend_helmet"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "WATER_WORKER:1"
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "OXYGEN:3"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray><italic> ። На страже твоей 5-ой точки. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#A0CDE7:#668BEC>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#5D7BC6>ø<#666666>)<#DBDBDB> Когда надето на голову<gray>:"
+      - ""
+      - "   <#5D7BC6>I<dark_gray>. <gradient:#8BB2C8:#5978CA>Тройной <b>Shift</b></gradient> <#666666>(<#5570B5>40с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Даёт неуязвимость от дальних атак на <#E3388B>10 <#887891>сек.  "
+      - ""
+      - "   <#5D7BC6>II<dark_gray>. <gradient:#8BB2C8:#5978CA>Пассивно</gradient><dark_gray>:"
+      - "  <#DBDBDB>+15% Защита от урона    "
+      - "  <#DBDBDB>-10% Скорость атаки    "
+      - ""
+    settings:
+      armor: 3.0
+      armor-toughness: 3.0
+      shield-particle: REDSTONE
+      shield-particle-color: "172,31,242"
+      shield-particle-size: 1.0
+      shield-particle-step: 30
+      shield-particle-interval: 2
+      damage-reduction-percent: 15.0
+      attack-speed-penalty: -0.1
+      shield-duration: 10
+      shield-cooldown: 40
+      shield-radius: 3.0
+      mending-repair-per-xp: 2
+      cooldown-enabled: true
+      cooldown: 50
+      send-cooldown-message: true
+
+  defend_chestplate:
+    material: LEATHER_CHESTPLATE
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#8A57ED:#CD7FD9:#6355A4>DEFEND Сет</gradient></b>"
+    itemsadder-id: "nightvision:defend_chestplate"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 8.0
+      armor-toughness: 3.0
+
+  defend_leggings:
+    material: LEATHER_LEGGINGS
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#8A57ED:#CD7FD9:#6355A4>DEFEND Сет</gradient></b>"
+    itemsadder-id: "nightvision:defend_leggings"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 6.0
+      armor-toughness: 3.0
+
+  defend_boots:
+    material: LEATHER_BOOTS
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#8A57ED:#CD7FD9:#6355A4>DEFEND Сет</gradient></b>"
+    itemsadder-id: "nightvision:defend_boots"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DEPTH_STRIDER:3"
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "PROTECTION_FALL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 3.0
+      armor-toughness: 3.0
+
+  health_neirovisor:
+    material: PAPER
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#FF1E67:#F361D7:#B10E78>HEALTH НейроВизор</gradient></b>"
+    itemsadder-id: "nightvision:health_helmet"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "WATER_WORKER:1"
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "OXYGEN:3"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray><italic> ። Здоровье, только здоровье. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#A0CDE7:#668BEC>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#5D7BC6>ø<#666666>)<#DBDBDB> Когда надето на голову<gray>:"
+      - ""
+      - "   <#5D7BC6>I<dark_gray>. <gradient:#8BB2C8:#5978CA>При ‹ 50% здоровья</gradient> <#666666>(<#5570B5>80с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Регенерация 2 на <#E3388B>10 <#887891>сек.<#DBDBDB> + Исцеление 2 раза  "
+      - ""
+      - "   <#5D7BC6>II<dark_gray>. <gradient:#8BB2C8:#5978CA>Пассивно</gradient><dark_gray>:"
+      - "  <#DBDBDB>+3 Сердца    "
+      - "  <#DBDBDB>-15% Скорость бега    "
+      - ""
+    settings:
+      armor: 3.0
+      armor-toughness: 3.0
+      heal-particle: HEART
+      heal-particle-count: 6
+      heal-particle-offset: 0.4
+      health-bonus: 6.0
+      speed-penalty: -0.15
+      heal-cooldown: 80
+      heal-threshold-percent: 0.5
+      regen-duration: 10
+      regen-amplifier: 1
+      heal-amplifier: 0
+      heal-repeat-delay: 5
+      mending-repair-per-xp: 2
+      cooldown-enabled: true
+      cooldown: 80
+      send-cooldown-message: true
+  
+  health_chestplate:
+    material: LEATHER_CHESTPLATE
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#FF1E67:#F361D7:#B10E78>HEALTH Сет</gradient></b>"
+    itemsadder-id: "nightvision:health_chestplate"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 8.0
+      armor-toughness: 3.0
+
+  health_leggings:
+    material: LEATHER_LEGGINGS
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#FF1E67:#F361D7:#B10E78>HEALTH Сет</gradient></b>"
+    itemsadder-id: "nightvision:health_leggings"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 6.0
+      armor-toughness: 3.0
+
+  health_boots:
+    material: LEATHER_BOOTS
+    name: "<#636F8F><b>‹</b><#808FB7>⭐<#636F8F><b>›</b> <b><gradient:#FF1E67:#F361D7:#B10E78>HEALTH Сет</gradient></b>"
+    itemsadder-id: "nightvision:health_boots"
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DEPTH_STRIDER:3"
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "PROTECTION_FALL:4"
+      - "DURABILITY:3"
+    lore:
+      - "<dark_gray> ። Виртуальная часть сета ።  "
+    settings:
+      armor: 3.0
+      armor-toughness: 3.0
+
+  # ========================================================
+  # ЭНЕРГОБЛОКИ
+  # ========================================================
+  chaos_energyblock:
+    material: PLAYER_HEAD
+    texture: ""
+    name: "<#B4174E><b>‹</b><#E91861>※<#B4174E><b>›</b> <gradient:#C63BD5:#E91861:#5AD7E6:#8B8BDC><bold>Энерго-Блок Хаоса</gradient>"
+    itemsadder-id: "nightvision:chaos_energyblock"
+    lore:
+      - "<dark_gray><italic> ። Что дальше? Только гадать. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E396CF:#B57AFF>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC447A>ø<#666666>)<#DBDBDB> Когда в левой руке<gray>:"
+      - ""
+      - "   <#EC447A>I<dark_gray>. <gradient:#B37AA4:#9264CD>Двойной <b>Shift</b></gradient> <#666666>(<#CD406D>30с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Случайный мощный эффект на <#E3388B>8<#887891> сек.  "
+      - "  <gray><italic>(Сила 4/Прыгучесть 5/Сопротивление 3/Скорость 3) "
+      - ""
+      - "   <#EC447A>II<dark_gray>. <gradient:#B37AA4:#9264CD>Пассивно</gradient> <#666666>(<#CD406D>20с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>При ударе накладывает дэбафф врагу на <#E3388B>5 <#887891>сек.  "
+      - "  <gray><italic>(Левитация 2/Замедление 2/Слепота 2/Утомление 2) "
+      - ""
+    settings:
+      aura-particle: REDSTONE
+      aura-particle-color: "209,0,81"
+      aura-particle-size: 1.0
+      aura-particle-step: 30
+      aura-particle-radius: 0.6
+      aura-particle-count: 1
+      shift-particle: SPELL_WITCH
+      shift-particle-count: 10
+      shift-particle-offset: 0.4
+      passive-particle: CRIT_MAGIC
+      passive-particle-count: 8
+      passive-particle-offset: 0.3
+      passive-particle-extra: 0.1
+      shift-cooldown: 30
+      shift-cooldown-group: all_energy_blocks
+      shift-cooldown-group-multiplier: 0.5
+      passive-cooldown: 30
+      passive-cooldown-group: all_energy_blocks
+      passive-cooldown-group-multiplier: 0.5
+      shift-duration: 8
+      shift-effects:
+        - "INCREASE_DAMAGE:3"
+        - "SPEED:2"
+        - "JUMP:4"
+        - "DAMAGE_RESISTANCE:2"
+      passive-chance: 0.6
+      passive-duration: 5
+      passive-debuffs:
+        - "LEVITATION:1"
+        - "WEAKNESS:1"
+        - "BLINDNESS:1"
+        - "SLOW:1"
+      cooldown-enabled: true
+      cooldown: 20
+      send-cooldown-message: true
+
+  soul_energyblock:
+    material: PLAYER_HEAD
+    texture: ""
+    name: "<#B4174E><b>‹</b><#E91861>※<#B4174E><b>›</b> <gradient:#7200BD:#D261B3:#DF2CEE><bold>Энерго-Блок Духов</gradient>"
+    itemsadder-id: "nightvision:soul_energyblock"
+    lore:
+      - "<dark_gray><italic> ። Всё возвращается бумерангом. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E396CF:#B57AFF>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC447A>ø<#666666>)<#DBDBDB> Когда в левой руке<gray>:"
+      - ""
+      - "   <#EC447A>I<dark_gray>. <gradient:#B37AA4:#9264CD>Двойной <b>Shift</b></gradient> <#666666>(<#CD406D>30с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Крадёт <#FF7070>10%<#DBDBDB> от здоровья у врагов в радиусе <#FF608A>10<#CE4C6E> бл.  "
+      - ""
+      - "   <#EC447A>II<dark_gray>. <gradient:#B37AA4:#9264CD>Пассивно</gradient> <#666666>(<#CD406D>20с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>При малом здоровье крадёт <#FF7070>2 ❤<#DBDBDB> у врага при ударе  "
+      - ""
+    settings:
+      aura-particle: REDSTONE
+      aura-particle-color: "222,69,138"
+      aura-particle-size: 1.0
+      aura-particle-step: 30
+      aura-particle-radius: 0.6
+      aura-particle-count: 1
+      shift-particle: SOUL_FIRE_FLAME
+      shift-particle-count: 6
+      shift-particle-offset: 0.4
+      passive-particle: SOUL
+      passive-particle-count: 6
+      passive-particle-offset: 0.3
+      drain-line-particle: SOUL
+      drain-line-step: 0.5
+      shift-cooldown: 30
+      shift-cooldown-group: all_energy_blocks
+      shift-cooldown-group-multiplier: 0.5
+      passive-cooldown: 20
+      passive-cooldown-group: all_energy_blocks
+      passive-cooldown-group-multiplier: 0.5
+      steal-radius: 10.0
+      steal-percent: 0.10
+      passive-health-threshold: 6.0
+      passive-steal-amount: 4.0
+      cooldown-enabled: true
+      send-cooldown-message: true
+
+  frost_energyblock:
+    material: PLAYER_HEAD
+    texture: ""
+    name: "<#B4174E><b>‹</b><#E91861>※<#B4174E><b>›</b> <b><gradient:#00ACEB:#64EDDF:#3139DD>Энерго-Блок Мороза</gradient></b>"
+    itemsadder-id: "nightvision:frost_energyblock"
+    lore:
+      - "<dark_gray><italic> ። Мороз, мороз, не морозь меня! ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E396CF:#B57AFF>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC447A>ø<#666666>)<#DBDBDB> Когда в левой руке<gray>:"
+      - ""
+      - "   <#EC447A>I<dark_gray>. <gradient:#B37AA4:#9264CD>Двойной <b>Shift</b></gradient> <#666666>(<#CD406D>50с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Полностью замораживает игрока (взгляд) на <#E3388B>7 <#887891>сек.  "
+      - ""
+      - "   <#EC447A>II<dark_gray>. <gradient:#B37AA4:#9264CD>Пассивно</gradient> <#666666>(<#CD406D>30с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>При получении урона выпускает ледяной всплеск,  "
+      - "  <#DBDBDB>замедляющий врагов на <#E3388B>5 <#887891>сек.<#DBDBDB> в радиусе <#FF608A>5<#CE4C6E> бл.  "
+      - ""
+    settings:
+      aura-particle: REDSTONE
+      aura-particle-color: "120,220,255"
+      aura-particle-size: 1.0
+      aura-particle-step: 30
+      aura-particle-radius: 0.6
+      aura-particle-count: 1
+      shift-particle: SNOW_SHOVEL
+      shift-particle-count: 12
+      shift-particle-offset: 0.5
+      passive-particle: SNOW_SHOVEL
+      passive-particle-count: 8
+      passive-particle-offset: 0.4
+      shift-cooldown: 50
+      shift-cooldown-group: all_energy_blocks
+      shift-cooldown-group-multiplier: 0.5
+      passive-cooldown: 30
+      passive-cooldown-group: all_energy_blocks
+      passive-cooldown-group-multiplier: 0.5
+      shift-range: 15
+      shift-duration: 7
+      passive-radius: 5.2
+      passive-duration: 5
+      passive-slow-amplifier: 2
+      cooldown-enabled: true
+      cooldown: 50
+      send-cooldown-message: true
+
+  void_energyblock:
+    material: PLAYER_HEAD
+    texture: ""
+    name: "<#B4174E><b>‹</b><#E91861>※<#B4174E><b>›</b> <b><gradient:#7E8CB3:#4ABAA9:#DBE26E>Энерго-Блок Бездны</gradient></b>"
+    itemsadder-id: "nightvision:void_energyblock"
+    lore:
+      - "<dark_gray><italic> ። Взгляд в пустоту. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E396CF:#B57AFF>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC447A>ø<#666666>)<#DBDBDB> Когда в левой руке<gray>:"
+      - ""
+      - "   <#EC447A>I<dark_gray>. <gradient:#B37AA4:#9264CD>Двойной <b>Shift</b></gradient> <#666666>(<#CD406D>50с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Возврат на точку через <#E3388B>15 <#887891>сек.  "
+      - ""
+      - "   <#EC447A>II<dark_gray>. <gradient:#B37AA4:#9264CD>Пассивно</gradient> <#666666>(<#CD406D>8с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Крит чинит броню на <#FF608A>12<#CE4C6E> единиц<#DBDBDB> прочности  "
+      - ""
+    settings:
+      aura-particle: REDSTONE
+      aura-particle-color: "126,140,179"
+      aura-particle-size: 1.0
+      aura-particle-step: 30
+      aura-particle-radius: 0.6
+      aura-particle-count: 1
+      shift-set-particle: PORTAL
+      shift-set-particle-count: 40
+      shift-set-particle-offset: 0.6
+      shift-set-particle-extra: 0.1
+      shift-teleport-particle: PORTAL
+      shift-teleport-particle-count: 40
+      shift-teleport-particle-offset: 0.6
+      shift-teleport-particle-extra: 0.1
+      passive-particle: SMOKE_NORMAL
+      passive-particle-count: 8
+      passive-particle-offset: 0.4
+      passive-particle-extra: 0.02
+      shift-cooldown: 50
+      shift-cooldown-group: all_energy_blocks
+      shift-cooldown-group-multiplier: 0.5
+      passive-cooldown: 8
+      passive-cooldown-group: all_energy_blocks
+      passive-cooldown-group-multiplier: 0.5
+      teleport-delay: 15
+      repair-amount: 12
+      cooldown-enabled: true
+      cooldown: 50
+      send-cooldown-message: true
+
+  retribution_energyblock:
+    material: PLAYER_HEAD
+    texture: ""
+    name: "<#B4174E><b>‹</b><#E91861>※<#B4174E><b>›</b> <b><gradient:#2200C3:#FC1A5D:#B1FFFF>Энерго-Блок Возмездия</gradient></b>"
+    itemsadder-id: "nightvision:retribution_energyblock"
+    lore:
+      - "<dark_gray><italic> ። Месть очень сладкая. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E396CF:#B57AFF>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC447A>ø<#666666>)<#DBDBDB> Когда в левой руке<gray>:"
+      - ""
+      - "   <#EC447A>I<dark_gray>. <gradient:#B37AA4:#9264CD>Двойной <b>Shift</b></gradient> <#666666>(<#CD406D>70с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>При получении урона в течении <#E3388B>10 <#887891>сек.<#DBDBDB> выдаёт:  "
+      - "  <gray>Сила 5 (3 сек.) + Сопротивление 5 (3 сек.)  "
+      - ""
+      - "   <#EC447A>II<dark_gray>. <gradient:#B37AA4:#9264CD>Пассивно</gradient> <#666666>(<#CD406D>40с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>При получении любого урона выдаёт:  "
+      - "  <gray>Сила 3 (6 сек.) + Сопротивление 4 (6 сек.)  "
+      - ""
+    settings:
+      aura-particle: REDSTONE
+      aura-particle-color: "201,125,159"
+      aura-particle-size: 1.0
+      aura-particle-step: 30
+      aura-particle-radius: 0.6
+      aura-particle-count: 1
+      shift-particle: REDSTONE
+      shift-particle-color: "201,125,159"
+      shift-particle-size: 1.2
+      shift-particle-count: 10
+      shift-particle-offset: 0.5
+      passive-particle: CRIT
+      passive-particle-count: 10
+      passive-particle-offset: 0.5
+      passive-particle-extra: 0.1
+      shift-cooldown: 70
+      shift-cooldown-group: all_energy_blocks
+      shift-cooldown-group-multiplier: 0.5
+      passive-cooldown: 40
+      passive-cooldown-group: all_energy_blocks
+      passive-cooldown-group-multiplier: 0.5
+      passive-window-duration: 15
+      shift-buff-duration: 10
+      shift-resistance-duration: 6
+      shift-resistance-amplifier: 4
+      shift-strength-duration: 6
+      shift-strength-amplifier: 4
+      passive-resistance-duration: 7
+      passive-resistance-amplifier: 3
+      passive-strength-duration: 7
+      passive-strength-amplifier: 2
+      cooldown-enabled: true
+      cooldown: 70
+      send-cooldown-message: true
+
+  # ========================================================
+  # СПЕЦ-ПРЕДМЕТЫ
+  # ========================================================
+  datacube:
+    texture: "eyJ0"
+    material: COMPASS
+    name: "<#55B5EC><b>‹</b><#4F7FFF>⌛<#55B5EC><b>›</b> <b><gradient:#55ECC7:#4E6FC4>Датакуб</gradient></b>"
+    itemsadder-id: "nightvision:datacube"
+    lore:
+      - "<dark_gray><italic> ። Хранит зашифрованную информацию. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E396CF:#B57AFF>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC447A>ø<#666666>)<#DBDBDB> Когда в основной руке<gray>:"
+      - ""
+      - "   <#EC447A>I<dark_gray>. <gradient:#B37AA4:#9264CD><b>ЛКМ</b> по игроку</gradient><dark_gray>:"
+      - "  <#DBDBDB>Отслеживание координат игрока в течение <#E3388B>30 <#887891>сек.  "
+      - ""
+      - "   <#EC447A>II<dark_gray>. <gradient:#B37AA4:#9264CD>При <b>ПКМ</b></gradient> <#666666>(<#CD406D>180с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Телепортация на это же место через <#E3388B>2 <#887891>мин.  "
+      - ""
+    settings:
+      recall-particle: REDSTONE
+      recall-particle-color: "0,85,255"
+      recall-particle-size: 1.0
+      recall-particle-count: 1
+      recall-particle-offset: 0.1
+      teleport-delay: 120
+      tracking-duration: 30
+      cooldown-enabled: true
+      cooldown: 180
+      send-cooldown-message: true
+
+  infrared_vision:
+    material: ENDER_EYE
+    name: "<#CF3838><b>‹</b><#FF4949>∅<#CF3838><b>›</b> <b><gradient:#EC5569:#C45DD4:#DCF74D>Инфракрасное Видение</gradient></b>"
+    itemsadder-id: "nightvision:infrared_vision"
+    lore:
+      - "<dark_gray><italic> ። Все тайное становится явным. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E396CF:#B57AFF>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC447A>ø<#666666>)<#DBDBDB> Когда в любой руке<gray>:"
+      - ""
+      - "   <#EC447A>I<dark_gray>. <gradient:#B37AA4:#9264CD>При <b>ПКМ</b></gradient> <#666666>(<#CD406D>30с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Подсветка и поджёг игроков на <#E3388B>20 <#887891>сек.<#DBDBDB> в радиусе <#FF608A>20<#CE4C6E> бл.  "
+      - ""
+    settings:
+      found-particle: END_ROD
+      found-particle-count: 6
+      found-particle-offset: 0.4
+      scan-radius: 20.0
+      highlight-duration: 20
+      cooldown-enabled: true
+      cooldown: 30
+      send-cooldown-message: true
+
+  # ========================================================
+  # ОРУЖИЕ БЛИЖНЕГО БОЯ
+  # ========================================================
+  glitch_blade:
+    material: NETHERITE_SWORD
+    name: "<#CF3838><b>‹</b><#FF4949>🗡<#CF3838><b>›</b> <b><gradient:#9620CA:#D748B6:#9F2B6D>Глитч-Клинок</gradient></b>"
+    itemsadder-id: "nightvision:glitch_blade_2"
+    lore:
+      - "<dark_gray><italic> ። Разрывает материю на молекулярном уровне. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E596A4:#DB2626>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC4444>ø<#666666>)<#DBDBDB> Когда в основной руке<gray>:"
+      - ""
+      - "   <#EC4444>I<dark_gray>. <gradient:#C8838F:#B62121>При <b>ПКМ</b></gradient> <#666666>(<#CD4040>40с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Прыжок и удар по земле, замораживающий врагов на <#E3388B>3 <#887891>сек.  "
+      - ""
+      - "   <#EC4444>II<dark_gray>. <gradient:#C8838F:#B62121>Антидэф</gradient><dark_gray>:"
+      - "  <#DBDBDB>Тратит больше прочности брони врага в <#FF608A>x2.5<#DBDBDB> раза  "
+      - ""
+    settings:
+      weapon-swap-exempt: true
+      slam-particle: EXPLOSION_HUGE
+      slam-particle-count: 1
+      slam-hit-particle: CLOUD
+      slam-hit-particle-count: 8
+      slam-hit-particle-offset: 0.5
+      weapon-type: melee
+      attack-damage: 8.0
+      launch-height: 1.5
+      slam-radius: 7.0
+      slam-radius-y: 3.0
+      slam-damage: 10.0
+      slam-reclining: 5.0
+      slam-knockup: 0.5
+      slam-freeze-duration: 3.0
+      slam-check-delay: 10
+      slam-check-interval: 2
+      ability-cooldown: 40
+      cooldown-group: unique_swords_ability
+      cooldown-group-multiplier: 0.5
+      cooldown-enabled: true
+      cooldown: 40
+      send-cooldown-message: true
+    custom-enchantments:
+      - antidef
+
+  resonator:
+    material: NETHERITE_SWORD
+    name: "<#CF3838><b>‹</b><#FF4949>🗡<#CF3838><b>›</b> <b><gradient:#58DDD0:#7E97E6:#474DE2>Резонатор</gradient></b>"
+    itemsadder-id: "nightvision:resonator"
+    lore:
+      - "<dark_gray><italic> ። Тяжко на душе, легко в бою. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E596A4:#DB2626>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC4444>ø<#666666>)<#DBDBDB> Когда в основной руке<gray>:"
+      - ""
+      - "   <#EC4444>I<dark_gray>. <gradient:#C8838F:#B62121>При <b>ПКМ</b></gradient> <#666666>(<#CD4040>40с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Дальность атаки <#FF608A>6<#CE4C6E> блоков<#DBDBDB> на <#E3388B>10 <#887891>сек.  "
+      - "  <#DBDBDB>Полное сопротивление откидыванию на <#E3388B>10 <#887891>сек.  "
+      - ""
+      - "   <#EC4444>II<dark_gray>. <gradient:#C8838F:#B62121>Берсерк</gradient><dark_gray>:"
+      - "  <#DBDBDB>Сила 4 на <#E3388B>6 <#887891>сек.<#DBDBDB> после убийства врага  "
+      - ""
+      - "   <#EC4444>III<dark_gray>. <gradient:#C8838F:#B62121>Пассивно</gradient><dark_gray>:"
+      - "  <#DBDBDB>+0.5 Урон  "
+      - "  <#DBDBDB>Постоянное Замедление 2 и Утомление 2  "
+      - ""
+    settings:
+      weapon-swap-exempt: true
+      weapon-type: melee
+      attack-damage: 8.5
+      base-slow-duration: 40
+      base-slow-amplifier: 1
+      base-fatigue-duration: 20
+      base-fatigue-amplifier: 1
+
+      # ── Длинная атака ──────────────────────────────────────────────
+      long-attack-reach: 6.0         # дальность луча (блоков)
+      long-attack-duration: 10.0     # длительность режима (сек)
+      long-attack-face-angle: 25.0   # угол поиска цели (конус захвата, градусы)
+      require-crit: true             # true = луч срабатывает только при полностью заряженном ударе
+      crit-cooldown-threshold: 0.9   # мин. заряд атаки (0.0–1.0; 0.9 = 90%, 1.0 = только 100%)
+
+      # ── Луч ────────────────────────────────────────────────────────
+      beam-particle: CRIT_MAGIC      # основная частица луча
+      beam-steps-per-block: 5.5      # плотность точек луча (на блок длины)
+      beam-accent-particle: END_ROD  # акцентная частица (через каждые N шагов)
+      beam-accent-interval: 5        # интервал акцентных частиц (0 = выкл.)
+      beam-hit-particle: CRIT        # всплеск частиц в точке попадания
+      beam-hit-count: 7              # количество частиц в точке попадания
+
+      ability-cooldown: 40
+      cooldown-group: unique_swords_ability
+      cooldown-group-multiplier: 0.5
+      cooldown-enabled: true
+      cooldown: 40
+      send-cooldown-message: true
+    custom-enchantments:
+      - berserk
+
+  sinhro_katana:
+    material: NETHERITE_SWORD
+    name: "<#CF3838><b>‹</b><#FF4949>🗡<#CF3838><b>›</b> <b><gradient:#74E392:#4AE220:#488D6B>Синхро-Катана</gradient></b>"
+    itemsadder-id: "nightvision:sinhro_katana"
+    lore:
+      - "<dark_gray><italic> ። Валькирия рядом не стоит. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E596A4:#DB2626>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC4444>ø<#666666>)<#DBDBDB> Когда в основной руке<gray>:"
+      - ""
+      - "   <#EC4444>I<dark_gray>. <gradient:#C8838F:#B62121>При <b>ПКМ</b></gradient> <#666666>(<#CD4040>30с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Орбитальный удар всем вокруг на <#E3388B>7 <#887891>сек.   "
+      - ""
+      - "   <#EC4444>II<dark_gray>. <gradient:#C8838F:#B62121>Кровотечение</gradient><dark_gray>:"
+      - "  <#DBDBDB>10% шанс наложить кровотечение врагу  "
+      - ""
+      - "   <#EC4444>III<dark_gray>. <gradient:#C8838F:#B62121>Пассивно</gradient><dark_gray>:"
+      - "  <#DBDBDB>Быстрая атака, но меньший урон  "
+      - ""
+    settings:
+      weapon-swap-exempt: true
+      weapon-type: melee
+      attack-damage: 6.0
+      attack-speed-bonus: 0.0
+      held-effects:
+        - "FAST_DIGGING:1"
+      held-effect-duration-ticks: 40
+      orbit-duration-ticks: 140
+      orbit-angle-step: 0.5
+      orbit-radius: 2.0
+      orbit-height: 1.0
+      orbit-hit-radius: 1.0
+      orbit-damage: 4.0
+      orbit-hit-cooldown-ticks: 4
+      orbit-loop-sound-interval: 10
+      orbit-start-sound: "ITEM_TRIDENT_THROW"
+      orbit-start-sound-volume: 0.6
+      orbit-start-sound-pitch: 1.6
+      orbit-loop-sound: "ENTITY_PLAYER_ATTACK_SWEEP"
+      orbit-loop-sound-volume: 0.4
+      orbit-loop-sound-pitch: 1.4
+      orbit-hit-sound: "ENTITY_PLAYER_ATTACK_CRIT"
+      orbit-hit-sound-volume: 0.8
+      orbit-hit-sound-pitch: 1.8
+      orbit-end-sound: "ENTITY_ENDERMAN_TELEPORT"
+      orbit-end-sound-volume: 0.6
+      orbit-end-sound-pitch: 1.2
+      orbit-particle: "END_ROD"
+      orbit-particle-count: 6
+      orbit-particle-offset: 0.05
+      orbit-trail-particle: "SWEEP_ATTACK"
+      orbit-hit-particle: "SWEEP_ATTACK"
+      orbit-hit-particle-count: 1
+      ability-cooldown: 30
+      ability-cooldown-group: unique_swords_ability
+      cooldown-enabled: true
+      cooldown: 30
+      cooldown-group: unique_swords_ability
+      cooldown-group-multiplier: 0.5
+      send-cooldown-message: true
+    custom-enchantments:
+      - bleeding
+
+  astral_edge:
+    material: NETHERITE_SWORD
+    name: "<#CF3838><b>‹</b><#FF4949>🗡<#CF3838><b>›</b> <b><gradient:#4CA2F3:#BB90EE:#BE73AC>Астральное лезвие</gradient></b>"
+    itemsadder-id: "nightvision:astral_edge"
+    lore:
+      - "<dark_gray><italic> ። Оружие призрачных убийц. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E596A4:#DB2626>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC4444>ø<#666666>)<#DBDBDB> Когда в основной руке<gray>:"
+      - ""
+      - "   <#EC4444>I<dark_gray>. <gradient:#C8838F:#B62121>Двойной <b>Shift</b></gradient> <#666666>(<#CD4040>30с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Невидимость + Телепортация за спину врага   "
+      - ""
+      - "   <#EC4444>II<dark_gray>. <gradient:#C8838F:#B62121>Скрытый убийца</gradient><dark_gray>:"
+      - "  <#DBDBDB>Урон умножается на <#FF608A>x1.5<#DBDBDB> раза при ударе в спину  "
+      - ""
+    settings:
+      weapon-swap-exempt: true
+      teleport-particle: PORTAL
+      teleport-particle-count: 16
+      teleport-particle-offset: 0.4
+      teleport-particle-extra: 0.1
+      weapon-type: melee
+      attack-damage: 8.0
+      range: 7
+      backstep-distance: 1.5
+      backstep-distance-close: 0.5
+      invisibility-duration: 300
+      invisibility-amplifier: 0
+      ability-cooldown: 30
+      cooldown-group: unique_swords_ability
+      cooldown-group-multiplier: 0.5
+      cooldown-enabled: true
+      cooldown: 30
+      send-cooldown-message: true
+    custom-enchantments:
+      - silent_killer
+
+  electroclaws_predator:
+    material: NETHERITE_SWORD
+    name: "<#CF3838><b>‹</b><#FF4949>🗡<#CF3838><b>›</b> <b><gradient:#EE507D:#E2C95E:#A93551>Электрокогти 'Хищник'</gradient></b>"
+    itemsadder-id: "nightvision:electroclaws_predator"
+    lore:
+      - "<dark_gray><italic> ። Разрывают плоть на куски. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E596A4:#DB2626>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#EC4444>ø<#666666>)<#DBDBDB> Когда пара в <b>обеих руках</b><gray>:"
+      - ""
+      - "   <#EC4444>I<dark_gray>. <gradient:#C8838F:#B62121>При <b>ПКМ</b></gradient> <#666666>(<#CD4040>25с.<#666666>)<dark_gray>:"
+      - "  <#DBDBDB>Отскок назад, оставляя за собой откидывающий взрыв   "
+      - ""
+      - "   <#EC4444>II<dark_gray>. <gradient:#C8838F:#B62121>Пассивно</gradient><dark_gray>:"
+      - "  <#DBDBDB>Постоянная Спешка при ношении пары  "
+      - ""
+    settings:
+      explosion-particle: EXPLOSION_LARGE
+      explosion-particle-count: 1
+      explosion-particle-offset: 0.2
+      weapon-type: melee
+      attack-damage: 8.0
+      haste-duration: 20
+      haste-amplifier: 1
+      backdash-force: 1.5
+      backdash-up: 0.5
+      explosion-radius: 3.5
+      explosion-damage: 8.0
+      explosion-knockback: 2.0
+      explosion-knockback-up: 0.5
+      explosion-delay: 14
+      ability-cooldown: 25
+      cooldown-group: unique_swords_ability
+      cooldown-group-multiplier: 0.5
+      cooldown-enabled: true
+      cooldown: 25
+      send-cooldown-message: true
+
+  # ========================================================
+  # ТОТЕМЫ (РЕБУТ)
+  # ========================================================
+  # --------------------------------------------------------
+  # Тотем PLUS
+  # --------------------------------------------------------
+  # material: базовый материал предмета (визуально в инвентаре).
+  # name: отображаемое имя (MiniMessage/цвета/градиенты).
+  # model-data: кастомная модель через resource pack.
+  # lore: описание предмета в подсказке (текст для игрока).
+  # settings: числовые/логические параметры реального поведения.
+  totem_reboot_plus:
+    # Материал предмета. Для всех этих тотемов используется ванильный тотем.
+    material: TOTEM_OF_UNDYING
+    # Название в инвентаре.
+    name: "<#4EA5BC><b>‹</b><#FF2F6B>⭐<#4EA5BC><b>›</b> <b><gradient:#F17BBE:#FF2F6B:#49CBEC>Ребут «PLUS»</gradient></b>"
+    item-flags:
+      - HIDE_ENCHANTS
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DURABILITY:1"
+    # Описание предмета для игрока.
+    lore:
+      - "<dark_gray><italic> ። Протокол ультра-усиления. ።  "
+      - ""
+      - "        <#666666>(<b><gradient:#7DD6EE:#F31756>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#D92B5D>ø<#666666>)<#DBDBDB> Когда в левой руке<gray>:"
+      - ""
+      - "   <#D92B5D>I<dark_gray>. <gradient:#72BACF:#E01E55>Пассивно</gradient><dark_gray>:"
+      - "     <#ABE1FF>+1.5 Броня   "
+      - "     <#ABE1FF>+2 ❤   "
+      - "     <#ABE1FF>+2 Урон   "
+      - "     <#ABE1FF>+10% Скорость атаки   "
+      - "     <#ABE1FF>+10% Скорость   "
+      - ""
+      - "   <#D92B5D>II<dark_gray>. <gradient:#72BACF:#E01E55>При срабатывании</gradient><dark_gray>:"
+      - "     <#ABE1FF>Поглощение IV <gray>(00:15)  "
+      - "     <#ABE1FF>Регенерация II <gray>(01:00)  "
+      - ""
+    # Настройки поведения PLUS.
+    settings:
+      weapon-swap-exempt: true
+      passive-attributes:
+        - attribute: GENERIC_ARMOR
+          amount: 1.5
+          operation: ADD_NUMBER
+          slot: OFFHAND
+        - attribute: GENERIC_MAX_HEALTH
+          amount: 4.0
+          operation: ADD_NUMBER
+          slot: OFFHAND
+        - attribute: GENERIC_ATTACK_DAMAGE
+          amount: 2.0
+          operation: ADD_NUMBER
+          slot: OFFHAND
+        - attribute: GENERIC_ATTACK_SPEED
+          amount: 0.1
+          operation: ADD_SCALAR
+          slot: OFFHAND
+        - attribute: GENERIC_MOVEMENT_SPEED
+          amount: 0.1
+          operation: ADD_SCALAR
+          slot: OFFHAND
+      death-effects:
+        - "ABSORPTION;15;3"
+        - "REGENERATION;60;1"
+      # "Смертельная" активация Absorption: уровень (3 = эффект IV).
+      active-absorption-amplifier: 3
+      # "Смертельная" активация Absorption: длительность в тиках.
+      active-absorption-duration: 300
+      # "Смертельная" активация Regeneration: уровень.
+      active-regen-amplifier: 1
+      # "Смертельная" активация Regeneration: длительность в тиках.
+      active-regen-duration: 1200
+      # Частица при срабатывании (название частицы Bukkit/Paper).
+      activation-particle: TOTEM
+      # Количество частиц при срабатывании.
+      activation-particle-count: 42
+      # Разброс частиц по осям (если не заданы отдельные offset-x/y/z).
+      activation-particle-offset: 0.65
+      # Доп. параметр спавна частиц (speed/extra).
+      activation-particle-extra: 0.12
+      cooldown-enabled: false
+      send-cooldown-message: false
+
+  # --------------------------------------------------------
+  # Тотем CRYS
+  # --------------------------------------------------------
+  totem_reboot_crys:
+    # Материал предмета.
+    material: TOTEM_OF_UNDYING
+    # Название в инвентаре.
+    name: "<#6A5BB5><b>‹</b><#B441BA>⭐<#6A5BB5><b>›</b> <b><gradient:#CD8AC0:#B441BA:#7664CD>Ребут «CRYS»</gradient></b>"
+    item-flags:
+      - HIDE_ENCHANTS
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DURABILITY:1"
+    lore:
+      - "<dark_gray><italic> ። Щит против магии кристаллов. ።  "
+      - ""
+      - "        <#666666>(<b><gradient:#E3A4E7:#6A5BB5>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#7063AE>ø<#666666>)<#DBDBDB> Когда в левой руке<gray>:"
+      - ""
+      - "   <#7063AE>I<dark_gray>. <gradient:#C890CB:#594C97>Пассивно</gradient><dark_gray>:"
+      - "     <#DBDBDB>Блокирует 50% урона от кристаллов   "
+      - ""
+      - "   <#7063AE>II<dark_gray>. <gradient:#C890CB:#594C97>При уроне от <b>кристалла</b></gradient><dark_gray>:"
+      - "     <#ABE1FF>Сопротивление III <gray>(00:10)  "
+      - ""
+    # Настройки поведения CRYS.
+    settings:
+      weapon-swap-exempt: true
+      # Доля снижения урона от End Crystal (0.5 = -50% входящего урона).
+      crystal-damage-reduction: 0.5
+      # Уровень Resistance при уроне от кристалла (2 = эффект III).
+      resistance-amplifier: 2
+      # Длительность Resistance в тиках.
+      resistance-duration: 200
+      # Включение логики кулдауна для этого предмета (если обработчик использует).
+      cooldown-enabled: false
+      # Отправлять ли сообщение о кулдауне.
+      send-cooldown-message: false
+
+  # --------------------------------------------------------
+  # Тотем AUTO
+  # --------------------------------------------------------
+  totem_reboot_auto:
+    # Материал предмета.
+    material: TOTEM_OF_UNDYING
+    # Название в инвентаре.
+    name: "<#A483A5><b>‹</b><#5AEF9B>⭐<#A483A5><b>›</b> <b><gradient:#E3B9E5:#91E0DD:#5AEF9B>Ребут «AUTO»</gradient></b>"
+    item-flags:
+      - HIDE_ENCHANTS
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DURABILITY:1"
+    # Описание предмета.
+    lore:
+      - "<dark_gray><italic> ። Автоматически спасает от смерти. ። "
+      - ""
+      - "        <#666666>(<b><gradient:#E1B3E2:#2AF181>Способность</gradient></b><#666666>)"
+      - "  <#666666>(<#7063AE>ø<#666666>)<#DBDBDB> Когда в левой руке<gray>:"
+      - ""
+      - "   <#7063AE>I<dark_gray>. <gradient:#C097C1:#23D06F>Пассивно в <b>инвентаре</b></gradient><dark_gray>:"
+      - "     <#DBDBDB>Срабатывает, находясь даже не в руке   "
+      - "     <#DBDBDB>Приоритет: <gray>лев. рука → прав. рука → инвентарь  "
+      - "     <#E26363>Максимум 5 штук в инвентаре!   "
+      - ""
+    # Настройки поведения AUTO.
+    settings:
+      weapon-swap-exempt: true
+      # Максимум AUTO-тотемов у одного игрока (инвентарь + оффхенд).
+      max-in-inventory: 5
+      # Включение логики кулдауна для этого предмета (если обработчик использует).
+      cooldown-enabled: false
+      # Отправлять ли сообщение о кулдауне.
+      send-cooldown-message: false
+      # Частица при срабатывании.
+      activation-particle: TOTEM
+      # Количество частиц.
+      activation-particle-count: 30
+      # Разброс частиц.
+      activation-particle-offset: 0.5
+      # Доп. параметр частиц.
+      activation-particle-extra: 0.1
+
+  # --------------------------------------------------------
+  # Тотем HEALTH
+  # --------------------------------------------------------
+  totem_reboot_health:
+    # Материал предмета.
+    material: TOTEM_OF_UNDYING
+    # Название в инвентаре.
+    name: "<#A528A3><b>‹</b><#F66298>⭐<#A528A3><b>›</b> <b><gradient:#F66298:#E834E5>Ребут Жизни</gradient></b>"
+    item-flags:
+      - HIDE_ENCHANTS
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DURABILITY:1"
+    # Описание предмета.
+    lore:
+      - "<dark_gray><italic> ። Жизнь ценой скорости. ።  "
+      - ""
+      - "  <#666666>(<#F66298>ø<#666666>)<#DBDBDB> Когда в левой руке<gray>:  "
+      - "     <#ABE1FF>+4 ❤   "
+      - "     <#FF5A83>-2 Броня   "
+      - "     <#FF5A83>-15% Скорость   "
+      - ""
+    # Настройки поведения HEALTH.
+    settings:
+      weapon-swap-exempt: true
+      passive-attributes:
+        - attribute: GENERIC_MAX_HEALTH
+          amount: 8.0
+          operation: ADD_NUMBER
+          slot: OFFHAND
+        - attribute: GENERIC_ARMOR
+          amount: -2.0
+          operation: ADD_NUMBER
+          slot: OFFHAND
+        - attribute: GENERIC_MOVEMENT_SPEED
+          amount: -0.15
+          operation: ADD_SCALAR
+          slot: OFFHAND
+      # Включение логики кулдауна для этого предмета (если обработчик использует).
+      cooldown-enabled: false
+      # Отправлять ли сообщение о кулдауне.
+      send-cooldown-message: false
+
+  # --------------------------------------------------------
+  # Тотем DEFEND
+  # --------------------------------------------------------
+  totem_reboot_defend:
+    # Материал предмета.
+    material: TOTEM_OF_UNDYING
+    # Название в инвентаре.
+    name: "<#32A9A9><b>‹</b><#6571CF>⭐<#32A9A9><b>›</b> <b><gradient:#44E0E0:#6571CF>Ребут Защиты</gradient></b>"
+    item-flags:
+      - HIDE_ENCHANTS
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DURABILITY:1"
+    # Описание предмета.
+    lore:
+      - "<dark_gray><italic> ። Щит из чистой воли. ።  "
+      - ""
+      - "  <#666666>(<#6571CF>ø<#666666>)<#DBDBDB> Когда в левой руке<gray>:  "
+      - "     <#ABE1FF>+2 Сопротивление отбрасыванию   "
+      - "     <#ABE1FF>+4 Твёрдость брони   "
+      - "     <#ABE1FF>+4 Броня   "
+      - "     <#FF5A83>-2 Урон   "
+      - ""
+    # Настройки поведения DEFEND.
+    settings:
+      weapon-swap-exempt: true
+      passive-attributes:
+        - attribute: GENERIC_KNOCKBACK_RESISTANCE
+          amount: 0.2
+          operation: ADD_NUMBER
+          slot: OFFHAND
+        - attribute: GENERIC_ARMOR_TOUGHNESS
+          amount: 4.0
+          operation: ADD_NUMBER
+          slot: OFFHAND
+        - attribute: GENERIC_ARMOR
+          amount: 4.0
+          operation: ADD_NUMBER
+          slot: OFFHAND
+        - attribute: GENERIC_ATTACK_DAMAGE
+          amount: -2.0
+          operation: ADD_NUMBER
+          slot: OFFHAND
+      # Включение логики кулдауна для этого предмета (если обработчик использует).
+      cooldown-enabled: false
+      # Отправлять ли сообщение о кулдауне.
+      send-cooldown-message: false
+
+  # --------------------------------------------------------
+  # Тотем ATTACK
+  # --------------------------------------------------------
+  totem_reboot_attack:
+    # Материал предмета.
+    material: TOTEM_OF_UNDYING
+    # Название в инвентаре.
+    name: "<#B16634><b>‹</b><#FF2020>⭐<#B16634><b>›</b> <b><gradient:#FF2020:#EA8745>Ребут Урона</gradient></b>"
+    item-flags:
+      - HIDE_ENCHANTS
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DURABILITY:1"
+    # Описание предмета.
+    lore:
+      - "<dark_gray><italic> ። Сила в ущерб своей защиты. ።  "
+      - ""
+      - "  <#666666>(<#FF2020>ø<#666666>)<#DBDBDB> Когда в левой руке<gray>:  "
+      - "     <#ABE1FF>+4 Урон   "
+      - "     <#ABE1FF>+15% Скорость атаки   "
+      - "     <#FF5A83>-3 Броня   "
+      - "     <#FF5A83>-2 ❤   "
+      - ""
+    # Настройки поведения ATTACK.
+    settings:
+      weapon-swap-exempt: true
+      passive-attributes:
+        - attribute: GENERIC_ATTACK_DAMAGE
+          amount: 4.0
+          operation: ADD_NUMBER
+          slot: OFFHAND
+        - attribute: GENERIC_ARMOR
+          amount: -3.0
+          operation: ADD_NUMBER
+          slot: OFFHAND
+        - attribute: GENERIC_ATTACK_SPEED
+          amount: 0.15
+          operation: ADD_SCALAR
+          slot: OFFHAND
+        - attribute: GENERIC_MAX_HEALTH
+          amount: -4.0
+          operation: ADD_NUMBER
+          slot: OFFHAND
+      # Включение логики кулдауна для этого предмета (если обработчик использует).
+      cooldown-enabled: false
+      # Отправлять ли сообщение о кулдауне.
+      send-cooldown-message: false
+
+  # --------------------------------------------------------
+  # Тотем FARM
+  # --------------------------------------------------------
+  totem_reboot_farm:
+    # Материал предмета.
+    material: TOTEM_OF_UNDYING
+    # Название в инвентаре.
+    name: "<#33B165><b>‹</b><#C19B77>⭐<#33B165><b>›</b> <b><gradient:#C19B77:#42EC85>Ребут Фарма</gradient></b>"
+    item-flags:
+      - HIDE_ENCHANTS
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DURABILITY:1"
+    # Описание предмета.
+    lore:
+      - "<dark_gray><italic> ። Скупщик будет очень рад. ።  "
+      - ""
+      - "  <#666666>(<#C19B77>ø<#666666>)<#DBDBDB> Когда в левой руке<gray>:  "
+      - "     <#48DC76>Голод не тратится   "
+      - "     <#ABE1FF>+5 Урон мобам   "
+      - "     <#ABE1FF>+5 Удача   "
+      - "     <#FF5A83>-40% Скорость   "
+      - ""
+    # Настройки поведения FARM.
+    settings:
+      weapon-swap-exempt: true
+      # Дополнительный урон по мобам (не по игрокам).
+      mob-damage-bonus: 5.0
+      passive-attributes:
+        - attribute: GENERIC_MOVEMENT_SPEED
+          amount: -0.4
+          operation: ADD_SCALAR
+          slot: OFFHAND
+        - attribute: GENERIC_LUCK
+          amount: 2.0
+          operation: ADD_NUMBER
+          slot: OFFHAND
+      # Включение логики кулдауна для этого предмета (если обработчик использует).
+      cooldown-enabled: false
+      # Отправлять ли сообщение о кулдауне.
+      send-cooldown-message: false
+
+  # ══════════════════════════════════════════════════════════════════════════════
+  # SCARLET ARMOR SET (Алый сет) — model-data 8001-8004
+  # Пассивно при полном сете: Сила I, Скорость I, Сопротивление I.
+  # +12 прочности брони и +2.0 сопр. отброса при полном сете.
+  # Части надеваются вручную (нет авто-экипировки).
+  # ══════════════════════════════════════════════════════════════════════════════
+
+  scarlet_helmet:
+    material: DIAMOND_HELMET
+    name: "<#D42054><b>‹</b><#F877C0>🛡<#D42054><b>›</b> <b><gradient:#FF187F:#C86AD2:#F5A0D0>«Алый контур»</gradient></b><dark_gray>: <b><color:#FF4D80>Шлем</b>  "
+    lore:
+      - "<dark_gray><italic> ። Выкован из чешуи Красного Дракона. ።  "
+      - "   <#979797>Часть Алого сета  "
+      - "   <#979797>Нельзя улучшить до незеритовой  "
+      - ""
+      - "  <dark_gray>(<#F5A0D0>•<dark_gray>) <#DBDBDB>При <b>полном</b> сете:  "
+      - "     <#FF4D80>Сила I   "
+      - "     <#FF4D80>Скорость I  "
+      - "     <#FF4D80>Сопротивление I   "
+      - ""
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "WATER_WORKER:1"
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "OXYGEN:4"
+      - "THORNS:2"
+      - "DURABILITY:4"
+    settings:
+      armor: 3.0
+      armor-toughness: 2.0
+      knockback-resistance: 0.2
+
+  scarlet_chestplate:
+    material: DIAMOND_CHESTPLATE
+    name: "<#D42054><b>‹</b><#F877C0>🛡<#D42054><b>›</b> <b><gradient:#FF187F:#C86AD2:#F5A0D0>«Алый контур»</gradient></b><dark_gray>: <b><color:#FF4D80>Доспехи</b>  "
+    lore:
+      - "<dark_gray><italic> ። Выкован из чешуи Красного Дракона. ።  "
+      - "   <#979797>Часть Алого сета  "
+      - "   <#979797>Нельзя улучшить до незеритовой  "
+      - ""
+      - "  <dark_gray>(<#F5A0D0>•<dark_gray>) <#DBDBDB>При <b>полном</b> сете:  "
+      - "     <#FF4D80>Сила I   "
+      - "     <#FF4D80>Скорость I  "
+      - "     <#FF4D80>Сопротивление I   "
+      - ""
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "THORNS:2"
+      - "DURABILITY:4"
+    custom-enchantments:
+      - bombovoz
+    settings:
+      armor: 8.0
+      armor-toughness: 2.0
+      knockback-resistance: 0.2
+
+  scarlet_leggings:
+    material: DIAMOND_LEGGINGS
+    name: "<#D42054><b>‹</b><#F877C0>🛡<#D42054><b>›</b> <b><gradient:#FF187F:#C86AD2:#F5A0D0>«Алый контур»</gradient></b><dark_gray>: <b><color:#FF4D80>Поножи</b>  "
+    lore:
+      - "<dark_gray><italic> ። Выкован из чешуи Красного Дракона. ።  "
+      - "   <#979797>Часть Алого сета  "
+      - "   <#979797>Нельзя улучшить до незеритовой  "
+      - ""
+      - "  <dark_gray>(<#F5A0D0>•<dark_gray>) <#DBDBDB>При <b>полном</b> сете:  "
+      - "     <#FF4D80>Сила I   "
+      - "     <#FF4D80>Скорость I  "
+      - "     <#FF4D80>Сопротивление I   "
+      - ""
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "THORNS:2"
+      - "DURABILITY:4"
+    settings:
+      armor: 6.0
+      armor-toughness: 2.0
+      knockback-resistance: 0.2
+
+  scarlet_boots:
+    material: DIAMOND_BOOTS
+    name: "<#D42054><b>‹</b><#F877C0>🛡<#D42054><b>›</b> <b><gradient:#FF187F:#C86AD2:#F5A0D0>«Алый контур»</gradient></b><dark_gray>: <b><color:#FF4D80>Ботинки</b>  "
+    lore:
+      - "<dark_gray><italic> ። Выкован из чешуи Красного Дракона. ።  "
+      - "   <#979797>Часть Алого сета  "
+      - "   <#979797>Нельзя улучшить до незеритовой  "
+      - ""
+      - "  <dark_gray>(<#F5A0D0>•<dark_gray>) <#DBDBDB>При <b>полном</b> сете:  "
+      - "     <#FF4D80>Сила I   "
+      - "     <#FF4D80>Скорость I  "
+      - "     <#FF4D80>Сопротивление I   "
+      - ""
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DEPTH_STRIDER:4"
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "PROTECTION_FALL:4"
+      - "THORNS:2"
+      - "DURABILITY:4"
+    settings:
+      armor: 3.0
+      armor-toughness: 2.0
+      knockback-resistance: 0.2
+
+  # ══════════════════════════════════════════════════════════════════════════════
+  # CARBON ARMOR SET (Карбоновый сет) — model-data 8005-8008
+  # Нетерит + зачарования. Без особых механик.
+  # ══════════════════════════════════════════════════════════════════════════════
+
+  carbon_helmet:
+    material: NETHERITE_HELMET
+    name: "<#6B307F><b>‹</b><#6778A9>🛡<#6B307F><b>›</b> <b><gradient:#2C46DC:#B64BDB:#6778A9>Карбоновая каска</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Часть лучшей нейро-защиты. ። "
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:5"
+      - "DURABILITY:5"
+      - "MENDING:1"
+      - "WATER_WORKER:1"
+      - "OXYGEN:5"
+      - "PROTECTION_FIRE:3"
+      - "PROTECTION_PROJECTILE:2"
+      - "BLAST_PROTECTION:2"
+    custom-enchantments:
+      - communism
+    settings:
+      armor: 3.0
+      armor-toughness: 3.0
+      mending-repair-per-xp: 2
+
+  carbon_chestplate:
+    material: NETHERITE_CHESTPLATE
+    name: "<#6B307F><b>‹</b><#6778A9>🛡<#6B307F><b>›</b> <b><gradient:#2C46DC:#B64BDB:#6778A9>Карбоновый грудак</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Часть лучшей нейро-защиты. ። "
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "DURABILITY:5"
+      - "PROTECTION_FIRE:3"
+      - "PROTECTION_PROJECTILE:2"
+      - "BLAST_PROTECTION:2"
+      - "MENDING:1"
+    custom-enchantments:
+      - maneuver:2
+    settings:
+      armor: 8.0
+      armor-toughness: 3.0
+
+  carbon_leggings:
+    material: NETHERITE_LEGGINGS
+    name: "<#6B307F><b>‹</b><#6778A9>🛡<#6B307F><b>›</b> <b><gradient:#2C46DC:#B64BDB:#6778A9>Карбоновые штаны</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Часть лучшей нейро-защиты. ። "
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "PROTECTION_ENVIRONMENTAL:4"
+      - "DURABILITY:5"
+      - "PROTECTION_FIRE:3"
+      - "PROTECTION_PROJECTILE:2"
+      - "BLAST_PROTECTION:2"
+      - "MENDING:1"
+    settings:
+      armor: 6.0
+      armor-toughness: 3.0
+
+  carbon_boots:
+    material: NETHERITE_BOOTS
+    name: "<#6B307F><b>‹</b><#6778A9>🛡<#6B307F><b>›</b> <b><gradient:#2C46DC:#B64BDB:#6778A9>Карбоновые ботинки</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Часть лучшей нейро-защиты. ። "
+    item-flags:
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "DEPTH_STRIDER:4"
+      - "PROTECTION_FALL:5"
+      - "PROTECTION_ENVIRONMENTAL:5"
+      - "THORNS:2"
+      - "PROTECTION_FIRE:3"
+      - "PROTECTION_PROJECTILE:2"
+      - "DURABILITY:5"
+      - "BLAST_PROTECTION:2"
+      - "MENDING:1"
+      - "SOUL_SPEED:3"
+    custom-enchantments:
+      - lava_walker:3
+    settings:
+      armor: 3.0
+      armor-toughness: 3.0
+
+  # ══════════════════════════════════════════════════════════════════════════════
+  # WEAPONS — model-data 8009-8015
+  # ══════════════════════════════════════════════════════════════════════════════
+
+  crossbow_uniq:
+    material: CROSSBOW
+    name: "<#879946><b>‹</b><#CD7500>🏹<#879946><b>›</b> <b><gradient:#C0D76B:#CD7500>Самострел</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Усиленное пробитие врагов. ። "
+    enchantments:
+      - "MULTISHOT:1"
+      - "ARROW_FIRE:1"
+      - "PIERCING:7"
+      - "QUICK_CHARGE:3"
+      - "DURABILITY:5"
+    custom-enchantments:
+      - long_scope
+      - torn_wings
+    settings: {}
+
+  bow_arbitr:
+    material: BOW
+    name: "<#418119><b>‹</b><#7CD0E5>🏹<#418119><b>›</b> <b><gradient:#7CD0E5:#60C422>Лук Арбитра</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Сквозь облака и ветер. ። "
+    enchantments:
+      - "ARROW_FIRE:1"
+      - "ARROW_INFINITE:1"
+      - "ARROW_DAMAGE:7"
+      - "ARROW_KNOCKBACK:2"
+      - "DURABILITY:4"
+    custom-enchantments:
+      - broken_course:3
+      - torn_wings
+      - expensive_tariff:3
+    settings: {}
+
+  bow_proboy:
+    material: BOW
+    name: "<#27A27A><b>‹</b><#9C57D9>🏹<#27A27A><b>›</b> <b><gradient:#9C57D9:#35FFBD>Пробойник</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Прилетело откуда не ждали. ። "
+    enchantments:
+      - "ARROW_FIRE:1"
+      - "ARROW_INFINITE:1"
+      - "ARROW_DAMAGE:9"
+      - "ARROW_KNOCKBACK:3"
+      - "DURABILITY:5"
+    settings: {}
+
+  axe_arhon:
+    material: NETHERITE_AXE
+    name: "<#41187A><b>‹</b><#8F38A7>🪓<#41187A><b>›</b> <b><gradient:#8F38A7:#7426E2>Архон</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Дерзкий ближний бой. ። "
+    enchantments:
+      - "FIRE_ASPECT:3"
+      - "KNOCKBACK:1"
+      - "DURABILITY:5"
+      - "DAMAGE_ALL:8"
+    custom-enchantments:
+      - soul_hunter:2
+      - no_roof
+    settings: {}
+
+  trident_priliv:
+    material: TRIDENT
+    name: "<#27A27A><b>‹</b><#B2D462>🔱<#27A27A><b>›</b> <b><gradient:#B2D462:#26CBE2>Трезубец приливов</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Летать можно и с помощью Зевса. ። "
+    enchantments:
+      - "RIPTIDE:5"
+      - "DAMAGE_ALL:3"
+      - "DURABILITY:5"
+    settings: {}
+
+  trident_akvilon:
+    material: TRIDENT
+    name: "<#3863A7><b>‹</b><#D46B62>🔱<#3863A7><b>›</b> <b><gradient:#4680DB:#D46B62>Аквилон</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። С самого дна морского. ። "
+    enchantments:
+      - "CHANNELING:1"
+      - "FIRE_ASPECT:2"
+      - "IMPALING:6"
+      - "LOYALTY:5"
+      - "DAMAGE_ALL:8"
+      - "DURABILITY:5"
+    custom-enchantments:
+      - explosive
+      - hook:3
+    settings: {}
+
+  sword_forsazh:
+    material: NETHERITE_SWORD
+    name: "<#BF008C><b>‹</b><#E20049>🗡<#BF008C><b>›</b> <b><gradient:#E20049:#FF00BA:#464599>Красный форсаж</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Тёмный клинок безлунной ночи. ። "
+    enchantments:
+      - "FIRE_ASPECT:2"
+      - "DURABILITY:5"
+      - "DAMAGE_ALL:8"
+      - "SWEEPING_EDGE:5"
+      - "DAMAGE_UNDEAD:5"
+      - "DAMAGE_ARTHROPODS:5"
+    custom-enchantments:
+      - black_wounds:2
+      - soul_hunter:2
+    settings: {}
+
+  # ══════════════════════════════════════════════════════════════════════════════
+  # TECH ITEMS (17)
+  # ══════════════════════════════════════════════════════════════════════════════
+
+  anvil_press:
+    material: ANVIL
+    name: "<#62676E><b>‹</b><#cfd3d9>☆<#62676E><b>›</b> <gradient:#8f9399:#cfd3d9><b>Вечный Пресс</b></gradient>  "
+    lore:
+      - ""
+      - " <dark_gray>(<#cfd3d9>•<dark_gray>) <#DBDBDB>Не изнашивается при использовании  "
+      - ""
+#      - "<gray>Лимит в зоне: <white>1</white>."
+    item-flags:
+      - HIDE_UNBREAKABLE
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    settings:
+      allow-place: true
+      limit-per-region: 1
+      unbreakable: true
+
+  brewstand_hab:
+    material: BREWING_STAND
+    name: "<#458F6E><b>‹</b><#6df0b6>☆<#458F6E><b>›</b> <gradient:#6df0b6:#1abf84><bold>Хим-Хаб</bold></gradient>"
+    lore:
+      - ""
+      - " <dark_gray>(<#6df0b6>•<dark_gray>) <#DBDBDB>При использовании:  "
+      - "   <#ABE1FF>x5 выход зелий <gray>(берёшь 1 — получаешь +4)  "
+      - "   <#ABE1FF>x2 Скорость работы"
+      - "   <#ABE1FF>x2 Экономия топлива"
+      - ""
+#      - "<gray>Лимит в зоне: <white>2</white>."
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    settings:
+      allow-place: true
+      limit-per-region: 2
+      speed-multiplier: 2.0
+      fuel-multiplier: 2.0
+      output-multiplier: 5
+      pending-bonus-expire-seconds: 300
+
+  furnace_1lvl:
+    material: FURNACE
+    name: "<#B38036><b>‹</b><#ffb347>☆<#B38036><b>›</b> <gradient:#ffb347:#ff7e5f><bold>Термо-печь I LVL</bold></gradient>"
+    lore:
+      - ""
+      - " <dark_gray>(<#ffb347>•<dark_gray>) <#DBDBDB>При использовании:  "
+      - "   <#ABE1FF>x2 Скорость плавки"
+      - "   <#ABE1FF>x2 Экономия топлива"
+      - ""
+    settings:
+      allow-place: true
+      speed-multiplier: 2.0
+      fuel-multiplier: 2.0
+      output-multiplier: 1
+
+  furnace_2lvl:
+    material: FURNACE
+    name: "<#B36C48><b>‹</b><#ff9966>☆<#B36C48><b>›</b> <gradient:#ff9966:#ff5e62><bold>Термо-печь II LVL</bold></gradient>"
+    lore:
+      - ""
+      - " <dark_gray>(<#ff9966>•<dark_gray>) <#DBDBDB>При использовании:  "
+      - "   <#ABE1FF>x3 Скорость плавки"
+      - "   <#ABE1FF>x2 Экономия топлива"
+      - ""
+    settings:
+      allow-place: true
+      speed-multiplier: 3.0
+      fuel-multiplier: 2.0
+      output-multiplier: 1
+
+  furnace_3lvl:
+    material: FURNACE
+    name: "<#AE5843><b>‹</b><#ff7e5f>☆<#AE5843><b>›</b> <gradient:#ff7e5f:#feb47b><bold>Термо-печь III LVL</bold></gradient>"
+    lore:
+      - ""
+      - " <dark_gray>(<#ff7e5f>•<dark_gray>) <#DBDBDB>При использовании:  "
+      - "   <#ABE1FF>x2 Умножает ресурсы"
+      - "   <#ABE1FF>x3 Скорость плавки"
+      - "   <#ABE1FF>x2 Экономия топлива"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    settings:
+      allow-place: true
+      speed-multiplier: 3.0
+      fuel-multiplier: 2.0
+      output-multiplier: 2
+
+  furnace_4lvl:
+    material: FURNACE
+    name: "<#B24D61><b>‹</b><#ff6a88>☆<#B24D61><b>›</b> <gradient:#ff6a88:#ff99ac><bold>Термо-печь IV LVL</bold></gradient>"
+    lore:
+      - ""
+      - " <dark_gray>(<#ff6a88>•<dark_gray>) <#DBDBDB>При использовании:  "
+      - "   <#ABE1FF>x2 Умножает ресурсы"
+      - "   <#ABE1FF>x4 Скорость плавки"
+      - "   <#ABE1FF>x3 Экономия топлива"
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    settings:
+      allow-place: true
+      speed-multiplier: 4.0
+      fuel-multiplier: 3.0
+      output-multiplier: 2
+
+  furnace_ultra:
+    material: FURNACE
+    name: "<#60277E><b>‹</b><#FF943F>☆<#60277E><b>›</b> <b><gradient:#FF943F:#A742DB>ULTRA-Печь</gradient></b>"
+    lore:
+      - ""
+      - " <dark_gray>(<#FF943F>•<dark_gray>) <#DBDBDB>При использовании:  "
+      - "   <#ABE1FF>x3 Умножает ресурсы"
+      - "   <#ABE1FF>x4 Скорость плавки"
+      - "   <#ABE1FF>x4 Экономия топлива"
+      - ""
+#      - "<gray>Лимит всех уникальных печей в зоне: <white>4</white>."
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - "DURABILITY:1"
+    settings:
+      allow-place: true
+      speed-multiplier: 4.0
+      fuel-multiplier: 4.0
+      output-multiplier: 3
+      furnace-group-limit: 4
+
+  pickaxe_spawner:
+    material: GOLDEN_PICKAXE
+    name: "<#A08A44><b>‹</b><#fda085>⛏<#A08A44><b>›</b> <gradient:#f6d365:#fda085><bold>Демонтажник</bold></gradient>"
+    lore:
+      - ""
+      - " <dark_gray>(<#fda085>•<dark_gray>) <#DBDBDB>Может ломать спавнера  "
+      - "   <#DBDBDB>Шанс демонтажа спавнера: <#fda085>70%  "
+      - "   <#DBDBDB>Шанс сохранить яйцо: <#fda085>0%  "
+      - "   <#DBDBDB>При ношении: <#f6d365>Утомление II  "
+      - "   <#979797>Одноразовый инструмент  "
+      - ""
+    settings:
+      attack-speed-final: 4.0
+      durability: 1
+      break-chance: 0.70
+      preserve-egg-chance: 0.0
+      fatigue-amplifier: 1
+      fatigue-duration-ticks: 60
+
+  pickaxe_spawner_core:
+    material: GOLDEN_PICKAXE
+    name: "<#A28C5D><b>‹</b><#d1fdff>⛏<#A28C5D><b>›</b> <gradient:#fddb92:#d1fdff><bold>Демонтажник CORE</bold></gradient>"
+    lore:
+      - ""
+      - " <dark_gray>(<#d1fdff>•<dark_gray>) <#DBDBDB>Может ломать спавнера  "
+      - "   <#DBDBDB>Шанс демонтажа спавнера: <#fda085>100%  "
+      - "   <#DBDBDB>Шанс сохранить яйцо: <#fda085>50%  "
+      - "   <#DBDBDB>При ношении: <#f6d365>Утомление II  "
+      - "   <#979797>Одноразовый инструмент  "
+      - ""
+    item-flags:
+      - HIDE_ENCHANTS
+      - HIDE_ATTRIBUTES
+    enchantments:
+      - "FIRE_ASPECT:1"
+    settings:
+      attack-speed-final: 4.0
+      durability: 1
+      break-chance: 1.0
+      preserve-egg-chance: 0.5
+      fatigue-amplifier: 1
+      fatigue-duration-ticks: 60
+
+  sword_farm:
+    material: DIAMOND_SWORD
+    name: "<#825D9D><b>‹</b><#26BF8D>🗡<#825D9D><b>›</b> <b><gradient:#B07AD7:#26BF8D>Фармовый клинок</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Скупщик будет рад до безумства. ። "
+    enchantments:
+      - "LOOT_BONUS_MOBS:5"
+      - "DURABILITY:5"
+      - "DAMAGE_UNDEAD:5"
+      - "DAMAGE_ARTHROPODS:5"
+    custom-enchantments:
+      - pereves:2
+    settings: {}
+
+  pickaxe_deconstructor:
+    material: DIAMOND_PICKAXE
+    name: "<#2F3583><b>‹</b><#4C56DC>⛏<#2F3583><b>›</b> <b><gradient:#4C56DC:#E72323>Деконструктор</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Копай не перекопай. ። "
+      - ""
+      - " <dark_gray>(<#4C56DC>•<dark_gray>) <#DBDBDB>Ломает блоки кубом <#E72323>3x3x3  "
+      - "   <#979797>Несовместим с зачаром Дробитель  "
+      - "   <#979797><b>Shift + ПКМ</b> - включить/выключить Бульдозер  "
+    custom-enchantments:
+      - fragile:1
+    settings:
+      attack-speed-final: 4.0
+      cube-radius: 1
+      fragile-damage-per-use: 24
+
+  selector:
+    material: LIGHT_BLUE_SHULKER_BOX
+    name: "<#8A6C88><b>‹</b><#46BAD7>⚓<#8A6C88><b>›</b> <b><gradient:#46BAD7:#DBADD8>Селектор</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Сохраняй всё что угодно. ። "
+      - ""
+      - " <dark_gray>(<#46BAD7>•<dark_gray>) <#DBDBDB>Удар по земле: собирает предметы в себя  "
+      - ""
+    settings:
+      allow-place: true
+      pickup-radius: 8.0
+      deny-shulker-boxes: true
+
+  selector_filtr:
+    material: PURPLE_SHULKER_BOX
+    name: "<#357A53><b>‹</b><#A737E0>⚓<#357A53><b>›</b> <b><gradient:#EF95ED:#54D28A:#A737E0>Селектор с фильтром</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Сохраняй НЕ всё что угодно. ። "
+      - ""
+      - " <dark_gray>(<#A737E0>•<dark_gray>) <#DBDBDB>Удар по земле: собирает предметы в себя  "
+      - "      <#DBDBDB>Но только: <#54D28A>Незерит/алмаз, щиты, стрелы,"
+      - "      <#54D28A>элитры, зелья, яблоки, тотемы и уник. предметы  "
+      - ""
+    settings:
+      allow-place: true
+      pickup-radius: 8.0
+      deny-shulker-boxes: true
+      filter-allow-diamond-netherite: true
+      filter-allow-custom-items: true
+      filter-materials:
+        - SHIELD
+        - ARROW
+        - ELYTRA
+        - POTION
+        - SPLASH_POTION
+        - LINGERING_POTION
+        - GOLDEN_APPLE
+        - ENCHANTED_GOLDEN_APPLE
+        - TOTEM_OF_UNDYING
+        - TIPPED_ARROW
+
+  gidro_helmet:
+    material: TURTLE_HELMET
+    name: "<#4A6BB5><b>‹</b><#36d1dc>🌊<#4A6BB5><b>›</b> <gradient:#36d1dc:#5b86e5><bold>Гидро-каска</bold></gradient>"
+    lore:
+      - "<dark_gray><italic> ። Ну как же без дельфинчиков? ። "
+      - ""
+      - " <dark_gray>(<#36d1dc>•<dark_gray>) <#DBDBDB>Постоянная Грация дельфина  "
+      - ""
+    enchantments:
+      - "WATER_WORKER:1"
+    settings:
+      dolphins-grace-amplifier: 0
+      dolphins-grace-duration-ticks: 40
+
+  pickaxe_skaloder:
+    material: NETHERITE_PICKAXE
+    name: "<#69A4A4><b>‹</b><#6B70B0>⛏<#69A4A4><b>›</b> <b><gradient:#6B70B0:#90E3E3>Скалодёр</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Мощный инструмент для поиска баз. ። "
+    enchantments:
+      - "DIG_SPEED:9"
+      - "LOOT_BONUS_BLOCKS:5"
+      - "DURABILITY:5"
+    custom-enchantments:
+      - crusher:2
+      - magnet:1
+    settings:
+      attack-speed-final: 4.0
+
+  axe_rezak:
+    material: NETHERITE_AXE
+    name: "<#881A78><b>‹</b><#A78B57>🪓<#881A78><b>›</b> <b><gradient:#A78B57:#C422AC>Топор-резак</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Ускоренная лесозаготовка. ። "
+    enchantments:
+      - "DIG_SPEED:8"
+      - "LOOT_BONUS_BLOCKS:2"
+      - "DURABILITY:5"
+    custom-enchantments:
+      - crusher:2
+      - magnet:1
+    settings:
+      attack-speed-final: 4.0
+
+  spawner_uniq:
+    material: SPAWNER
+    name: "<#723B9B><b>‹</b><#C7AEE5>☠<#723B9B><b>›</b> <b><gradient:#C7AEE5:#8837C4>Пустой спавнер</gradient></b>"
+    lore:
+      - "<dark_gray><italic> ። Заготовка для Ваших яиц. ። "
+      - ""
+#      - "<gray>1% шанс при установке: CAVE_SPIDER / ZOGLIN / HUSK."
+#      - "<gray>/neuro item <игрок> spawner_uniq [кол-во] [mob]"
+#      - "<gray>Пример: <white>/neuro item Night spawner_uniq 1 cave_spider</white>"
+    settings:
+      allow-place: true
+      random-fill-chance: 0.05
+      random-mobs:
+        - CAVE_SPIDER
+        - ZOGLIN
+        - HUSK
+      empty-preview-item: BARRIER
+      filled-name: " <#685D75><b>‹</b><#7623D9>☠<#685D75><b>›</b> <b><gradient:#B8E8EA:#881A78>Спавнер порождения</gradient></b> <#685D75><b>‹</b><#7623D9>☠<#685D75><b>›</b> "
+      filled-lore-line: " <dark_gray>(<#881A78>•<dark_gray>) <#DBDBDB>Внутри уже<gray>: <#C7AEE5>{mob}"
+
+
